@@ -1,0 +1,126 @@
+# 设计规则
+
+外观以 [shadcn/ui](https://ui.shadcn.com/docs/components/base/accordion) 为准：Base UI 版，`base-nova` 样式，neutral 配色。
+
+## 原则
+
+- 黑白灰为主，彩色只用于危险操作、错误和图表。
+- 控件扁平。只有浮在内容上面的弹层有阴影。
+- 种类和大小的名字与 shadcn 一致：`default`、`outline`、`secondary`、`ghost`、`destructive`、`link`；`xs`、`sm`、`default`、`lg`、`icon`、`icon-xs`、`icon-sm`、`icon-lg`。
+
+## 主题
+
+数值都在 `theme.json`，与 shadcn 官方的 neutral 主题一致。
+
+| 类别 | 规则 |
+|---|---|
+| 颜色 | 按用途取名：`background`、`primary`、`muted`、`destructive`、`border`、`ring` 等，每个都有浅色和深色值 |
+| 圆角 | 由 `radius`（10）推算：`sm` 6、`md` 8、`lg` 10、`xl` 14、`2xl` 18、`3xl` 22、`4xl` 26 |
+| 字号 | `xs` 12/16、`sm` 14/20、`base` 16/24、`lg` 18/28、`xl` 20/28、`2xl` 24/32、`3xl` 30/36、`4xl` 36/40 |
+| 字体 | 系统界面字体，中文清晰，不用另外打包 |
+
+圆角用法：控件 `rounded-lg`，`xs`、`sm` 控件 `rounded-md`，卡片和对话框 `rounded-xl`。
+
+## 控件尺寸
+
+| 大小 | 高 | 左右内边距 | 图标 | 字号 |
+|---|---|---|---|---|
+| `xs` | 24 | 8 | 12 | `text-xs` |
+| `sm` | 28 | 10 | 14 | `text-xs` |
+| `default` | 32 | 10 | 16 | `text-sm` |
+| `lg` | 36 | 10 | 16 | `text-sm` |
+
+高度用 `min-h-*`，系统文字放大时控件跟着长高。只放图标的按钮是正方形，边长等于高度。
+
+## 状态
+
+| 状态 | 表现 |
+|---|---|
+| 悬停 | 底色变化，不移动、不放大 |
+| 按下 | 下移 1；打开菜单的按钮不移动 |
+| 键盘焦点 | 边框变 `ring`，外加 3 宽的 `ring/50` 光环；鼠标点击不出现 |
+| 展开 | 保持悬停时的底色，直到弹层关闭 |
+| 禁用 | 整体 50% 透明，不响应 |
+| 加载中 | 前面出现旋转图标，同时禁用，文字保留 |
+| 出错 | `destructive` 边框和光环，旁边必须有文字说明 |
+
+## 动效
+
+| 变化 | 做法 | 减少动态效果时 |
+|---|---|---|
+| 悬停、按下、焦点 | `transition-all`，150ms | 直接切换 |
+| 加载图标 | `animate-spin` | 不转，文字仍说明状态 |
+
+## 图标
+
+只用 Lucide，画成 SVG，不用文字符号或 emoji。图标在控件里自动取控件的颜色和大小。只放图标的按钮必须写 `accessibilityLabel`。
+
+## 与 shadcn 不同的地方
+
+通用：
+
+| shadcn | 这里 | 原因 |
+|---|---|---|
+| `XxxTrigger`、`XxxContent` 部件 | `<Popover trigger={<Button>打开</Button>}>内容</Popover>` | nsh/base 的弹层就是这样，触发按钮和内容自动关联 |
+| `onCheckedChange`、`onValueChange` | `onChange({ checked })`、`onChange({ value })` | 与 nsh/base 一致 |
+| 列表选项用子元素写 | Select、Combobox、Command 用 `items` 数据 | 同上，长列表也不卡 |
+| `side`、`sideOffset` | `placement`、`offset`（Sheet 仍是 `side`） | 同上 |
+| `htmlFor` 加 `id` | 标签和控件放在同一个 `Field` 里，或用 `Label` 包住控件 | nsh 没有按 id 关联 |
+| `aria-invalid` | `invalid` 属性；写在 `Field` 上会传给里面的控件 | 不会漏写 |
+| `data-icon="inline-start"` | `iconStart`、`iconEnd` 属性 | nsh 没有 `has-*` 变体 |
+| Geist 字体 | 系统字体 | Geist 没有中文 |
+
+各组件：
+
+| 组件 | 不同 | 原因 |
+|---|---|---|
+| Button | 多了 `loading`；`sm` 字号 12，官网是 12.8 | 避免漏掉禁用和读屏状态；不写死数值 |
+| ButtonGroup | 里面放 `ButtonGroupButton`，属性和 `Button` 相同 | 父级不能改子元素的样式 |
+| Checkbox | 圆角是 `radius` 的 0.4 倍，等于 4 | `rounded-sm` 是 6，看起来像单选 |
+| InputOTP | `<InputOTP length={6} groups={2} />`，没有格子部件 | nsh/base 自己画格子 |
+| Input | 没有选文件；密码用 `masked` | 选文件用 nsh 的 `Picker` |
+| NativeSelect | 打开系统自带的菜单；网页上用 `Select` 的列表 | nsh 没有网页的 `<select>` |
+| Calendar | 窗口窄于 480 时只显示一个月 | 两个月的标题在同一行 |
+| Dialog、AlertDialog | 只有淡入，没有缩放；`AlertDialogAction` 按下后默认关闭 | nsh 的 Dialog 只有 slide、fade |
+| Drawer | 只有底部，默认显示把手 | nsh 只支持底部面板拖动，其他方向用 Sheet |
+| Tooltip | 没有小箭头 | nsh 不告诉我们提示最后在哪一边 |
+| Menubar | 勾在右边 | 三种菜单共用一份代码 |
+| NavigationMenu | 按下打开，每项一个面板 | 基于 `Popover` |
+| Pagination | 一个组件：`page`、`totalPages` | nsh/base 自己算页码 |
+| Sidebar | 图标、箭头和数字是 `SidebarMenuButton` 的 `iconStart`、`iconEnd`、`badge` 属性；子菜单写 `<SidebarMenuSub trigger={…}>` | 收起时能自动隐藏文字和数字 |
+| Table | 各列默认等宽，用 class 调整 | nsh 不按内容定列宽 |
+| DataTable | 一个组件：`filter`、`selectable`、`pageSize` | 不用 TanStack |
+| Chart | 四个现成图表，默认显示纵轴 | 不用 Recharts；手机没有悬停，要能直接看出数值 |
+| Resizable | 把手写在组上，大小单位是点 | 分隔条由 nsh 放置 |
+| CodeBlock | 用 `code`、`language`；有行号时不能 `wrap`；语法颜色是 nsh 自带的 | 用 `TextView` 整段高亮 |
+| MessageScroller | 传 `messages` 数据 | 用虚拟列表，长对话不卡 |
+| Questionnaire | 传 `items` 数据，不拼部件 | 前后题、必答、跳过都由组件处理 |
+
+## 组件清单
+
+shadcn 目录里的 66 项全部完成，另外补充了 Icon。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
+
+| 分组 | 组件 | 行为 |
+|---|---|---|
+| 基础 | Button、Spinner、Icon、Kbd、Separator | `Button` |
+| 表单 | Input、Textarea、InputGroup | `Input` |
+| | InputOTP | `OtpInput` |
+| | Field、Label | `src/lib/field-scope.ts` |
+| | Checkbox、Switch、RadioGroup、Slider | 同名组件 |
+| 选择和日期 | Select、Combobox、Command、Calendar、DatePicker | 同名组件 |
+| | NativeSelect | `MenuButton`、系统菜单 |
+| 导航和操作 | ButtonGroup、Toggle、ToggleGroup | `Button`、`Toggle`、`ToggleGroup` |
+| | Tabs、Accordion、Collapsible、Pagination | 同名组件 |
+| | Breadcrumb、NavigationMenu、Sidebar | `Link`、`Popover`、`Button` |
+| 弹层 | Dialog、AlertDialog | `Dialog` |
+| | Sheet、Drawer | `Sheet` |
+| | Popover、HoverCard、Tooltip | 同名组件 |
+| | DropdownMenu、ContextMenu、Menubar | `Menu`、`ContextMenu`、`Toolbar` |
+| | Toast | `Toast`、`ToastStack` |
+| 数据 | Table、DataTable、Carousel | 同名组件 |
+| | Chart、CodeBlock | `nsh/base/plot`、`TextView` |
+| | Resizable、ScrollArea | `ResizablePanelGroup`、`Scrollbar` |
+| 显示 | Avatar、Progress | 同名组件 |
+| | Alert、Badge、Card、Empty、Item、Skeleton、AspectRatio、Typography、Direction | — |
+| 对话 | Message、MessageScroller、Bubble、Marker、Attachment | `List`、`Button` |
+| | Trace、Questionnaire | `Collapsible`、`RadioGroup`、`Checkbox` |

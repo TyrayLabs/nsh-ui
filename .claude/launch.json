@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gallery-web",
+      "runtimeExecutable": "nsh",
+      "runtimeArgs": ["run", "examples/gallery", "--target", "web", "--port", "8795"],
+      "port": 8795
+    }
+  ]
+}

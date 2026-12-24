@@ -1,0 +1,15 @@
+{
+  "name": "nsh-ui 展示",
+  "id": "dev.nshui.gallery",
+  "version": "0.1.0",
+  "build": 1,
+  "theme": "../../theme.json",
+  "dependencies": {
+    "nsh-ui": { "path": "../.." }
+  },
+  "window": {
+    "title": "nsh-ui",
+    "defaultSize": { "width": 1120, "height": 780 },
+    "minSize": { "width": 720, "height": 480 }
+  }
+}
