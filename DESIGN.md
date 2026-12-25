@@ -96,9 +96,25 @@
 | MessageScroller | 传 `messages` 数据 | 用虚拟列表，长对话不卡 |
 | Questionnaire | 传 `items` 数据，不拼部件 | 前后题、必答、跳过都由组件处理 |
 
+## 补充的组件
+
+shadcn 没有、参考 [Ant Design](https://ant.design) 和 [Semi Design](https://semi.design) 的功能重写的 9 项。外观仍按上面的规则，和原来不同的地方：
+
+| 组件 | 参考 | 不同 | 原因 |
+|---|---|---|---|
+| QRCode | Ant Design | 深色主题里也是浅底深格；放了图标默认用 `H` 级纠错 | 反色和被挡住时，有些扫码软件认不出 |
+| Rate | Ant Design | 点亮的颜色默认是主色，用 `fillClass` 改；`readonly` 能显示 4.3 这样的平均分 | 彩色只用于错误和图表 |
+| Mentions | Ant Design | 几种符号写在 `items` 里：`{ "@": 同事, "#": 话题 }` | 不用在回调里换数据 |
+| Cascader | Ant Design | 只能单选，不能逐级向服务器加载 | 还没有做 |
+| Transfer | Ant Design | 长列表自动只画看得见的行，没有分页；不能放表格和树 | 用虚拟列表 |
+| Watermark | Ant Design | 不会盖到对话框等弹层上；不防止被删除 | 弹层在单独的层里 |
+| BorderBeam | Ant Design | 包在内容外面，圆角用 `rounded` 写成和内容一致 | nsh 读不到子元素的圆角 |
+| Timeline | Semi Design | 只用 `items` 数据；状态用形状区分，不只靠颜色 | 要知道第几条、是不是最后一条 |
+| UserGuide | Semi Design | 没有 `mode`：写了 `target` 就在控件旁边，不写就在窗口中间；没有小箭头 | 两种可以混用 |
+
 ## 组件清单
 
-shadcn 目录里的 66 项全部完成，另外补充了 Icon。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
+shadcn 目录里的 66 项全部完成，另外补充了 Icon 和上面的 9 项。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
 
 | 分组 | 组件 | 行为 |
 |---|---|---|
@@ -107,8 +123,12 @@ shadcn 目录里的 66 项全部完成，另外补充了 Icon。`行为`一列�
 | | InputOTP | `OtpInput` |
 | | Field、Label | `src/lib/field-scope.ts` |
 | | Checkbox、Switch、RadioGroup、Slider | 同名组件 |
+| | Rate | `RadioGroup` |
+| | Mentions | `Input`、`Overlay` |
 | 选择和日期 | Select、Combobox、Command、Calendar、DatePicker | 同名组件 |
 | | NativeSelect | `MenuButton`、系统菜单 |
+| | Cascader | `Popover` |
+| | Transfer | `Checkbox`、`List` |
 | 导航和操作 | ButtonGroup、Toggle、ToggleGroup | `Button`、`Toggle`、`ToggleGroup` |
 | | Tabs、Accordion、Collapsible、Pagination | 同名组件 |
 | | Breadcrumb、NavigationMenu、Sidebar | `Link`、`Popover`、`Button` |
@@ -117,10 +137,13 @@ shadcn 目录里的 66 项全部完成，另外补充了 Icon。`行为`一列�
 | | Popover、HoverCard、Tooltip | 同名组件 |
 | | DropdownMenu、ContextMenu、Menubar | `Menu`、`ContextMenu`、`Toolbar` |
 | | Toast | `Toast`、`ToastStack` |
+| | UserGuide | `Overlay` |
 | 数据 | Table、DataTable、Carousel | 同名组件 |
 | | Chart、CodeBlock | `nsh/base/plot`、`TextView` |
 | | Resizable、ScrollArea | `ResizablePanelGroup`、`Scrollbar` |
 | 显示 | Avatar、Progress | 同名组件 |
 | | Alert、Badge、Card、Empty、Item、Skeleton、AspectRatio、Typography、Direction | — |
+| | QRCode、Watermark、BorderBeam | `Canvas` |
+| | Timeline | — |
 | 对话 | Message、MessageScroller、Bubble、Marker、Attachment | `List`、`Button` |
 | | Trace、Questionnaire | `Collapsible`、`RadioGroup`、`Checkbox` |

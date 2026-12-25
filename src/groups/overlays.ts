@@ -9,3 +9,4 @@ export * from "../components/popover";
 export * from "../components/sheet";
 export * from "../components/toast";
 export * from "../components/tooltip";
+export * from "../components/user-guide";

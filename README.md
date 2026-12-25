@@ -4,7 +4,7 @@
 
 **[在线看全部组件](https://tyraylabs.github.io/nsh-ui/)**
 
-- **66 项组件**：shadcn/ui 目录里的全都有，从按钮、表单到数据表格、图表和对话。
+- **75 项组件**：shadcn/ui 目录里的 66 项全都有，从按钮、表单到数据表格、图表和对话；另外补充了二维码、穿梭框、级联选择等 9 项。
 - **跟随主题**：颜色、圆角、字号都来自主题，自动适应浅色和深色。
 - **不用 Rust**：纯 TSX，装上就能用。
 
@@ -78,12 +78,12 @@ mount(() => <App />);
 | 分组 | 组件 |
 |---|---|
 | 基础 | Button、Icon、Spinner、Kbd、Separator |
-| 表单 | Input、Textarea、Label、Field、InputGroup、InputOTP、Checkbox、Switch、RadioGroup、Slider |
-| 选择和日期 | Select、NativeSelect、Combobox、Command、Calendar、DatePicker |
+| 表单 | Input、Textarea、Label、Field、InputGroup、InputOTP、Checkbox、Switch、RadioGroup、Slider、Rate、Mentions |
+| 选择和日期 | Select、NativeSelect、Combobox、Command、Calendar、DatePicker、Cascader、Transfer |
 | 导航和操作 | ButtonGroup、Toggle、ToggleGroup、Tabs、Accordion、Collapsible、Breadcrumb、Pagination、NavigationMenu、Sidebar |
-| 弹层 | Dialog、AlertDialog、Sheet、Drawer、Popover、HoverCard、Tooltip、DropdownMenu、ContextMenu、Menubar、Toast |
+| 弹层 | Dialog、AlertDialog、Sheet、Drawer、Popover、HoverCard、Tooltip、DropdownMenu、ContextMenu、Menubar、Toast、UserGuide |
 | 数据 | Table、DataTable、Chart、Carousel、Resizable、ScrollArea、CodeBlock |
-| 显示 | Alert、Badge、Card、Empty、Item、Avatar、Progress、Skeleton、AspectRatio、Typography、Direction |
+| 显示 | Alert、Badge、Card、Empty、Item、Avatar、Progress、Skeleton、AspectRatio、Typography、Direction、QRCode、Timeline、Watermark、BorderBeam |
 | 对话 | Message、MessageScroller、Bubble、Marker、Attachment、Trace、Questionnaire |
 
 ## 换成自己的颜色
@@ -134,4 +134,4 @@ nsh test    # 全部测试
 
 ## 致谢
 
-组件的命名、尺寸和样式来自 [shadcn/ui](https://github.com/shadcn-ui/ui)（MIT），图标来自 [Lucide](https://lucide.dev)（ISC），许可全文见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
+组件的命名、尺寸和样式来自 [shadcn/ui](https://github.com/shadcn-ui/ui)（MIT），图标来自 [Lucide](https://lucide.dev)（ISC）。补充的组件参考了 [Ant Design](https://ant.design) 和 [Semi Design](https://semi.design) 的功能，代码是重新写的；二维码的编码方法来自 [Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library)（MIT）。许可全文见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。

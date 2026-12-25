@@ -10,6 +10,7 @@ import type { GalleryGroup } from "../section";
 import { sheetPage } from "../Sheet";
 import { toastPage } from "../Toast";
 import { tooltipPage } from "../Tooltip";
+import { userGuidePage } from "../UserGuide";
 
 export const overlays: GalleryGroup = {
   title: "弹层",
@@ -25,5 +26,6 @@ export const overlays: GalleryGroup = {
     contextMenuPage,
     menubarPage,
     toastPage,
+    userGuidePage,
   ],
 };

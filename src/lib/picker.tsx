@@ -1,6 +1,6 @@
 // 下拉选择类控件（Select、NativeSelect、Combobox、DatePicker）共用的样式和部件。
-import type { JSX } from "nsh";
-import { platform, Text, View } from "nsh";
+import type { JSX, ViewRef } from "nsh";
+import { cleanup, effect, platform, Text, View } from "nsh";
 import type { MenuPresentation, SelectEntry, SelectGroup } from "nsh/base";
 import { Icon } from "../components/icon";
 import { field, option, optionLabel, optionSeparator, popup } from "./look";
@@ -61,3 +61,16 @@ export function groupContent(group: SelectGroup, plain: () => boolean, presentat
 
 /** 没有结果时的文字。 */
 export const emptyText = (text: string) => <Text class="py-6 text-center text-sm text-muted-foreground">{text}</Text>;
+
+/** 键盘移到这一行时把它滚进视野，返回给这一行的 `ref`。等一帧再滚：弹层刚打开时还没排好版。 */
+export function revealWhen(cursor: () => boolean) {
+  let row: ViewRef | undefined;
+  effect(() => {
+    if (!cursor()) return;
+    const frame = requestAnimationFrame(() => row?.reveal({ vertical: "nearest", animated: false }));
+    cleanup(() => cancelAnimationFrame(frame));
+  });
+  return (node: ViewRef) => {
+    row = node;
+  };
+}

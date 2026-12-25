@@ -10,14 +10,16 @@ export interface IconProps {
   name: IconName;
   /** 读屏软件念的内容。不写时图标只是装饰，读屏软件会跳过。 */
   label?: string;
+  /** 填满里面，例如点亮的星星。默认只画线条。 */
+  filled?: boolean;
   /** 追加的 class：`size-*` 改大小，`tint-*` 改颜色。 */
   class?: string;
   testID?: string;
 }
 
 /** 图标的 SVG，颜色由 `tint-*` 决定。 */
-function source(name: IconName) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
+function source(name: IconName, filled?: boolean) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="${filled ? "#000" : "none"}" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
@@ -25,7 +27,7 @@ function source(name: IconName) {
 export function Icon(props: IconProps) {
   return (
     <Image
-      src={source(props.name)}
+      src={source(props.name, props.filled)}
       testID={props.testID}
       role={props.label ? "image" : "none"}
       accessibilityLabel={props.label}
