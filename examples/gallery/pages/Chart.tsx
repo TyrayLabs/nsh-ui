@@ -1,6 +1,53 @@
 import { Text, View } from "nsh";
-import { AreaChart, BarChart, type ChartConfig, ChartTooltipContent, LineChart, PieChart } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import {
+  AreaChart,
+  Badge,
+  BarChart,
+  type ChartConfig,
+  ChartTooltipContent,
+  LineChart,
+  PieChart,
+  Separator,
+} from "nsh-ui";
+import { type GalleryPage, Row, Scene, Section } from "./section";
+
+/** 数据看板：关键数字加一张图。 */
+function DashboardScene() {
+  const stats: [string, string, string][] = [
+    ["总访问量", "20,840", "比去年同期多 12%"],
+    ["电脑", "12,240", "占 59%"],
+    ["手机", "8,600", "占 41%"],
+  ];
+  return (
+    <Scene class="max-w-2xl">
+      <View class="flex-row">
+        {stats.map(([name, value, note], i) => (
+          <>
+            {i > 0 ? <Separator orientation="vertical" /> : null}
+            <View class="flex-1 gap-1 px-5 py-4">
+              <Text class="text-sm text-muted-foreground">{name}</Text>
+              <Text class="text-2xl font-semibold tracking-tight text-card-foreground tabular-nums">{value}</Text>
+              <Text class="text-xs text-muted-foreground">{note}</Text>
+            </View>
+          </>
+        ))}
+      </View>
+      <View class="gap-4 border-t border-border p-5">
+        <View class="flex-row items-center gap-2">
+          <Text class="flex-1 text-sm font-medium text-card-foreground">上半年走势</Text>
+          <Badge variant="secondary">2 月最高</Badge>
+        </View>
+        <AreaChart
+          accessibilityLabel="看板里的上半年访问量，2 月最高"
+          data={visits}
+          xKey="month"
+          config={devices}
+          class="aspect-auto h-56"
+        />
+      </View>
+    </Scene>
+  );
+}
 
 const visits = [
   { month: "1 月", desktop: 1860, mobile: 800 },
@@ -160,5 +207,6 @@ export const chartPage: GalleryPage = {
   id: "chart",
   title: "图表 Chart",
   description: "柱状图、折线图、面积图、饼图和环形图。",
+  Showcase: DashboardScene,
   Content: Charts,
 };

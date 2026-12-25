@@ -1,4 +1,4 @@
-import { signal, View } from "nsh";
+import { signal, Text, View } from "nsh";
 import {
   Checkbox,
   Field,
@@ -10,8 +10,35 @@ import {
   FieldLegend,
   FieldSet,
   FieldTitle,
+  Progress,
 } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+const steps = ["更新版本号", "跑完全部测试", "写好更新说明", "通知客服团队", "准备回退方案"];
+
+/** 发布前的检查清单。 */
+function ChecklistScene() {
+  const done = signal(steps.slice(0, 3));
+  const mark = (step: string, on: boolean) => done.update((all) => (on ? [...all, step] : all.filter((s) => s !== step)));
+  return (
+    <Scene class="max-w-md gap-5 p-6">
+      <SceneTitle title="发布前检查" detail="全部完成后才能发布。">
+        <Text class="text-sm text-muted-foreground tabular-nums">{`${done().length} / ${steps.length}`}</Text>
+      </SceneTitle>
+      <Progress value={(done().length / steps.length) * 100} accessibilityLabel="完成进度" />
+      <FieldGroup class="gap-3">
+        {steps.map((step) => (
+          <Field orientation="horizontal">
+            <Checkbox checked={done().includes(step)} onChange={({ checked }) => mark(step, checked)} />
+            <FieldLabel class={`font-normal ${done().includes(step) ? "text-muted-foreground line-through" : ""}`}>
+              {step}
+            </FieldLabel>
+          </Field>
+        ))}
+      </FieldGroup>
+    </Scene>
+  );
+}
 
 const folders = ["照片", "音乐", "文档"];
 
@@ -112,5 +139,6 @@ export const checkboxPage: GalleryPage = {
   id: "checkbox",
   title: "勾选框 Checkbox",
   description: "打开或关闭一个选项，也可以勾选多个。",
+  Showcase: ChecklistScene,
   Content: Checkboxes,
 };

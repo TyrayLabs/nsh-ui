@@ -1,7 +1,83 @@
 import { Image, Text, View } from "nsh";
-import { Badge, Button, Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Icon } from "nsh-ui";
-import { landscape } from "./sample";
+import {
+  Avatar,
+  AvatarGroup,
+  Badge,
+  Button,
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Icon,
+  Progress,
+} from "nsh-ui";
+import { landscape, portrait } from "./sample";
 import { type GalleryPage, Section } from "./section";
+
+const works: { name: string; detail: string; done: number; people: [string, string][] }[] = [
+  {
+    name: "官网改版",
+    detail: "首页和定价页，1 月 12 日上线。",
+    done: 72,
+    people: [
+      ["林晓", "#7d8fa8"],
+      ["周远", "#a58b74"],
+      ["陈默", "#7f9a86"],
+    ],
+  },
+  {
+    name: "帮助中心",
+    detail: "重写 40 篇常见问题。",
+    done: 35,
+    people: [
+      ["陈默", "#7f9a86"],
+      ["林晓", "#7d8fa8"],
+    ],
+  },
+];
+
+/** 项目卡片：标题、进度和成员。 */
+function ProjectCards() {
+  return (
+    <View class="w-full max-w-2xl flex-row flex-wrap items-stretch gap-4">
+      {works.map(({ name, detail, done, people }) => (
+        <Card class="min-w-64 flex-1">
+          <CardHeader>
+            <CardTitle>{name}</CardTitle>
+            <CardDescription>{detail}</CardDescription>
+            <CardAction>
+              <Button variant="ghost" size="icon-sm" accessibilityLabel={`${name}的操作`}>
+                <Icon name="ellipsis" />
+              </Button>
+            </CardAction>
+          </CardHeader>
+          <CardContent>
+            <View class="gap-2">
+              <View class="flex-row justify-between">
+                <Text class="text-xs text-muted-foreground">完成度</Text>
+                <Text class="text-xs text-card-foreground tabular-nums">{`${done}%`}</Text>
+              </View>
+              <Progress value={done} accessibilityLabel={`${name}的完成度`} />
+            </View>
+          </CardContent>
+          <CardFooter class="justify-between">
+            <AvatarGroup size="sm" accessibilityLabel={`${name}的成员`}>
+              {people.map(([person, tone]) => (
+                <Avatar name={person} src={portrait(tone)} />
+              ))}
+            </AvatarGroup>
+            <Button variant="outline" size="sm">
+              打开
+            </Button>
+          </CardFooter>
+        </Card>
+      ))}
+    </View>
+  );
+}
 
 function Cards() {
   return (
@@ -61,5 +137,6 @@ export const cardPage: GalleryPage = {
   id: "card",
   title: "卡片 Card",
   description: "把相关的内容和操作放在一起。",
+  Showcase: ProjectCards,
   Content: Cards,
 };

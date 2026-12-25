@@ -1,6 +1,27 @@
 import { signal, Text, View } from "nsh";
 import { Button, Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Textarea } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
+
+/** 反馈问题。 */
+function FeedbackScene() {
+  const text = signal("打开大文件时，窗口会卡住两三秒。文件大约 80 MB，每次都会这样。");
+  return (
+    <Scene class="max-w-md gap-5 p-6">
+      <SceneTitle title="反馈问题" detail="写得越具体，我们修得越快。" />
+      <Field>
+        <FieldLabel>发生了什么</FieldLabel>
+        <Textarea class="min-h-28" maxLength={300} value={text()} onChange={({ value }) => text.set(value)} />
+        <FieldDescription>{`${text().length} / 300`}</FieldDescription>
+      </Field>
+      <View class="flex-row justify-end gap-2">
+        <Button variant="outline" onPress={() => text.set("")}>
+          清空
+        </Button>
+        <Button disabled={!text().trim()}>提交反馈</Button>
+      </View>
+    </Scene>
+  );
+}
 
 function Textareas() {
   const message = signal("");
@@ -58,5 +79,6 @@ export const textareaPage: GalleryPage = {
   id: "textarea",
   title: "多行输入框 Textarea",
   description: "填写较长的文字，跟着内容长高。",
+  Showcase: FeedbackScene,
   Content: Textareas,
 };

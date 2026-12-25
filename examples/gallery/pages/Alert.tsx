@@ -1,6 +1,48 @@
-import { View } from "nsh";
-import { Alert, AlertDescription, AlertTitle, Button, Icon } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { signal, Text, View } from "nsh";
+import { Alert, AlertDescription, AlertTitle, Badge, Button, Icon } from "nsh-ui";
+import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
+
+/** 账单页，扣款失败时在最上面提醒。 */
+function BillingScene() {
+  const paid = signal(false);
+  return (
+    <Scene class="max-w-lg gap-5 p-6">
+      <SceneTitle title="账单" detail="团队版，每月 1 日扣款">
+        <Badge variant={paid() ? "secondary" : "destructive"}>{paid() ? "正常" : "欠费"}</Badge>
+      </SceneTitle>
+      {paid() ? (
+        <Alert icon={<Icon name="circle-check" />}>
+          <AlertTitle>十二月的费用已经付清</AlertTitle>
+          <AlertDescription>下次扣款是 1 月 1 日。</AlertDescription>
+        </Alert>
+      ) : (
+        <Alert
+          variant="destructive"
+          icon={<Icon name="circle-alert" />}
+          action={
+            <Button size="xs" variant="outline" class="self-start" onPress={() => paid.set(true)}>
+              重新扣款
+            </Button>
+          }
+        >
+          <AlertTitle>十二月的费用没有扣成功</AlertTitle>
+          <AlertDescription>12 月 31 日前没有付清，团队会降为免费版。</AlertDescription>
+        </Alert>
+      )}
+      <View class="gap-3 border-t border-border pt-5">
+        {[
+          ["8 位成员 × ¥39", "¥312.00"],
+          ["额外存储 100 GB", "¥20.00"],
+        ].map(([name, price]) => (
+          <View class="flex-row justify-between">
+            <Text class="text-sm text-muted-foreground">{name}</Text>
+            <Text class="text-sm text-card-foreground tabular-nums">{price}</Text>
+          </View>
+        ))}
+      </View>
+    </Scene>
+  );
+}
 
 function Alerts() {
   return (
@@ -44,5 +86,6 @@ export const alertPage: GalleryPage = {
   id: "alert",
   title: "提示条 Alert",
   description: "在页面里提醒用户注意一件事。",
+  Showcase: BillingScene,
   Content: Alerts,
 };

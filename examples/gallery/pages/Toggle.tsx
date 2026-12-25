@@ -1,6 +1,31 @@
-import { signal, Text, View } from "nsh";
+import { Image, signal, Text, View } from "nsh";
 import { Icon, Toggle, type ToggleSize } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { landscape } from "./sample";
+import { type GalleryPage, Row, Scene, Section } from "./section";
+
+/** 照片下面的点赞和收藏。 */
+function PhotoScene() {
+  const liked = signal(true);
+  return (
+    <Scene class="max-w-md">
+      <Image src={landscape} accessibilityLabel="山和落日" class="aspect-video w-full object-cover" />
+      <View class="flex-row items-center gap-1 p-3">
+        <Toggle pressed={liked()} onChange={(e) => liked.set(e.pressed)} iconStart={<Icon name="heart" />}>
+          {`${liked() ? 129 : 128}`}
+        </Toggle>
+        <Toggle iconStart={<Icon name="message-square" />}>评论</Toggle>
+        <View class="flex-1" />
+        <Toggle accessibilityLabel="存到收藏夹" defaultPressed>
+          <Icon name="bookmark" />
+        </Toggle>
+      </View>
+      <View class="gap-1 px-5 pb-5">
+        <Text class="text-sm font-medium text-card-foreground">北坡观景台</Text>
+        <Text class="text-sm text-muted-foreground">等了四十分钟，云正好散开。</Text>
+      </View>
+    </Scene>
+  );
+}
 
 const sizes: [ToggleSize, string][] = [
   ["sm", "小"],
@@ -73,5 +98,6 @@ export const togglePage: GalleryPage = {
   id: "toggle",
   title: "开关按钮 Toggle",
   description: "按一下打开，再按一下关闭。",
+  Showcase: PhotoScene,
   Content: Toggles,
 };

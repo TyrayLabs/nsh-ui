@@ -1,6 +1,44 @@
 import { signal, Text, View } from "nsh";
 import { Button, Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Input } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, Section } from "./section";
+
+/** 注册表单。 */
+function SignUpScene() {
+  const email = signal("lin@company.com");
+  const password = signal("12345678");
+  const ready = () => /^\S+@\S+\.\S+$/.test(email()) && password().length >= 8;
+  return (
+    <Scene class="max-w-sm gap-6 p-6">
+      <View class="gap-1">
+        <Text class="text-lg font-semibold text-card-foreground">创建账号</Text>
+        <Text class="text-sm text-muted-foreground">用工作邮箱注册，同事能更快找到你。</Text>
+      </View>
+      <FieldGroup>
+        <Field>
+          <FieldLabel>工作邮箱</FieldLabel>
+          <Input
+            placeholder="name@company.com"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            value={email()}
+            onChange={({ value }) => email.set(value)}
+          />
+        </Field>
+        <Field>
+          <FieldLabel>设置密码</FieldLabel>
+          <Input
+            masked
+            autoComplete="new-password"
+            placeholder="至少 8 位"
+            value={password()}
+            onChange={({ value }) => password.set(value)}
+          />
+        </Field>
+        <Button disabled={!ready()}>注册</Button>
+      </FieldGroup>
+    </Scene>
+  );
+}
 
 function Inputs() {
   const name = signal("");
@@ -86,5 +124,6 @@ export const inputPage: GalleryPage = {
   id: "input",
   title: "输入框 Input",
   description: "填写一行文字。",
+  Showcase: SignUpScene,
   Content: Inputs,
 };

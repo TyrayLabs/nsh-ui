@@ -1,6 +1,47 @@
 import { signal, Text, View } from "nsh";
-import { Icon, Tabs, TabsContent, TabsList, TabsTrigger } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { Button, Field, FieldLabel, Icon, Input, Tabs, TabsContent, TabsList, TabsTrigger } from "nsh-ui";
+import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
+
+/** 账号设置，两个标签页各有一张表单。 */
+function AccountScene() {
+  return (
+    <Scene class="max-w-md gap-5 p-6">
+      <SceneTitle title="账号设置" detail="修改后，其他设备也会更新。" />
+      <Tabs defaultValue="info" class="gap-5">
+        <TabsList class="w-full" accessibilityLabel="账号设置分类">
+          <TabsTrigger value="info">基本资料</TabsTrigger>
+          <TabsTrigger value="safety">安全</TabsTrigger>
+        </TabsList>
+        <TabsContent value="info">
+          <View class="gap-4">
+            <Field>
+              <FieldLabel>昵称</FieldLabel>
+              <Input defaultValue="林小满" />
+            </Field>
+            <Field>
+              <FieldLabel>所在城市</FieldLabel>
+              <Input defaultValue="杭州" />
+            </Field>
+            <Button>保存资料</Button>
+          </View>
+        </TabsContent>
+        <TabsContent value="safety">
+          <View class="gap-4">
+            <Field>
+              <FieldLabel>当前密码</FieldLabel>
+              <Input masked />
+            </Field>
+            <Field>
+              <FieldLabel>新密码</FieldLabel>
+              <Input masked placeholder="至少 8 位" />
+            </Field>
+            <Button>更新密码</Button>
+          </View>
+        </TabsContent>
+      </Tabs>
+    </Scene>
+  );
+}
 
 const project: [string, string, string][] = [
   ["overview", "概览", "本周完成 12 个任务，还有 3 个进行中。"],
@@ -97,5 +138,6 @@ export const tabsPage: GalleryPage = {
   id: "tabs",
   title: "标签页 Tabs",
   description: "在同一个地方的几块内容之间切换。",
+  Showcase: AccountScene,
   Content: Tabbed,
 };

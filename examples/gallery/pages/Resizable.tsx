@@ -1,6 +1,44 @@
 import { signal, Text, View } from "nsh";
 import { ResizablePanel, ResizablePanelGroup } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, Section } from "./section";
+
+const pages: [string, string, string][] = [
+  ["周会记录", "今天", "发布推迟到周五。安装包由周远负责，更新说明周四下班前写完。"],
+  ["读书笔记", "昨天", "好的工具应该让人忘记它的存在，把注意力还给手里的事情。"],
+  ["旅行清单", "周一", "身份证、充电器、雨衣、两天的水。离线地图出发前先下载好。"],
+];
+
+/** 笔记软件，拖动中间的分隔条调整列表宽度。 */
+function NotesScene() {
+  const open = signal(0);
+  return (
+    <Scene class="h-80 max-w-2xl">
+      <ResizablePanelGroup withHandle handleAccessibilityLabel="调整笔记列表宽度">
+        <ResizablePanel size={220} minSize={160} maxSize={320}>
+          <View class="flex-1 gap-1 bg-muted/40 p-2">
+            {pages.map(([title, date], i) => (
+              <View
+                role="button"
+                accessibilityLabel={title}
+                onPress={() => open.set(i)}
+                class={`gap-0.5 rounded-lg border border-transparent px-3 py-2 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 ${open() === i ? "bg-foreground/10" : "hover:bg-foreground/5"}`}
+              >
+                <Text class="truncate text-sm font-medium text-card-foreground">{title}</Text>
+                <Text class="text-xs text-muted-foreground">{date}</Text>
+              </View>
+            ))}
+          </View>
+        </ResizablePanel>
+        <ResizablePanel minSize={200}>
+          <View class="gap-3 p-6">
+            <Text class="text-lg font-semibold text-card-foreground">{pages[open()][0]}</Text>
+            <Text class="text-sm text-muted-foreground">{pages[open()][2]}</Text>
+          </View>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </Scene>
+  );
+}
 
 function Label(props: { children: string }) {
   return (
@@ -67,5 +105,6 @@ export const resizablePage: GalleryPage = {
   id: "resizable",
   title: "可调整面板 Resizable",
   description: "拖动分隔条，或用方向键调整面板大小。",
+  Showcase: NotesScene,
   Content: Resizables,
 };

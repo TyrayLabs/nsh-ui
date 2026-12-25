@@ -1,5 +1,6 @@
 import { signal, Text, View } from "nsh";
 import {
+  Button,
   Field,
   FieldContent,
   FieldDescription,
@@ -12,7 +13,38 @@ import {
   RadioGroup,
   RadioGroupItem,
 } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
+
+const deliveries: Record<string, { name: string; detail: string; fee: number }> = {
+  slow: { name: "标准配送", detail: "12 月 29 日前送到", fee: 0 },
+  fast: { name: "次日达", detail: "明天 18:00 前送到", fee: 12 },
+  timed: { name: "定时配送", detail: "可以指定两小时的时段", fee: 20 },
+};
+
+/** 结算时选配送方式，合计跟着变。 */
+function DeliveryScene() {
+  const chosen = signal("fast");
+  return (
+    <Scene class="max-w-md gap-5 p-6">
+      <SceneTitle title="配送方式" detail="送到：杭州市西湖区文三路 90 号" />
+      <RadioGroup value={chosen()} onChange={({ value }) => chosen.set(value)} accessibilityLabel="选择配送">
+        {Object.entries(deliveries).map(([value, { name, detail, fee }]) => (
+          <FieldLabel>
+            <Field orientation="horizontal">
+              <RadioGroupItem value={value} />
+              <FieldContent>
+                <FieldTitle>{name}</FieldTitle>
+                <FieldDescription>{detail}</FieldDescription>
+              </FieldContent>
+              <Text class="text-sm text-muted-foreground tabular-nums">{fee ? `¥${fee}` : "免费"}</Text>
+            </Field>
+          </FieldLabel>
+        ))}
+      </RadioGroup>
+      <Button>{`支付 ¥${329 + deliveries[chosen()].fee}`}</Button>
+    </Scene>
+  );
+}
 
 const densities = [
   ["compact", "紧凑"],
@@ -136,5 +168,6 @@ export const radioGroupPage: GalleryPage = {
   id: "radio-group",
   title: "单选 RadioGroup",
   description: "从几个选项里选一个。",
+  Showcase: DeliveryScene,
   Content: Radios,
 };

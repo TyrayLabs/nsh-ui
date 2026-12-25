@@ -1,6 +1,48 @@
 import { signal, Text, View } from "nsh";
-import { Button, type ButtonSize, type ButtonVariant, Icon, Spinner } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { Badge, Button, type ButtonSize, type ButtonVariant, Icon, Spinner } from "nsh-ui";
+import { type GalleryPage, Row, Scene, Section } from "./section";
+
+/** 发布新版本。 */
+function ReleaseScene() {
+  const state = signal<"ready" | "sending" | "done">("ready");
+  const publish = () => {
+    state.set("sending");
+    setTimeout(() => state.set("done"), 1500);
+  };
+  return (
+    <Scene class="max-w-md">
+      <View class="gap-4 p-6">
+        <View class="flex-row items-center gap-2">
+          <Text class="text-lg font-semibold text-card-foreground">版本 2.4.0</Text>
+          <Badge variant="secondary">{state() === "done" ? "已发布" : "待发布"}</Badge>
+        </View>
+        <Text class="text-sm text-muted-foreground">
+          新增深色模式和离线草稿，修复了 14 个问题。发布后，用户会在下次启动时收到更新。
+        </Text>
+        <View class="items-start">
+          <Button variant="link" class="px-0" iconEnd={<Icon name="arrow-up-right" />}>
+            查看更新内容
+          </Button>
+        </View>
+      </View>
+      <View class="flex-row items-center gap-2 border-t border-border bg-muted/50 px-6 py-4">
+        <Button variant="ghost" size="icon" accessibilityLabel="更多操作">
+          <Icon name="ellipsis" />
+        </Button>
+        <View class="flex-1" />
+        <Button variant="outline">存为草稿</Button>
+        <Button
+          loading={state() === "sending"}
+          disabled={state() === "done"}
+          onPress={publish}
+          iconStart={state() === "ready" ? <Icon name="send" /> : undefined}
+        >
+          {{ ready: "立即发布", sending: "正在发布", done: "已发布" }[state()]}
+        </Button>
+      </View>
+    </Scene>
+  );
+}
 
 const variants: [ButtonVariant, string][] = [
   ["default", "默认"],
@@ -141,5 +183,6 @@ export const buttonPage: GalleryPage = {
   id: "button",
   title: "按钮 Button",
   description: "点击后执行一个操作。",
+  Showcase: ReleaseScene,
   Content: Buttons,
 };

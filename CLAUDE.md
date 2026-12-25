@@ -69,7 +69,7 @@ nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<
 ## 加一个组件
 
 1. `src/components/<组件>.tsx`，在 `src/groups/<组>.ts` 里导出。
-2. `examples/gallery/pages/<组件>.tsx`，在 `pages/groups/<组>.ts` 里登记。页面 `id` 用 shadcn 的短横线名字。
+2. `examples/gallery/pages/<组件>.tsx`，在 `pages/groups/<组>.ts` 里登记。页面 `id` 用 shadcn 的短横线名字。`Showcase` 是最上面的大展示区，把组件放进一个真实的界面里；场景里的文字和读屏名字不要和下面的示例重复，否则测试会找到两个。
 3. `examples/gallery/<组件>.test.tsx`。显示类和对话类的测试合在 `display.test.tsx`、`chat.test.tsx`；子元素变化后要更新的，加到 `live.test.tsx`。
 4. DESIGN.md 的组件清单；和 shadcn 不一样的地方也写进去。缺图标时加到 `src/icons.ts`。
 

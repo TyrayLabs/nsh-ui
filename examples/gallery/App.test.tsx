@@ -18,3 +18,18 @@ test("能切换深浅色", async () => {
   await app.press("id:appearance");
   expect(app.accessibility("id:appearance")?.name).toBe("切换到深色");
 });
+
+test("搜索中英文名都能找到组件，回车打开第一个", async () => {
+  const app = await open("App.tsx", { width: 1120, height: 900, platform: "windows" });
+  await app.type("id:find", "滑块");
+  await app.waitFor("id:page-input", { state: "gone" });
+  expect(app.count("role:tab")).toBe(1);
+  await app.clear("id:find");
+  await app.type("id:find", "slider");
+  await app.submit("id:find");
+  await app.waitFor("role:header[Slider]");
+  expect(app.accessibility("id:page-slider")?.selected).toBe(true);
+  await app.clear("id:find");
+  await app.type("id:find", "没有这个");
+  await app.waitFor("text:没有找到这个组件");
+});

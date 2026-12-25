@@ -1,6 +1,51 @@
 import { Text, View } from "nsh";
 import { Icon, Kbd, KbdGroup } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+const shortcuts: [string, [string, string[]][]][] = [
+  [
+    "通用",
+    [
+      ["打开命令面板", ["Ctrl", "K"]],
+      ["查找", ["Ctrl", "F"]],
+      ["设置", ["Ctrl", ","]],
+    ],
+  ],
+  [
+    "编辑",
+    [
+      ["加粗", ["Ctrl", "B"]],
+      ["插入链接", ["Ctrl", "Shift", "L"]],
+      ["撤销", ["Ctrl", "Z"]],
+    ],
+  ],
+];
+
+/** 快捷键一览。 */
+function ShortcutsScene() {
+  return (
+    <Scene class="max-w-xl gap-6 p-6">
+      <SceneTitle title="键盘快捷键" />
+      <View class="flex-row flex-wrap gap-8">
+        {shortcuts.map(([group, rows]) => (
+          <View class="min-w-52 flex-1 gap-3">
+            <Text class="text-xs font-medium text-muted-foreground">{group}</Text>
+            {rows.map(([name, keys]) => (
+              <View class="flex-row items-center justify-between">
+                <Text class="text-sm text-card-foreground">{name}</Text>
+                <KbdGroup>
+                  {keys.map((key) => (
+                    <Kbd>{key}</Kbd>
+                  ))}
+                </KbdGroup>
+              </View>
+            ))}
+          </View>
+        ))}
+      </View>
+    </Scene>
+  );
+}
 
 function Keys() {
   return (
@@ -39,5 +84,6 @@ export const kbdPage: GalleryPage = {
   id: "kbd",
   title: "按键 Kbd",
   description: "显示键盘快捷键。",
+  Showcase: ShortcutsScene,
   Content: Keys,
 };

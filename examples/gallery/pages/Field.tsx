@@ -19,7 +19,43 @@ import {
   Switch,
   Textarea,
 } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
+
+/** 付款表单。 */
+function PaymentScene() {
+  return (
+    <Scene class="max-w-md gap-6 p-6">
+      <SceneTitle title="付款方式" detail="付款信息会加密传输。" />
+      <FieldGroup>
+        <Field>
+          <FieldLabel>持卡人姓名</FieldLabel>
+          <Input placeholder="与卡面一致" />
+        </Field>
+        <Field>
+          <FieldLabel>银行卡号</FieldLabel>
+          <Input placeholder="0000 0000 0000 0000" keyboardType="number-pad" />
+          <FieldDescription>支持储蓄卡和信用卡。</FieldDescription>
+        </Field>
+        <View class="flex-row gap-4">
+          <Field class="flex-1">
+            <FieldLabel>有效期</FieldLabel>
+            <Input placeholder="月 / 年" keyboardType="number-pad" />
+          </Field>
+          <Field class="flex-1">
+            <FieldLabel>安全码</FieldLabel>
+            <Input placeholder="背面 3 位" keyboardType="number-pad" />
+          </Field>
+        </View>
+        <FieldSeparator />
+        <Field orientation="horizontal">
+          <Checkbox defaultChecked />
+          <FieldLabel class="font-normal">账单地址与收货地址相同</FieldLabel>
+        </Field>
+        <Button>支付 268 元</Button>
+      </FieldGroup>
+    </Scene>
+  );
+}
 
 const plans = [
   ["monthly", "按月付费", "每月 28 元，随时取消。"],
@@ -164,5 +200,6 @@ export const fieldPage: GalleryPage = {
   id: "field",
   title: "字段 Field",
   description: "把标签、控件、说明和出错文字放在一起。",
+  Showcase: PaymentScene,
   Content: Fields,
 };

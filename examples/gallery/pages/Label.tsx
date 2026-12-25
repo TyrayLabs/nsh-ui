@@ -1,6 +1,34 @@
 import { signal, Text, View } from "nsh";
-import { Checkbox, Field, Icon, Input, Label, Switch } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { Button, Checkbox, Field, Icon, Input, Label, Separator, Switch } from "nsh-ui";
+import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
+
+/** 打印选项。 */
+function PrintScene() {
+  const options: [string, boolean][] = [
+    ["双面打印", true],
+    ["打印页码", true],
+    ["只打印选中的内容", false],
+  ];
+  return (
+    <Scene class="max-w-sm gap-5 p-6">
+      <SceneTitle title="打印" detail="季度总结.pdf，共 12 页" />
+      <Field>
+        <Label>份数</Label>
+        <Input defaultValue="2" keyboardType="number-pad" />
+      </Field>
+      <Separator />
+      <View class="items-start gap-3">
+        {options.map(([name, on]) => (
+          <Label>
+            <Checkbox defaultChecked={on} />
+            {name}
+          </Label>
+        ))}
+      </View>
+      <Button>开始打印</Button>
+    </Scene>
+  );
+}
 
 function Labels() {
   const agreed = signal(false);
@@ -47,5 +75,6 @@ export const labelPage: GalleryPage = {
   id: "label",
   title: "标签 Label",
   description: "控件的名字，点它等于点控件。",
+  Showcase: PrintScene,
   Content: Labels,
 };

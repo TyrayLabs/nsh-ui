@@ -1,6 +1,27 @@
 import { signal, Text, View } from "nsh";
-import { Icon, Marker, Spinner } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { Bubble, BubbleContent, Icon, Marker, Spinner } from "nsh-ui";
+import { type GalleryPage, Scene, Section } from "./section";
+
+/** 对话里穿插的日期和系统消息。 */
+function HistoryScene() {
+  return (
+    <Scene class="max-w-md gap-4 p-6">
+      <Marker variant="separator">昨天</Marker>
+      <Bubble variant="muted">
+        <BubbleContent>合同我看完了，第 4 条要改一下付款时间。</BubbleContent>
+      </Bubble>
+      <Marker icon={<Icon name="users" />}>林晓邀请陈默加入了对话</Marker>
+      <Marker variant="separator">上午 9:12</Marker>
+      <Bubble align="end">
+        <BubbleContent>已经改成收货后 30 天，新版放在附件里。</BubbleContent>
+      </Bubble>
+      <Marker icon={<Icon name="file-pen" />}>合同更新到了第 3 版</Marker>
+      <Marker active icon={<Spinner />}>
+        陈默正在查看合同…
+      </Marker>
+    </Scene>
+  );
+}
 
 function Markers() {
   const undone = signal(false);
@@ -36,5 +57,6 @@ export const markerPage: GalleryPage = {
   id: "marker",
   title: "标记 Marker",
   description: "对话里的状态、系统消息和日期分隔。",
+  Showcase: HistoryScene,
   Content: Markers,
 };

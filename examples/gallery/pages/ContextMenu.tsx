@@ -10,8 +10,63 @@ import {
   ContextMenuShortcut,
   ContextMenuSub,
   Icon,
+  type IconName,
 } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, Section } from "./section";
+
+const files: [IconName, string][] = [
+  ["folder", "合同"],
+  ["folder", "照片"],
+  ["file-text", "会议记录.docx"],
+  ["table", "报价单.xlsx"],
+];
+
+/** 文件夹窗口，在文件上按右键出现菜单。 */
+function FolderScene() {
+  const last = signal("在文件上按右键，手机上长按");
+  return (
+    <Scene class="max-w-lg">
+      <View class="flex-row items-center gap-2 border-b border-border px-5 py-3">
+        <Icon name="folder-open" class="size-4 tint-muted-foreground" />
+        <Text class="text-sm font-medium text-card-foreground">工作资料</Text>
+      </View>
+      <View class="flex-row flex-wrap gap-2 p-4">
+        {files.map(([icon, name]) => (
+          <ContextMenu
+            popupClass="w-44"
+            trigger={
+              <View
+                focusable
+                accessibilityLabel={name}
+                class="w-28 items-center gap-2 rounded-lg border border-transparent p-3 outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <Icon name={icon} class="size-8 tint-muted-foreground" />
+                <Text class="truncate text-xs text-card-foreground">{name}</Text>
+              </View>
+            }
+          >
+            <ContextMenuItem onSelect={() => last.set(`打开了${name}`)}>
+              <Icon name="folder-open" />
+              打开
+              <ContextMenuShortcut>Enter</ContextMenuShortcut>
+            </ContextMenuItem>
+            <ContextMenuItem onSelect={() => last.set(`复制了${name}`)}>
+              <Icon name="copy" />
+              复制
+              <ContextMenuShortcut>Ctrl+C</ContextMenuShortcut>
+            </ContextMenuItem>
+            <ContextMenuSeparator />
+            <ContextMenuItem variant="destructive" onSelect={() => last.set(`把${name}移到了回收站`)}>
+              <Icon name="trash" />
+              移到回收站
+            </ContextMenuItem>
+          </ContextMenu>
+        ))}
+      </View>
+      <Text class="border-t border-border px-5 py-2.5 text-xs text-muted-foreground">{last()}</Text>
+    </Scene>
+  );
+}
 
 /** 响应右键的虚线区域。 */
 function Area(props: { testID: string; children: JSX.Element }) {
@@ -105,5 +160,6 @@ export const contextMenuPage: GalleryPage = {
   id: "context-menu",
   title: "右键菜单 ContextMenu",
   description: "在内容上按右键或长按，列出可以对它做的操作。",
+  Showcase: FolderScene,
   Content: ContextMenus,
 };

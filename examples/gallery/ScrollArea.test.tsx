@@ -1,14 +1,16 @@
 import { expect, test } from "nsh/test";
-import { gallery } from "./testing";
+import { gallery, reveal } from "./testing";
 
 type App = Awaited<ReturnType<typeof gallery>>;
 const at = (app: App, selector: string) => app.layout(selector)!;
 
 test("纵向、横向滚动", async () => {
   const app = await gallery("scroll-area");
+  await reveal(app, "id:vertical");
   const down = at(app, "id:vertical >> text:v1.40.0").y;
   await app.wheel("id:vertical", { y: 100 });
   expect(at(app, "id:vertical >> text:v1.40.0").y).toBe(down - 100);
+  await reveal(app, "id:horizontal");
   const across = at(app, "id:horizontal >> text:城市夜景").x;
   await app.wheel("id:horizontal", { x: 100 });
   expect(at(app, "id:horizontal >> text:城市夜景").x).toBe(across - 100);
@@ -16,7 +18,7 @@ test("纵向、横向滚动", async () => {
 
 test("两个方向都能滚，外框不动", async () => {
   const app = await gallery("scroll-area");
-  await app.wheel("text:横向", { y: 2000 });
+  await reveal(app, "id:both");
   const seat = "id:both >> text:5 排 3 座";
   const before = at(app, seat);
   const frame = at(app, "id:both");

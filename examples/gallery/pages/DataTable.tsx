@@ -1,6 +1,28 @@
 import { signal, Text, View } from "nsh";
 import { Button, DataTable, type DataTableColumn, Icon, Input } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
+
+/** 收款记录：搜索、排序、翻页。 */
+function PaymentsScene() {
+  const word = signal("");
+  return (
+    <Scene class="max-w-2xl gap-4 p-5">
+      <SceneTitle title="收款记录" detail="点列名可以排序。">
+        <Button variant="outline" size="sm" iconStart={<Icon name="download" />}>
+          导出
+        </Button>
+      </SceneTitle>
+      <Input
+        accessibilityLabel="搜索收款"
+        placeholder="搜索编号或邮箱"
+        value={word()}
+        onChange={({ value }) => word.set(value)}
+        class="max-w-xs"
+      />
+      <DataTable accessibilityLabel="收款记录" columns={columns} data={few} filter={word()} pageSize={5} />
+    </Scene>
+  );
+}
 
 interface Payment {
   id: string;
@@ -117,5 +139,6 @@ export const dataTablePage: GalleryPage = {
   id: "data-table",
   title: "数据表格 DataTable",
   description: "排序、筛选、多选、翻页，数据多也能流畅滚动。",
+  Showcase: PaymentsScene,
   Content: DataTables,
 };

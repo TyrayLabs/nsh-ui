@@ -1,6 +1,27 @@
 import { View } from "nsh";
 import { Blockquote, InlineCode, Typography, TypographyList, type TypographyVariant } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, Section } from "./section";
+
+/** 一篇文章的排版。 */
+function ArticleScene() {
+  return (
+    <Scene class="max-w-xl gap-5 px-10 py-9">
+      <View class="gap-2">
+        <Typography variant="h2" class="border-b-0 pb-0">
+          一个人走完北坡
+        </Typography>
+        <Typography variant="muted">林晓，12 月 20 日，大约 6 分钟读完</Typography>
+      </View>
+      <Typography variant="lead">出发前，我以为难的是上坡。</Typography>
+      <Typography>
+        第一天走了 14 公里，脚没事，肩膀先疼了。背包里有一半的东西直到下山都没有用过，包括那本一页没翻的书。
+      </Typography>
+      <Blockquote>带得少一点，看见的就多一点。</Blockquote>
+      <Typography>第二天我把能寄走的都寄走了，只留下三样：</Typography>
+      <TypographyList items={["一件挡风的外套", "两瓶水", "一张纸质地图"]} />
+    </Scene>
+  );
+}
 
 const samples: [TypographyVariant, string][] = [
   ["h1", "一级标题：山里的一周"],
@@ -39,5 +60,6 @@ export const typographyPage: GalleryPage = {
   id: "typography",
   title: "排版 Typography",
   description: "文章里的标题、正文、引用和列表。",
+  Showcase: ArticleScene,
   Content: Texts,
 };

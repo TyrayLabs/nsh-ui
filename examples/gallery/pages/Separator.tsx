@@ -1,6 +1,42 @@
 import { Text, View } from "nsh";
-import { Separator } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { Avatar, Button, Separator } from "nsh-ui";
+import { portrait } from "./sample";
+import { type GalleryPage, Scene, Section } from "./section";
+
+/** 作者主页，用细线分开数字和内容。 */
+function AuthorScene() {
+  const numbers: [string, string][] = [
+    ["128", "文章"],
+    ["3,420", "关注者"],
+    ["96", "正在关注"],
+  ];
+  return (
+    <Scene class="max-w-md gap-5 p-6">
+      <View class="flex-row items-center gap-4">
+        <Avatar size="lg" name="林晓" src={portrait("#7d8fa8")} />
+        <View class="min-w-0 flex-1">
+          <Text class="text-base font-semibold text-card-foreground">林晓</Text>
+          <Text class="text-sm text-muted-foreground">写山，也写人。</Text>
+        </View>
+        <Button>关注</Button>
+      </View>
+      <Separator />
+      <View class="flex-row items-center">
+        {numbers.map(([value, name], i) => (
+          <>
+            {i > 0 ? <Separator orientation="vertical" class="h-8 self-center" /> : null}
+            <View class="flex-1 items-center">
+              <Text class="text-lg font-semibold text-card-foreground tabular-nums">{value}</Text>
+              <Text class="text-xs text-muted-foreground">{name}</Text>
+            </View>
+          </>
+        ))}
+      </View>
+      <Separator />
+      <Text class="text-sm text-card-foreground">最近在写一组关于清晨的文章，每周三更新。</Text>
+    </Scene>
+  );
+}
 
 function Separators() {
   return (
@@ -32,5 +68,6 @@ export const separatorPage: GalleryPage = {
   id: "separator",
   title: "分隔线 Separator",
   description: "分开两组内容。",
+  Showcase: AuthorScene,
   Content: Separators,
 };

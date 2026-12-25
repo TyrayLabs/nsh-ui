@@ -1,6 +1,74 @@
-import { signal, View } from "nsh";
-import { Button, Icon, Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { signal, Text, View } from "nsh";
+import {
+  Avatar,
+  Badge,
+  type BadgeVariant,
+  Button,
+  Icon,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "nsh-ui";
+import { portrait } from "./sample";
+import { type GalleryPage, Scene, Section } from "./section";
+
+const projects: { name: string; owner: string; tone: string; state: string; look: BadgeVariant; due: string }[] = [
+  { name: "官网改版", owner: "林晓", tone: "#7d8fa8", state: "进行中", look: "secondary", due: "1 月 12 日" },
+  { name: "Windows 安装包", owner: "周远", tone: "#a58b74", state: "已延期", look: "destructive", due: "12 月 20 日" },
+  { name: "帮助中心", owner: "陈默", tone: "#7f9a86", state: "进行中", look: "secondary", due: "1 月 28 日" },
+  { name: "用户访谈", owner: "林晓", tone: "#7d8fa8", state: "未开始", look: "outline", due: "2 月 5 日" },
+];
+
+/** 团队的项目列表。 */
+function ProjectsScene() {
+  return (
+    <Scene class="max-w-2xl">
+      <View class="flex-row items-center gap-3 px-5 py-4">
+        <View class="min-w-0 flex-1 gap-0.5">
+          <Text class="text-base font-semibold text-card-foreground">项目</Text>
+          <Text class="text-sm text-muted-foreground">4 个项目，1 个已延期</Text>
+        </View>
+        <Button size="sm" iconStart={<Icon name="plus" />}>
+          新建项目
+        </Button>
+      </View>
+      <View class="border-t border-border px-3 pb-1">
+        <Table accessibilityLabel="项目">
+          <TableHeader>
+            <TableRow>
+              <TableHead class="flex-2">名称</TableHead>
+              <TableHead>负责人</TableHead>
+              <TableHead>状态</TableHead>
+              <TableHead class="text-right">截止日期</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {projects.map((project) => (
+              <TableRow>
+                <TableCell class="flex-2 font-medium">{project.name}</TableCell>
+                <TableCell>
+                  <View class="flex-row items-center gap-2">
+                    <Avatar size="sm" name={project.owner} src={portrait(project.tone)} />
+                    <Text class="text-sm text-card-foreground">{project.owner}</Text>
+                  </View>
+                </TableCell>
+                <TableCell class="items-start">
+                  <Badge variant={project.look}>{project.state}</Badge>
+                </TableCell>
+                <TableCell class="text-right tabular-nums">{project.due}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </View>
+    </Scene>
+  );
+}
 
 const invoices = [
   { id: "INV001", status: "已付款", method: "信用卡", amount: "¥250.00" },
@@ -122,5 +190,6 @@ export const tablePage: GalleryPage = {
   id: "table",
   title: "表格 Table",
   description: "用行和列展示不多的数据。",
+  Showcase: ProjectsScene,
   Content: Tables,
 };

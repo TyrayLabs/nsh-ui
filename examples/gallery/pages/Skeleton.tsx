@@ -1,6 +1,55 @@
-import { signal, Text, View } from "nsh";
-import { Avatar, Button, Skeleton } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { Image, signal, Text, View } from "nsh";
+import { Avatar, Button, Icon, Skeleton } from "nsh-ui";
+import { landscape, portrait } from "./sample";
+import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
+
+/** 文章列表，加载时先占好位置，内容出来后不跳动。 */
+function FeedScene() {
+  const ready = signal(false);
+  const articles: [string, string, string][] = [
+    ["山里的一周", "林晓", "#7d8fa8"],
+    ["第一次一个人出门", "周远", "#a58b74"],
+  ];
+  return (
+    <Scene class="max-w-lg gap-5 p-6">
+      <SceneTitle title="推荐阅读">
+        <Button
+          variant="outline"
+          size="sm"
+          iconStart={<Icon name={ready() ? "refresh-cw" : "eye"} />}
+          onPress={() => ready.update((on) => !on)}
+        >
+          {ready() ? "重新加载" : "显示内容"}
+        </Button>
+      </SceneTitle>
+      <View class="flex-row gap-4">
+        {articles.map(([title, author, tone]) => (
+          <View class="flex-1 gap-3">
+            {ready() ? (
+              <>
+                <Image src={landscape} accessibilityLabel={`${title}的配图`} class="aspect-video w-full rounded-lg object-cover" />
+                <Text class="h-5 text-sm font-medium text-card-foreground">{title}</Text>
+                <View class="flex-row items-center gap-2">
+                  <Avatar size="sm" name={author} src={portrait(tone)} />
+                  <Text class="text-xs text-muted-foreground">{author}</Text>
+                </View>
+              </>
+            ) : (
+              <>
+                <Skeleton class="aspect-video w-full rounded-lg" />
+                <Skeleton class="h-5 w-3/4" />
+                <View class="flex-row items-center gap-2">
+                  <Skeleton class="size-6 rounded-full" />
+                  <Skeleton class="h-4 w-12" />
+                </View>
+              </>
+            )}
+          </View>
+        ))}
+      </View>
+    </Scene>
+  );
+}
 
 function Skeletons() {
   const loaded = signal(false);
@@ -46,5 +95,6 @@ export const skeletonPage: GalleryPage = {
   id: "skeleton",
   title: "骨架屏 Skeleton",
   description: "内容加载时先占住位置。",
+  Showcase: FeedScene,
   Content: Skeletons,
 };

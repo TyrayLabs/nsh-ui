@@ -1,7 +1,91 @@
 import { signal, Text, View } from "nsh";
 import { Popover } from "nsh/base";
-import { ButtonGroup, ButtonGroupButton, ButtonGroupSeparator, ButtonGroupText, Icon } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { Avatar, ButtonGroup, ButtonGroupButton, ButtonGroupSeparator, ButtonGroupText, Icon } from "nsh-ui";
+import { portrait } from "./sample";
+import { type GalleryPage, Row, Scene, Section } from "./section";
+
+const mails = [
+  {
+    from: "周远",
+    tone: "#a58b74",
+    time: "上午 9:24",
+    subject: "周五的发布安排",
+    body: "安装包已经传好，周五上午十点开始推送。发布说明还差一段升级提示，你下班前补上就行。",
+  },
+  {
+    from: "林晓",
+    tone: "#7d8fa8",
+    time: "昨天",
+    subject: "新版图标定稿",
+    body: "浅色和深色两套都放在共享文件夹里了，尺寸从 16 到 512 都有。有不清楚的地方直接回我。",
+  },
+  {
+    from: "陈默",
+    tone: "#7f9a86",
+    time: "周一",
+    subject: "上海的会议室订好了",
+    body: "周三下午两点，三楼的大会议室，能坐十二个人。投影和白板都有，电脑带上转接头。",
+  },
+];
+
+/** 邮件窗口的工具栏。 */
+function MailScene() {
+  const index = signal(0);
+  const mail = () => mails[index()];
+  return (
+    <Scene class="max-w-xl">
+      <View class="flex-row flex-wrap items-center gap-2 border-b border-border p-3">
+        <ButtonGroup accessibilityLabel="处理邮件">
+          <ButtonGroupButton variant="outline" iconStart={<Icon name="archive" />}>
+            归档
+          </ButtonGroupButton>
+          <ButtonGroupButton variant="outline" iconStart={<Icon name="clock" />}>
+            稍后
+          </ButtonGroupButton>
+          <ButtonGroupButton variant="outline" size="icon" accessibilityLabel="删除">
+            <Icon name="trash-2" />
+          </ButtonGroupButton>
+        </ButtonGroup>
+        <View class="flex-1" />
+        <ButtonGroup accessibilityLabel="切换邮件">
+          <ButtonGroupText>{`${index() + 1} / ${mails.length}`}</ButtonGroupText>
+          <ButtonGroupButton
+            variant="outline"
+            size="icon"
+            accessibilityLabel="上一封"
+            disabled={index() === 0}
+            onPress={() => index.update((n) => n - 1)}
+          >
+            <Icon name="chevron-left" />
+          </ButtonGroupButton>
+          <ButtonGroupButton
+            variant="outline"
+            size="icon"
+            accessibilityLabel="下一封"
+            disabled={index() === mails.length - 1}
+            onPress={() => index.update((n) => n + 1)}
+          >
+            <Icon name="chevron-right" />
+          </ButtonGroupButton>
+        </ButtonGroup>
+      </View>
+      <View class="gap-4 p-5">
+        <View class="flex-row items-center gap-3">
+          <Avatar name={mail().from} src={portrait(mail().tone)} />
+          <View class="min-w-0 flex-1">
+            <Text class="text-sm font-medium text-card-foreground">{mail().from}</Text>
+            <Text class="text-xs text-muted-foreground">发给我</Text>
+          </View>
+          <Text class="text-xs text-muted-foreground">{mail().time}</Text>
+        </View>
+        <View class="gap-1.5">
+          <Text class="text-base font-semibold text-card-foreground">{mail().subject}</Text>
+          <Text class="text-sm text-muted-foreground">{mail().body}</Text>
+        </View>
+      </View>
+    </Scene>
+  );
+}
 
 function ButtonGroups() {
   const count = signal(1);
@@ -166,5 +250,6 @@ export const buttonGroupPage: GalleryPage = {
   id: "button-group",
   title: "按钮组 ButtonGroup",
   description: "把相关的按钮拼成一整条。",
+  Showcase: MailScene,
   Content: ButtonGroups,
 };

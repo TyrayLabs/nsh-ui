@@ -1,7 +1,87 @@
 import { signal, Text, View } from "nsh";
-import { Button, Dialog, DialogBody, DialogClose, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "nsh-ui";
+import {
+  Avatar,
+  Button,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Field,
+  FieldLabel,
+  Icon,
+  type IconName,
+  Input,
+} from "nsh-ui";
 import { DemoField } from "./demo-field";
-import { type GalleryPage, Row, Section } from "./section";
+import { portrait } from "./sample";
+import { type GalleryPage, Row, Scene, Section } from "./section";
+
+/** 个人主页，点“编辑”打开对话框，保存后名片跟着变。 */
+function ProfileScene() {
+  const name = signal("林小满");
+  const job = signal("产品设计师");
+  const draft = { name: signal(""), job: signal("") };
+  const facts: [IconName, string][] = [
+    ["map-pin", "杭州"],
+    ["mail", "xiaoman@example.com"],
+    ["clock", "通常 9:00 到 18:00 在线"],
+  ];
+  return (
+    <Scene class="max-w-md gap-5 p-6">
+      <View class="flex-row items-center gap-4">
+        <Avatar size="lg" name="林小满" src={portrait("#7d8fa8")} />
+        <View class="min-w-0 flex-1 gap-0.5">
+          <Text class="text-base font-semibold text-card-foreground">{name()}</Text>
+          <Text class="text-sm text-muted-foreground">{job()}</Text>
+        </View>
+        <Dialog
+          onOpenChange={(e) => {
+            if (!e.open) return;
+            draft.name.set(name());
+            draft.job.set(job());
+          }}
+          trigger={<Button variant="outline">编辑名片</Button>}
+        >
+          <DialogHeader>
+            <DialogTitle>编辑名片</DialogTitle>
+            <DialogDescription>同事会在评论和日程里看到这些信息。</DialogDescription>
+          </DialogHeader>
+          <Field>
+            <FieldLabel>名字</FieldLabel>
+            <Input value={draft.name()} onChange={({ value }) => draft.name.set(value)} />
+          </Field>
+          <Field>
+            <FieldLabel>职位</FieldLabel>
+            <Input value={draft.job()} onChange={({ value }) => draft.job.set(value)} />
+          </Field>
+          <DialogFooter>
+            <DialogClose>取消</DialogClose>
+            <DialogClose
+              variant="default"
+              onPress={() => {
+                name.set(draft.name());
+                job.set(draft.job());
+              }}
+            >
+              保存
+            </DialogClose>
+          </DialogFooter>
+        </Dialog>
+      </View>
+      <View class="gap-3 border-t border-border pt-5">
+        {facts.map(([icon, text]) => (
+          <View class="flex-row items-center gap-3">
+            <Icon name={icon} class="size-4 tint-muted-foreground" />
+            <Text class="text-sm text-card-foreground">{text}</Text>
+          </View>
+        ))}
+      </View>
+    </Scene>
+  );
+}
 
 const terms = [
   "本协议说明你使用本服务时双方的权利和义务。注册账号即表示你已阅读并同意全部条款。",
@@ -129,5 +209,6 @@ export const dialogPage: GalleryPage = {
   id: "dialog",
   title: "对话框 Dialog",
   description: "盖在页面上的窗口，处理完才能回到页面。",
+  Showcase: ProfileScene,
   Content: Dialogs,
 };

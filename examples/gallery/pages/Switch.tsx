@@ -1,6 +1,47 @@
 import { signal, Text, View } from "nsh";
-import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldTitle, Label, Switch } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldTitle,
+  Icon,
+  type IconName,
+  Label,
+  Switch,
+} from "nsh-ui";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+const channels: [IconName, string, string, boolean][] = [
+  ["message-square", "评论和回复", "有人在文档里提到你时提醒。", true],
+  ["calendar", "日程提醒", "会议开始前 10 分钟提醒。", true],
+  ["mail", "每周摘要", "每周一早上发到你的邮箱。", false],
+];
+
+/** 通知设置。 */
+function NotificationScene() {
+  return (
+    <Scene class="max-w-md">
+      <View class="p-6 pb-4">
+        <SceneTitle title="通知" detail="选择哪些事情需要提醒你。" />
+      </View>
+      {channels.map(([icon, name, detail, on]) => (
+        <View class="flex-row items-center gap-4 border-t border-border px-6 py-4">
+          <Icon name={icon} class="size-4 tint-muted-foreground" />
+          <Field orientation="horizontal" class="flex-1">
+            <FieldContent>
+              <FieldLabel>{name}</FieldLabel>
+              <FieldDescription>{detail}</FieldDescription>
+            </FieldContent>
+            <Switch defaultChecked={on} />
+          </Field>
+        </View>
+      ))}
+    </Scene>
+  );
+}
 
 function Switches() {
   const airplane = signal(false);
@@ -67,5 +108,6 @@ export const switchPage: GalleryPage = {
   id: "switch",
   title: "开关 Switch",
   description: "打开或关闭一项设置，立即生效。",
+  Showcase: NotificationScene,
   Content: Switches,
 };

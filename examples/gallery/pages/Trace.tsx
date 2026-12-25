@@ -1,6 +1,51 @@
-import { View } from "nsh";
-import { Icon, Spinner, Trace, TraceCollapsible, TraceDescription, TraceLine, TraceTitle } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { Text, View } from "nsh";
+import {
+  Bubble,
+  BubbleContent,
+  Icon,
+  Spinner,
+  Trace,
+  TraceCollapsible,
+  TraceDescription,
+  TraceLine,
+  TraceTitle,
+} from "nsh-ui";
+import { type GalleryPage, Scene, Section } from "./section";
+
+/** 助手的回答，上面能展开看它做了什么。 */
+function AssistantScene() {
+  return (
+    <Scene class="max-w-lg gap-5 p-6">
+      <Bubble align="end">
+        <BubbleContent>上周的退货为什么变多了？</BubbleContent>
+      </Bubble>
+      <Trace>
+        <TraceCollapsible
+          defaultOpen
+          trigger={
+            <TraceLine>
+              <Icon name="chart-column" />
+              <TraceTitle>查了上周的订单</TraceTitle>
+              <TraceDescription>用时 6 秒</TraceDescription>
+            </TraceLine>
+          }
+        >
+          <Trace>
+            {["1,204 笔订单，61 笔退货", "退货集中在无线耳机，占 44 笔", "对比了前四周的退货原因"].map((text) => (
+              <TraceLine>
+                <Icon name="check" />
+                <TraceTitle>{text}</TraceTitle>
+              </TraceLine>
+            ))}
+          </Trace>
+        </TraceCollapsible>
+      </Trace>
+      <Text class="text-sm leading-relaxed text-card-foreground">
+        主要是 12 月 15 日到货的那批无线耳机，有 38 位顾客反映左耳没有声音。建议先停售这一批，并主动联系已经收货的顾客换货。
+      </Text>
+    </Scene>
+  );
+}
 
 function Traces() {
   return (
@@ -69,5 +114,6 @@ export const tracePage: GalleryPage = {
   id: "trace",
   title: "执行过程 Trace",
   description: "显示助手做了哪些步骤，能展开看细节。",
+  Showcase: AssistantScene,
   Content: Traces,
 };

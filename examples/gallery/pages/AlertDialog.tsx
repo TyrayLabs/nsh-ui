@@ -11,7 +11,58 @@ import {
   Button,
   Icon,
 } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+/** 项目设置里的危险操作，删除前要确认。 */
+function DangerScene() {
+  const gone = signal(false);
+  return (
+    <Scene class="max-w-lg">
+      <View class="p-6">
+        <SceneTitle title="官网改版" detail={gone() ? "项目已删除" : "3 位成员，最后修改于昨天"}>
+          {gone() ? (
+            <Button variant="outline" size="sm" onPress={() => gone.set(false)}>
+              恢复示例
+            </Button>
+          ) : null}
+        </SceneTitle>
+      </View>
+      <View class="flex-row items-center gap-4 border-t border-border px-6 py-4">
+        <View class="min-w-0 flex-1 gap-1">
+          <Text class="text-sm font-medium text-card-foreground">归档项目</Text>
+          <Text class="text-sm text-muted-foreground">不再出现在列表里，随时可以恢复。</Text>
+        </View>
+        <Button variant="outline" disabled={gone()}>
+          归档
+        </Button>
+      </View>
+      <View class="flex-row items-center gap-4 border-t border-border px-6 py-4">
+        <View class="min-w-0 flex-1 gap-1">
+          <Text class="text-sm font-medium text-card-foreground">删除项目</Text>
+          <Text class="text-sm text-muted-foreground">文件和评论会一起删除，不能恢复。</Text>
+        </View>
+        <AlertDialog
+          trigger={
+            <Button variant="destructive" disabled={gone()}>
+              删除项目
+            </Button>
+          }
+        >
+          <AlertDialogHeader>
+            <AlertDialogTitle>删除“官网改版”？</AlertDialogTitle>
+            <AlertDialogDescription>42 个文件和所有评论会永久删除，3 位成员都将无法访问。</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>保留项目</AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onPress={() => gone.set(true)}>
+              永久删除
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialog>
+      </View>
+    </Scene>
+  );
+}
 
 function AlertDialogs() {
   const deleted = signal(0);
@@ -152,5 +203,6 @@ export const alertDialogPage: GalleryPage = {
   id: "alert-dialog",
   title: "确认对话框 AlertDialog",
   description: "重要操作前请用户确认，点外面不会关闭。",
+  Showcase: DangerScene,
   Content: AlertDialogs,
 };

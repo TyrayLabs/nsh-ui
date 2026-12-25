@@ -1,6 +1,33 @@
 import { signal, Text, View } from "nsh";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+const help: [string, string, string][] = [
+  ["seats", "加一位同事要多少钱？", "每人每月 39 元，按剩余天数计算，从下一次扣款里一起收。"],
+  ["export", "停用以后数据还在吗？", "数据会保留 90 天。这段时间里可以随时导出，或重新启用账号。"],
+  ["limit", "单个文件最大多少？", "个人版 100 MB，团队版 2 GB。超过时会提示你先压缩。"],
+];
+
+/** 帮助中心的常见问题。 */
+function HelpScene() {
+  return (
+    <Scene class="max-w-lg gap-3 p-6">
+      <SceneTitle title="常见问题" detail="没找到答案？工作日 9:00 到 18:00 可以联系客服。">
+        <Button size="sm" variant="outline">
+          联系客服
+        </Button>
+      </SceneTitle>
+      <Accordion defaultValue={["seats"]}>
+        {help.map(([value, question, answer]) => (
+          <AccordionItem value={value}>
+            <AccordionTrigger>{question}</AccordionTrigger>
+            <AccordionContent accessibilityLabel={question}>{answer}</AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </Scene>
+  );
+}
 
 const faq: [string, string, string][] = [
   ["ship", "下单后多久发货？", "工作日下午 3 点前下单，当天发货；之后下单，第二天发货。"],
@@ -61,5 +88,6 @@ export const accordionPage: GalleryPage = {
   id: "accordion",
   title: "折叠面板 Accordion",
   description: "几段内容叠在一起，按标题展开。",
+  Showcase: HelpScene,
   Content: Accordions,
 };

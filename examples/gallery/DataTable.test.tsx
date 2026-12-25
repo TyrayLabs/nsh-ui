@@ -1,5 +1,5 @@
 import { type App, expect, test } from "nsh/test";
-import { gallery, tabTo } from "./testing";
+import { gallery, reveal, tabTo } from "./testing";
 
 /** 表格里现在画出来的编号。 */
 const ids = (app: App, table: string) => app.texts(`id:${table} >> text:/^P\\d{6}$/`);
@@ -117,7 +117,7 @@ test("全选可以用 Tab 到达并用空格切换", async () => {
 test("十万行：只画看得见的行，滚到很远也对，排序不卡住", async () => {
   const app = await gallery("data-table");
   expect(ids(app, "many").length).toBeLessThan(40);
-  await app.wheel("text:/^点一行/", { y: 600 });
+  await reveal(app, "id:many");
   await app.wheel("id:many", { y: 37 * 50_000 });
   await app.waitFor("id:many >> text:P050001");
   expect(ids(app, "many").length).toBeLessThan(40);

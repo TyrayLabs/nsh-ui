@@ -1,5 +1,6 @@
 import { signal, Text, View } from "nsh";
 import {
+  Avatar,
   Carousel,
   CarouselContent,
   CarouselItem,
@@ -8,7 +9,47 @@ import {
   CarouselPaginationItem,
   CarouselPrevious,
 } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { portrait } from "./sample";
+import { type GalleryPage, Scene, Section } from "./section";
+
+const reviews: [string, string, string, string][] = [
+  ["林晓", "#7d8fa8", "产品设计师", "以前找一份定稿要问三个人，现在搜一下就有。"],
+  ["周远", "#a58b74", "前端工程师", "离线也能写，在高铁上改方案再也不用等信号。"],
+  ["陈默", "#7f9a86", "项目经理", "开会时大家看的是同一份文档，会短了一半。"],
+];
+
+/** 用户评价，左右翻看。 */
+function ReviewsScene() {
+  return (
+    <Scene class="max-w-lg py-8">
+      <Carousel accessibilityLabel="用户评价" looping class="mx-14">
+        <CarouselContent>
+          {reviews.map(([name, tone, job, text], i) => (
+            <CarouselItem accessibilityLabel={`第 ${i + 1} 条评价，共 ${reviews.length} 条`}>
+              <View class="min-h-40 items-center justify-center gap-5">
+                <Text class="text-center text-lg font-medium text-card-foreground">{text}</Text>
+                <View class="flex-row items-center gap-3">
+                  <Avatar name={name} src={portrait(tone)} />
+                  <View>
+                    <Text class="text-sm font-medium text-card-foreground">{name}</Text>
+                    <Text class="text-xs text-muted-foreground">{job}</Text>
+                  </View>
+                </View>
+              </View>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+        <CarouselPagination>
+          {reviews.map((_, i) => (
+            <CarouselPaginationItem index={i} />
+          ))}
+        </CarouselPagination>
+      </Carousel>
+    </Scene>
+  );
+}
 
 const places = ["外滩", "西湖", "黄山", "洱海", "敦煌"];
 
@@ -96,5 +137,6 @@ export const carouselPage: GalleryPage = {
   id: "carousel",
   title: "轮播 Carousel",
   description: "一次看一张或几张，左右滑动或按方向键切换。",
+  Showcase: ReviewsScene,
   Content: Carousels,
 };

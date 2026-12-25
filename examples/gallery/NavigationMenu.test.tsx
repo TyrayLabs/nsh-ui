@@ -12,7 +12,7 @@ test("按下打开面板，按链接后关闭", async () => {
   await app.waitFor("text:打开了“安装”。");
   expect(expanded(app, "start")).toBe(false);
   await app.wait(300);
-  expect(app.count("text:排版")).toBe(0);
+  expect(app.count("text:标题、段落和列表的样式。")).toBe(0);
 });
 
 test("展开一项后，鼠标移到另一项会换过去；没有展开时不会", async () => {
@@ -24,7 +24,7 @@ test("展开一项后，鼠标移到另一项会换过去；没有展开时不�
   await app.hover("id:components");
   expect(expanded(app, "start")).toBe(false);
   expect(expanded(app, "components")).toBe(true);
-  await app.waitFor("text:悬停卡片");
+  await app.waitFor("text:鼠标停在链接上时，先看一眼内容。");
 });
 
 test("键盘可以打开，Tab 进入面板，Esc 关闭并回到按钮", async () => {

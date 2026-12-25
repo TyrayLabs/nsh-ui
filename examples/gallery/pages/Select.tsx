@@ -1,7 +1,46 @@
 import { signal, Text, View } from "nsh";
 import type { SelectItem } from "nsh/base";
-import { Select } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { Button, Select, Separator } from "nsh-ui";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+/** 语言和地区设置。 */
+function RegionScene() {
+  const rows: [string, string, SelectItem[]][] = [
+    [
+      "界面语言",
+      "zh",
+      [
+        { value: "zh", title: "简体中文" },
+        { value: "en", title: "English" },
+        { value: "ja", title: "日本語" },
+      ],
+    ],
+    ["时区", "北京时间", zones],
+    [
+      "每周从哪天开始",
+      "mon",
+      [
+        { value: "mon", title: "星期一" },
+        { value: "sun", title: "星期日" },
+      ],
+    ],
+  ];
+  return (
+    <Scene class="max-w-md gap-5 p-6">
+      <SceneTitle title="语言和地区" detail="影响日期、时间和界面文字。" />
+      <Separator />
+      {rows.map(([name, value, items]) => (
+        <View class="flex-row items-center gap-4">
+          <Text class="flex-1 text-sm font-medium text-card-foreground">{name}</Text>
+          <Select items={items} defaultValue={value} accessibilityLabel={name} class="w-44" />
+        </View>
+      ))}
+      <View class="flex-row justify-end">
+        <Button>保存</Button>
+      </View>
+    </Scene>
+  );
+}
 
 const fruits: SelectItem[] = [
   { value: "apple", title: "苹果" },
@@ -138,5 +177,6 @@ export const selectPage: GalleryPage = {
   id: "select",
   title: "下拉选择 Select",
   description: "从列表里选一个值。",
+  Showcase: RegionScene,
   Content: Selects,
 };

@@ -1,5 +1,6 @@
 import { signal, Text, View } from "nsh";
 import {
+  Button,
   Icon,
   type IconName,
   NavigationMenu,
@@ -8,7 +9,56 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, Section } from "./section";
+
+const features: [string, string][] = [
+  ["实时协作", "几个人同时改一份文档，不会互相覆盖。"],
+  ["版本记录", "随时回到之前的任意一版。"],
+  ["离线可用", "没有网络也能写，联网后自动同步。"],
+];
+
+/** 网站顶部的导航。 */
+function WebsiteScene() {
+  return (
+    <Scene class="max-w-2xl">
+      <View class="flex-row items-center gap-3 border-b border-border px-5 py-2.5">
+        <View class="flex-row items-center gap-2">
+          <View class="size-6 items-center justify-center rounded-md bg-primary">
+            <Icon name="layout-grid" class="size-3.5 tint-primary-foreground" />
+          </View>
+          <Text class="text-sm font-semibold text-card-foreground">北坡</Text>
+        </View>
+        <NavigationMenu accessibilityLabel="网站导航">
+          <NavigationMenuList>
+            <NavigationMenuItem class="w-80" trigger={<NavigationMenuTrigger>功能</NavigationMenuTrigger>}>
+              {features.map(([title, description]) => (
+                <Entry title={title} description={description} onPress={() => {}} />
+              ))}
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuLink>定价</NavigationMenuLink>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuLink>博客</NavigationMenuLink>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+        <View class="flex-1" />
+        <Button size="sm">免费试用</Button>
+      </View>
+      <View class="items-center gap-3 px-6 py-14">
+        <Text class="text-center text-2xl font-semibold tracking-tight text-card-foreground">写文档，不用等来等去</Text>
+        <Text class="max-w-sm text-center text-sm text-muted-foreground">
+          笔记、方案和会议记录放在一起，谁都能找到最新版。
+        </Text>
+        <View class="flex-row gap-2 pt-2">
+          <Button>开始使用</Button>
+          <Button variant="outline">观看演示</Button>
+        </View>
+      </View>
+    </Scene>
+  );
+}
 
 const start: [string, string][] = [
   ["介绍", "这套组件是什么，适合做什么样的应用。"],
@@ -112,5 +162,6 @@ export const navigationMenuPage: GalleryPage = {
   id: "navigation-menu",
   title: "导航菜单 NavigationMenu",
   description: "一排链接，其中一些按下后弹出面板。",
+  Showcase: WebsiteScene,
   Content: NavigationMenus,
 };

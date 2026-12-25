@@ -74,31 +74,31 @@ test("执行过程：点击和键盘都能展开收起", async () => {
 
 test("问卷：必答题不能空着，答案会一起提交", async () => {
   const app = await gallery("questionnaire");
-  await app.press("role:button[下一题]");
+  await app.press("id:trip >> role:button[下一题]");
   await app.waitFor("text:请先回答这个问题");
   await app.press("id:choice-nature");
   expect(app.count("text:请先回答这个问题")).toBe(0);
   expect(app.accessibility("id:choice-nature")?.checked).toBe("true");
-  await app.press("role:button[下一题]");
+  await app.press("id:trip >> role:button[下一题]");
   await app.press("id:choice-crowd");
   await app.press("id:choice-walk");
-  await app.press("role:button[上一题]");
+  await app.press("id:trip >> role:button[上一题]");
   expect(app.accessibility("id:choice-nature")?.checked).toBe("true");
-  await app.press("role:button[下一题]");
-  await app.press("role:button[下一题]");
+  await app.press("id:trip >> role:button[下一题]");
+  await app.press("id:trip >> role:button[下一题]");
   await app.type("id:input-note", "有老人同行");
-  await app.press("role:button[提交]");
+  await app.press("id:trip >> role:button[提交]");
   await app.waitFor("text:已提交：nature；crowd、walk；有老人同行");
 });
 
 test("问卷：可以跳过不是必答的题", async () => {
   const app = await gallery("questionnaire");
-  expect(app.count("role:button[跳过]")).toBe(0);
+  expect(app.count("id:trip >> role:button[跳过]")).toBe(0);
   await app.press("id:choice-food");
-  await app.press("role:button[下一题]");
+  await app.press("id:trip >> role:button[下一题]");
   await app.press("id:choice-early");
-  await app.press("role:button[跳过]");
-  await app.press("role:button[跳过]");
+  await app.press("id:trip >> role:button[跳过]");
+  await app.press("id:trip >> role:button[跳过]");
   await app.waitFor("text:已提交：food；无；无");
 });
 

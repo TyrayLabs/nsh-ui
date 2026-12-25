@@ -1,6 +1,33 @@
 import { keymap, signal, Text, View } from "nsh";
-import { Button, Command, CommandDialog, type CommandItem, Kbd } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { Button, Command, CommandDialog, type CommandItem, Icon, Kbd } from "nsh-ui";
+import { type GalleryPage, Row, Scene, Section } from "./section";
+
+const actions: CommandItem[] = [
+  { id: "new", label: "新建文档", icon: "file-plus", group: "常用", shortcut: "mod+n" },
+  { id: "find", label: "在项目里查找", icon: "folder-search", group: "常用", shortcut: "mod+shift+f" },
+  { id: "invite", label: "邀请同事", icon: "users", group: "常用" },
+  { id: "roadmap", label: "产品路线图", icon: "file-text", group: "最近打开" },
+  { id: "notes", label: "周会记录", icon: "file-text", group: "最近打开" },
+];
+
+/** 应用里的快速启动。 */
+function LauncherScene() {
+  const last = signal("");
+  return (
+    <Scene class="max-w-lg">
+      <Command
+        items={actions}
+        placeholder="想做什么？"
+        accessibilityLabel="快速启动"
+        onSelect={({ id }) => last.set(actions.find((a) => a.id === id)?.label ?? "")}
+      />
+      <View class="flex-row items-center gap-2 border-t border-border bg-muted/50 px-4 py-2.5">
+        <Icon name="corner-down-left" class="size-3.5 tint-muted-foreground" />
+        <Text class="text-xs text-muted-foreground">{last() ? `刚刚打开了${last()}` : "上下键选择，回车打开"}</Text>
+      </View>
+    </Scene>
+  );
+}
 
 const commands: CommandItem[] = [
   { id: "calendar", label: "日历", icon: "calendar", group: "建议", keywords: ["rili"] },
@@ -70,5 +97,6 @@ export const commandPage: GalleryPage = {
   id: "command",
   title: "命令面板 Command",
   description: "搜索并执行命令。",
+  Showcase: LauncherScene,
   Content: Commands,
 };

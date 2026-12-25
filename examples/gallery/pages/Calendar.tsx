@@ -1,6 +1,43 @@
 import { signal, Text, View } from "nsh";
-import { Calendar, type CalendarValue } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { Button, Calendar, type CalendarValue } from "nsh-ui";
+import { type GalleryPage, Scene, Section } from "./section";
+
+const times = ["09:30", "10:00", "10:30", "14:00", "14:30", "15:30"];
+
+/** 预约时间：左边选日期，右边选时段。 */
+function BookingScene() {
+  const date = signal<CalendarValue>("2026-12-28");
+  const time = signal("10:00");
+  const label = () => {
+    const [, month, day] = String(date() ?? "").split("-");
+    return day ? `${Number(month)} 月 ${Number(day)} 日 ${time()}` : "先选一天";
+  };
+  return (
+    <Scene class="max-w-lg">
+      <View class="flex-row flex-wrap">
+        <Calendar
+          value={date()}
+          defaultMonth="2026-12-01"
+          disabledMatcher={[0, 6]}
+          onChange={({ value }) => date.set(value)}
+          class="bg-card p-4"
+        />
+        <View class="min-w-40 flex-1 gap-2 border-border p-4 md:border-s">
+          <Text class="pb-1 text-sm font-medium text-card-foreground">可以预约的时间</Text>
+          {times.map((value) => (
+            <Button variant={time() === value ? "default" : "outline"} onPress={() => time.set(value)}>
+              {value}
+            </Button>
+          ))}
+        </View>
+      </View>
+      <View class="flex-row items-center gap-3 border-t border-border bg-muted/50 px-4 py-3">
+        <Text class="flex-1 text-sm text-muted-foreground">{label()}</Text>
+        <Button disabled={!date()}>确认预约</Button>
+      </View>
+    </Scene>
+  );
+}
 
 const frame = "rounded-lg border border-border";
 const booked = ["2026-12-15", "2026-12-16", "2026-12-17", "2026-12-22"];
@@ -62,5 +99,6 @@ export const calendarPage: GalleryPage = {
   id: "calendar",
   title: "日历 Calendar",
   description: "在月历上选一天或一段日期。",
+  Showcase: BookingScene,
   Content: Calendars,
 };

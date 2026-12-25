@@ -1,6 +1,58 @@
-import { View } from "nsh";
-import { Button, Icon, Kbd, Tooltip } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { Image, signal, Text, View } from "nsh";
+import { Button, Icon, type IconName, Kbd, Separator, Tooltip } from "nsh-ui";
+import { landscape } from "./sample";
+import { type GalleryPage, Row, Scene, Section } from "./section";
+
+const tools: [IconName, string, string][][] = [
+  [
+    ["zoom-in", "放大", "+"],
+    ["zoom-out", "缩小", "-"],
+    ["maximize", "适合窗口", "0"],
+  ],
+  [
+    ["rotate-ccw", "向左转", "L"],
+    ["rotate-cw", "向右转", "R"],
+    ["scissors", "裁剪", "C"],
+  ],
+  [
+    ["download", "下载", "D"],
+    ["share", "分享", "S"],
+  ],
+];
+
+/** 看图工具栏，按钮只有图标，名字和快捷键在提示里。 */
+function ToolbarScene() {
+  const used = signal("把指针停在图标上，看它是做什么的");
+  return (
+    <Scene class="max-w-lg">
+      <View class="flex-row items-center justify-center gap-2 border-b border-border p-2">
+        {tools.map((group, i) => (
+          <>
+            {i > 0 ? <Separator orientation="vertical" class="h-5 self-center" /> : null}
+            {group.map(([icon, name, key]) => (
+              <Button
+                variant="ghost"
+                size="icon"
+                accessibilityLabel={name}
+                onPress={() => used.set(`刚刚按了“${name}”`)}
+                tooltip={
+                  <Tooltip placement="bottom" class="pr-1.5">
+                    {name}
+                    <Kbd variant="inverted">{key}</Kbd>
+                  </Tooltip>
+                }
+              >
+                <Icon name={icon} />
+              </Button>
+            ))}
+          </>
+        ))}
+      </View>
+      <Image src={landscape} accessibilityLabel="正在查看的照片" class="aspect-video w-full object-cover" />
+      <Text class="border-t border-border px-4 py-2.5 text-xs text-muted-foreground">{used()}</Text>
+    </Scene>
+  );
+}
 
 function Tooltips() {
   return (
@@ -67,5 +119,6 @@ export const tooltipPage: GalleryPage = {
   id: "tooltip",
   title: "提示 Tooltip",
   description: "指针停在控件上时，用一句话说明它的作用。",
+  Showcase: ToolbarScene,
   Content: Tooltips,
 };

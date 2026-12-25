@@ -1,6 +1,46 @@
 import { signal, Text, View } from "nsh";
-import { Button, Toaster, type ToasterPlacement, toast } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { Button, Icon, toast, Toaster, type ToasterPlacement } from "nsh-ui";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+const letters: [string, string][] = [
+  ["周五的发布安排", "周远"],
+  ["新版图标定稿", "林晓"],
+  ["上海的会议室订好了", "陈默"],
+];
+
+/** 收件箱，归档后在提示里可以撤销。 */
+function InboxScene() {
+  const kept = signal(letters.map(([subject]) => subject));
+  const archive = (subject: string) => {
+    kept.update((all) => all.filter((item) => item !== subject));
+    toast({
+      type: "success",
+      title: "已归档",
+      description: subject,
+      action: { label: "放回来", onPress: () => kept.update((all) => [...all, subject]) },
+    });
+  };
+  return (
+    <Scene class="max-w-md">
+      <View class="px-5 py-4">
+        <SceneTitle title="收件箱" detail={kept().length ? `${kept().length} 封没有处理` : "全部处理完了"} />
+      </View>
+      <Each of={letters.filter(([subject]) => kept().includes(subject))} key={([subject]) => subject}>
+        {(letter) => (
+          <View class="flex-row items-center gap-3 border-t border-border py-3 pr-3 pl-5">
+            <View class="min-w-0 flex-1">
+              <Text class="text-sm font-medium text-card-foreground">{letter()[0]}</Text>
+              <Text class="text-xs text-muted-foreground">{letter()[1]}</Text>
+            </View>
+            <Button variant="ghost" size="sm" iconStart={<Icon name="archive" />} onPress={() => archive(letter()[0])}>
+              归档
+            </Button>
+          </View>
+        )}
+      </Each>
+    </Scene>
+  );
+}
 
 const placements: [ToasterPlacement, string][] = [
   ["topLeft", "左上"],
@@ -102,5 +142,6 @@ export const toastPage: GalleryPage = {
   id: "toast",
   title: "轻提示 Toast",
   description: "操作后短暂出现的消息，几秒后自动消失。",
+  Showcase: InboxScene,
   Content: Toasts,
 };

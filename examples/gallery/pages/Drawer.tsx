@@ -1,6 +1,73 @@
 import { signal, Text, View } from "nsh";
-import { Button, Drawer, DrawerBody, DrawerClose, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, Icon } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import {
+  Button,
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  Icon,
+  Progress,
+} from "nsh-ui";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+/** 今天的运动量，目标在底部面板里调整。 */
+function ActivityScene() {
+  const goal = signal(400);
+  const burned = 280;
+  return (
+    <Scene class="max-w-sm gap-6 p-6">
+      <SceneTitle title="今天的运动" detail="12 月 25 日，星期五" />
+      <View class="gap-3">
+        <View class="flex-row items-baseline gap-2">
+          <Text class="text-4xl font-semibold tracking-tight text-card-foreground tabular-nums">{burned}</Text>
+          <Text class="text-sm text-muted-foreground">{`/ ${goal()} 千卡`}</Text>
+        </View>
+        <Progress value={Math.min(100, (burned / goal()) * 100)} accessibilityLabel="今天的进度" />
+        <Text class="text-sm text-muted-foreground">
+          {goal() > burned ? `再走 ${Math.round((goal() - burned) / 4)} 分钟就能完成` : "今天的目标已经完成"}
+        </Text>
+      </View>
+      <View>
+        <Drawer trigger={<Button variant="outline">调整目标</Button>}>
+          <View class="mx-auto w-full max-w-sm">
+            <DrawerHeader>
+              <DrawerTitle>每天消耗多少</DrawerTitle>
+              <DrawerDescription>一般建议 300 到 500 千卡。</DrawerDescription>
+            </DrawerHeader>
+            <View class="flex-row items-center justify-center gap-6 p-4">
+              <Button
+                variant="outline"
+                size="icon"
+                class="rounded-full"
+                accessibilityLabel="少 20"
+                disabled={goal() <= 100}
+                onPress={() => goal.update((n) => n - 20)}
+              >
+                <Icon name="minus" />
+              </Button>
+              <Text class="w-32 text-center text-4xl font-semibold text-foreground tabular-nums">{goal()}</Text>
+              <Button
+                variant="outline"
+                size="icon"
+                class="rounded-full"
+                accessibilityLabel="多 20"
+                onPress={() => goal.update((n) => n + 20)}
+              >
+                <Icon name="plus" />
+              </Button>
+            </View>
+            <DrawerFooter>
+              <DrawerClose variant="default">完成</DrawerClose>
+            </DrawerFooter>
+          </View>
+        </Drawer>
+      </View>
+    </Scene>
+  );
+}
 
 const guide = [
   "在客厅选一个离插座近、远离金属柜的位置，把路由器平放。",
@@ -116,5 +183,6 @@ export const drawerPage: GalleryPage = {
   id: "drawer",
   title: "底部面板 Drawer",
   description: "从底部滑出的面板，往下拖就关闭。",
+  Showcase: ActivityScene,
   Content: Drawers,
 };

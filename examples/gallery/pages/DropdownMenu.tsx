@@ -12,8 +12,88 @@ import {
   DropdownMenuShortcut,
   DropdownMenuSub,
   Icon,
+  type IconName,
 } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+const documents: [IconName, string, string][] = [
+  ["file-text", "产品路线图", "林晓，今天 10:20"],
+  ["table", "十二月预算", "周远，昨天"],
+  ["image", "首页配图", "陈默，12 月 21 日"],
+];
+
+/** 文档列表，每一行都有自己的菜单。 */
+function DocumentsScene() {
+  const starred = signal(["产品路线图"]);
+  const star = (name: string) =>
+    starred.update((all) => (all.includes(name) ? all.filter((item) => item !== name) : [...all, name]));
+  return (
+    <Scene class="max-w-md">
+      <View class="px-5 py-4">
+        <SceneTitle title="最近的文档">
+          <DropdownMenu
+            align="end"
+            popupClass="w-40"
+            trigger={
+              <Button size="sm" iconEnd={<Icon name="chevron-down" />}>
+                新建
+              </Button>
+            }
+          >
+            <DropdownMenuItem>
+              <Icon name="file-text" />
+              文字文档
+            </DropdownMenuItem>
+            <DropdownMenuItem>
+              <Icon name="table" />
+              数据表
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>
+              <Icon name="upload" />
+              上传文件
+            </DropdownMenuItem>
+          </DropdownMenu>
+        </SceneTitle>
+      </View>
+      {documents.map(([icon, name, detail]) => (
+        <View class="flex-row items-center gap-3 border-t border-border py-3 pr-3 pl-5">
+          <Icon name={icon} class="size-4 tint-muted-foreground" />
+          <View class="min-w-0 flex-1">
+            <Text class="text-sm font-medium text-card-foreground">{name}</Text>
+            <Text class="text-xs text-muted-foreground">{detail}</Text>
+          </View>
+          <If when={starred().includes(name)}>
+            <Icon name="star" class="size-4 tint-muted-foreground" />
+          </If>
+          <DropdownMenu
+            align="end"
+            popupClass="w-40"
+            trigger={
+              <Button variant="ghost" size="icon-sm" accessibilityLabel={`对${name}的操作`}>
+                <Icon name="ellipsis" />
+              </Button>
+            }
+          >
+            <DropdownMenuItem>
+              <Icon name="pencil" />
+              改名字
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => star(name)}>
+              <Icon name="star" />
+              {starred().includes(name) ? "取消星标" : "加星标"}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem variant="destructive">
+              <Icon name="trash" />
+              移到回收站
+            </DropdownMenuItem>
+          </DropdownMenu>
+        </View>
+      ))}
+    </Scene>
+  );
+}
 
 function DropdownMenus() {
   const chosen = signal("还没有选择");
@@ -186,5 +266,6 @@ export const dropdownMenuPage: GalleryPage = {
   id: "dropdown-menu",
   title: "下拉菜单 DropdownMenu",
   description: "按下按钮后，列出可以执行的操作。",
+  Showcase: DocumentsScene,
   Content: DropdownMenus,
 };

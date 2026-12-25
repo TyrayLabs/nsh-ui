@@ -47,7 +47,7 @@ const projects = ["官网改版", "移动应用", "年度报告"];
 
 /** 应用窗口的外框，演示用。 */
 function Frame(props: { children: JSX.Element }) {
-  return <View class="h-112 overflow-hidden rounded-lg border border-border">{props.children}</View>;
+  return <View class="h-112 w-full overflow-hidden rounded-lg border border-border bg-background">{props.children}</View>;
 }
 
 function Content(props: { title: string; testID: string; right?: boolean }) {
@@ -425,9 +425,6 @@ function Outline() {
 function Sidebars() {
   return (
     <View class="gap-8">
-      <Section title="切换团队、展开菜单、用户菜单（Ctrl+B 收起）">
-        <Workspace />
-      </Section>
       <Section title="悬浮">
         <Look variant="floating" />
       </Section>
@@ -450,6 +447,7 @@ function Sidebars() {
 export const sidebarPage: GalleryPage = {
   id: "sidebar",
   title: "侧边栏 Sidebar",
-  description: "应用的主要导航，可以收起。",
+  description: "应用的主要导航，按 Ctrl+B 可以收起。",
+  Showcase: Workspace,
   Content: Sidebars,
 };

@@ -1,5 +1,42 @@
 import { Text, View } from "nsh";
-import { type GalleryPage, Row, Section } from "./section";
+import { Button, Icon, type IconName } from "nsh-ui";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+const storage: [IconName, string, string, string, string][] = [
+  ["image", "照片", "96 GB", "bg-chart-1", "flex-6"],
+  ["video", "视频", "48 GB", "bg-chart-2", "flex-3"],
+  ["app-window", "应用", "28 GB", "bg-chart-3", "flex-2"],
+  ["file-text", "文档", "14 GB", "bg-chart-4", "flex-1"],
+];
+
+/** 存储空间：图表色、文字色和按钮色放在一起的样子。 */
+function StorageScene() {
+  return (
+    <Scene class="max-w-md gap-5 p-6">
+      <SceneTitle title="存储空间" detail="已用 186 GB，共 256 GB">
+        <Button size="sm" variant="outline">
+          清理
+        </Button>
+      </SceneTitle>
+      <View class="h-3 flex-row gap-0.5 overflow-hidden rounded-full bg-muted">
+        {storage.map(([, , , color, share]) => (
+          <View class={`${color} ${share}`} />
+        ))}
+        <View class="flex-4" />
+      </View>
+      <View class="gap-3">
+        {storage.map(([icon, name, size, color]) => (
+          <View class="flex-row items-center gap-3">
+            <View class={`size-2 rounded-full ${color}`} />
+            <Icon name={icon} class="size-4 tint-muted-foreground" />
+            <Text class="flex-1 text-sm text-card-foreground">{name}</Text>
+            <Text class="text-sm text-muted-foreground tabular-nums">{size}</Text>
+          </View>
+        ))}
+      </View>
+    </Scene>
+  );
+}
 
 const colors = [
   ["background", "bg-background"],
@@ -77,7 +114,8 @@ function Theme() {
 
 export const themePage: GalleryPage = {
   id: "theme",
-  title: "主题",
+  title: "主题 Theme",
   description: "所有组件共用的颜色、圆角和字号。",
+  Showcase: StorageScene,
   Content: Theme,
 };

@@ -10,11 +10,70 @@ import {
   type AttachmentState,
   AttachmentTitle,
   AttachmentTrigger,
+  Button,
   Icon,
   Spinner,
+  Textarea,
 } from "nsh-ui";
 import { landscape } from "./sample";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, Section } from "./section";
+
+/** 写邮件，附件排在正文下面。 */
+function ComposerScene() {
+  const files = signal(["发布说明.docx", "安装步骤.pdf"]);
+  return (
+    <Scene class="max-w-lg">
+      {[
+        ["收件人", "客服组"],
+        ["主题", "2.4.0 版本的更新说明"],
+      ].map(([name, value]) => (
+        <View class="flex-row items-center gap-3 border-b border-border px-5 py-3">
+          <Text class="w-14 text-sm text-muted-foreground">{name}</Text>
+          <Text class="flex-1 text-sm text-card-foreground">{value}</Text>
+        </View>
+      ))}
+      <View class="gap-4 p-5">
+        <Textarea
+          class="min-h-24"
+          accessibilityLabel="邮件正文"
+          defaultValue={"大家好，新版本明天上午十点发布。\n用户可能会问到深色模式和离线草稿，常见问题写在附件里了。"}
+        />
+        <Each of={files()}>
+          {(name) => (
+            <Attachment size="sm" class="w-full">
+              <AttachmentMedia>
+                <Icon name="file-text" />
+              </AttachmentMedia>
+              <AttachmentContent>
+                <AttachmentTitle>{name()}</AttachmentTitle>
+                <AttachmentDescription>已上传</AttachmentDescription>
+              </AttachmentContent>
+              <AttachmentActions>
+                <AttachmentAction
+                  accessibilityLabel={`去掉${name()}`}
+                  onPress={() => files.update((all) => all.filter((item) => item !== name()))}
+                >
+                  <Icon name="x" />
+                </AttachmentAction>
+              </AttachmentActions>
+            </Attachment>
+          )}
+        </Each>
+      </View>
+      <View class="flex-row items-center gap-2 border-t border-border px-5 py-3">
+        <Button
+          variant="ghost"
+          iconStart={<Icon name="paperclip" />}
+          onPress={() => files.update((all) => [...all, `截图 ${all.length + 1}.png`])}
+        >
+          添加附件
+        </Button>
+        <View class="flex-1" />
+        <Button>发送邮件</Button>
+      </View>
+    </Scene>
+  );
+}
 
 const states: [AttachmentState, string, string][] = [
   ["idle", "合同扫描件.pdf", "等待上传"],
@@ -95,5 +154,6 @@ export const attachmentPage: GalleryPage = {
   id: "attachment",
   title: "附件 Attachment",
   description: "文件或图片，带上传状态和操作。",
+  Showcase: ComposerScene,
   Content: Attachments,
 };

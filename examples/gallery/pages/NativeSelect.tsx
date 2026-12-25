@@ -1,7 +1,37 @@
 import { signal, Text, View } from "nsh";
 import type { SelectItem } from "nsh/base";
-import { NativeSelect } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { Avatar, Badge, NativeSelect } from "nsh-ui";
+import { portrait } from "./sample";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+/** 任务详情，状态和部门直接在里面改。 */
+function TaskScene() {
+  const row = (name: string) => <Text class="w-20 text-sm text-muted-foreground">{name}</Text>;
+  return (
+    <Scene class="max-w-md gap-5 p-6">
+      <SceneTitle title="登录页在小屏幕上错位" detail="周二下午由陈默提交">
+        <Badge variant="outline">NSH-128</Badge>
+      </SceneTitle>
+      <View class="gap-3 border-t border-border pt-5">
+        <View class="min-h-8 flex-row items-center">
+          {row("负责人")}
+          <View class="flex-row items-center gap-2">
+            <Avatar size="sm" name="林晓" src={portrait("#7d8fa8")} />
+            <Text class="text-sm text-card-foreground">林晓</Text>
+          </View>
+        </View>
+        <View class="min-h-8 flex-row items-center">
+          {row("状态")}
+          <NativeSelect items={states} defaultValue="doing" accessibilityLabel="任务状态" class="w-40" />
+        </View>
+        <View class="min-h-8 flex-row items-center">
+          {row("部门")}
+          <NativeSelect items={departments} defaultValue="frontend" accessibilityLabel="所属部门" class="w-40" />
+        </View>
+      </View>
+    </Scene>
+  );
+}
 
 const states: SelectItem[] = [
   { value: "todo", title: "待办" },
@@ -77,5 +107,6 @@ export const nativeSelectPage: GalleryPage = {
   id: "native-select",
   title: "系统下拉选择 NativeSelect",
   description: "点开后显示系统自带的菜单。",
+  Showcase: TaskScene,
   Content: NativeSelects,
 };

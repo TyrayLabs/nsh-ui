@@ -1,8 +1,10 @@
 import { Image, signal, Text, View } from "nsh";
 import {
   Avatar,
+  Badge,
   Button,
   Icon,
+  type IconName,
   Item,
   ItemActions,
   ItemContent,
@@ -16,7 +18,49 @@ import {
   Progress,
 } from "nsh-ui";
 import { landscape, portrait } from "./sample";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
+
+/** 登录过的设备。 */
+function DevicesScene() {
+  const devices = signal<[IconName, string, string, boolean][]>([
+    ["monitor", "书房的台式电脑", "杭州，现在", true],
+    ["phone", "工作手机", "杭州，2 小时前", false],
+    ["app-window", "会议室的笔记本", "上海，12 月 18 日", false],
+  ]);
+  return (
+    <Scene class="max-w-lg gap-4 p-6">
+      <SceneTitle title="登录过的设备" detail="看到不认识的设备，请退出它并修改密码。" />
+      <ItemGroup>
+        <Each of={devices()} key={([, name]) => name}>
+          {(device) => (
+            <Item variant="outline" size="sm">
+              <ItemMedia variant="icon">
+                <Icon name={device()[0]} />
+              </ItemMedia>
+              <ItemContent>
+                <ItemTitle>{device()[1]}</ItemTitle>
+                <ItemDescription>{device()[2]}</ItemDescription>
+              </ItemContent>
+              <ItemActions>
+                {device()[3] ? (
+                  <Badge variant="secondary">这台设备</Badge>
+                ) : (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onPress={() => devices.update((all) => all.filter((item) => item[1] !== device()[1]))}
+                  >
+                    退出登录
+                  </Button>
+                )}
+              </ItemActions>
+            </Item>
+          )}
+        </Each>
+      </ItemGroup>
+    </Scene>
+  );
+}
 
 function Items() {
   const opened = signal("还没有");
@@ -133,5 +177,6 @@ export const itemPage: GalleryPage = {
   id: "item",
   title: "条目 Item",
   description: "带图标、标题、说明和操作的一条内容。",
+  Showcase: DevicesScene,
   Content: Items,
 };

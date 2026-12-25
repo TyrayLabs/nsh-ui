@@ -1,7 +1,39 @@
 import type { JSX } from "nsh";
 import { signal, Text, View } from "nsh";
 import { Button, Chevron, Collapsible, CollapsibleContent, CollapsibleTrigger, Icon } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+/** 结算明细，收起时只看合计。 */
+function ReceiptScene() {
+  const lines: [string, string][] = [
+    ["无线耳机 × 2", "¥598.00"],
+    ["运费", "¥12.00"],
+    ["新用户优惠", "−¥30.00"],
+  ];
+  return (
+    <Scene class="max-w-sm gap-4 p-6">
+      <SceneTitle title="确认订单" detail="12 月 27 日前送到" />
+      <Collapsible defaultOpen>
+        <CollapsibleTrigger class="justify-between px-0" iconEnd={<Chevron />}>
+          费用明细
+        </CollapsibleTrigger>
+        <CollapsibleContent class="gap-2.5 pt-2">
+          {lines.map(([name, price]) => (
+            <View class="flex-row justify-between">
+              <Text class="text-sm text-muted-foreground">{name}</Text>
+              <Text class="text-sm text-card-foreground tabular-nums">{price}</Text>
+            </View>
+          ))}
+        </CollapsibleContent>
+      </Collapsible>
+      <View class="flex-row items-baseline justify-between border-t border-border pt-4">
+        <Text class="text-sm font-medium text-card-foreground">合计</Text>
+        <Text class="text-xl font-semibold text-card-foreground tabular-nums">¥580.00</Text>
+      </View>
+      <Button>提交订单</Button>
+    </Scene>
+  );
+}
 
 function Line(props: { name: string; value: string }) {
   return (
@@ -109,5 +141,6 @@ export const collapsiblePage: GalleryPage = {
   id: "collapsible",
   title: "可折叠区域 Collapsible",
   description: "一段可以展开和收起的内容。",
+  Showcase: ReceiptScene,
   Content: Collapsibles,
 };

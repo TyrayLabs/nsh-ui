@@ -12,7 +12,65 @@ import {
   DropdownMenuItem,
   Icon,
 } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { type GalleryPage, Scene, Section } from "./section";
+
+const tree: Record<string, string[]> = {
+  "": ["设计", "合同", "照片"],
+  设计: ["2026 新版", "图标", "品牌手册"],
+  "设计/2026 新版": ["首页.fig", "登录页.fig", "配色说明.pdf"],
+};
+
+/** 文件管理：点文件夹进去，点面包屑回到上层。 */
+function FilesScene() {
+  const path = signal(["设计", "2026 新版"]);
+  const inside = () => tree[path().join("/")] ?? [];
+  return (
+    <Scene class="max-w-lg">
+      <View class="border-b border-border px-5 py-3.5">
+        <Breadcrumb accessibilityLabel="文件位置">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink onPress={() => path.set([])}>我的文件</BreadcrumbLink>
+            </BreadcrumbItem>
+            <Each of={path()}>
+              {(name, i) => (
+                <>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    {i() === path().length - 1 ? (
+                      <BreadcrumbPage>{name()}</BreadcrumbPage>
+                    ) : (
+                      <BreadcrumbLink onPress={() => path.update((all) => all.slice(0, i() + 1))}>{name()}</BreadcrumbLink>
+                    )}
+                  </BreadcrumbItem>
+                </>
+              )}
+            </Each>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </View>
+      <View class="min-h-36 gap-0.5 p-2">
+        <Each of={inside()}>
+          {(name) => (
+            <Button
+              variant="ghost"
+              class="justify-start px-3"
+              iconStart={<Icon name={name().includes(".") ? "file" : "folder"} />}
+              onPress={() => {
+                if (!name().includes(".")) path.update((all) => [...all, name()]);
+              }}
+            >
+              {name()}
+            </Button>
+          )}
+        </Each>
+        <If when={inside().length === 0}>
+          <Text class="px-3 py-2 text-sm text-muted-foreground">这个文件夹是空的</Text>
+        </If>
+      </View>
+    </Scene>
+  );
+}
 
 function Breadcrumbs() {
   const visited = signal("还没有跳转。");
@@ -99,5 +157,6 @@ export const breadcrumbPage: GalleryPage = {
   id: "breadcrumb",
   title: "面包屑 Breadcrumb",
   description: "当前页在哪一层，以及回到上层的链接。",
+  Showcase: FilesScene,
   Content: Breadcrumbs,
 };

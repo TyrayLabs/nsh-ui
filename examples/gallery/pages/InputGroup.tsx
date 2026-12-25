@@ -1,6 +1,8 @@
-import { signal, View } from "nsh";
+import { signal, Text, View } from "nsh";
 import {
+  Avatar,
   Field,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -14,7 +16,53 @@ import {
   Kbd,
   Spinner,
 } from "nsh-ui";
-import { type GalleryPage, Section } from "./section";
+import { portrait } from "./sample";
+import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
+
+/** 分享文档。 */
+function ShareScene() {
+  const copied = signal(false);
+  const people: [string, string, string][] = [
+    ["林晓", "#7d8fa8", "所有者"],
+    ["周远", "#a58b74", "可以编辑"],
+  ];
+  return (
+    <Scene class="max-w-md gap-5 p-6">
+      <SceneTitle title="分享“产品路线图”" detail="拿到链接的同事都能查看。" />
+      <InputGroup>
+        <InputGroupInput accessibilityLabel="文档链接" readonly defaultValue="docs.example.com/roadmap" />
+        <InputGroupAddon>
+          <Icon name="link" />
+        </InputGroupAddon>
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton onPress={() => copied.set(true)}>{copied() ? "已复制" : "复制链接"}</InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+      <Field>
+        <FieldLabel>邀请同事</FieldLabel>
+        <InputGroup>
+          <InputGroupInput placeholder="输入邮箱" keyboardType="email-address" autoCapitalize="none" />
+          <InputGroupAddon>
+            <Icon name="mail" />
+          </InputGroupAddon>
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton variant="default">邀请</InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+        <FieldDescription>对方会收到一封邀请邮件。</FieldDescription>
+      </Field>
+      <View class="gap-3">
+        {people.map(([name, tone, role]) => (
+          <View class="flex-row items-center gap-3">
+            <Avatar size="sm" name={name} src={portrait(tone)} />
+            <Text class="flex-1 text-sm text-card-foreground">{name}</Text>
+            <Text class="text-sm text-muted-foreground">{role}</Text>
+          </View>
+        ))}
+      </View>
+    </Scene>
+  );
+}
 
 function InputGroups() {
   const shown = signal(false);
@@ -171,5 +219,6 @@ export const inputGroupPage: GalleryPage = {
   id: "input-group",
   title: "输入组 InputGroup",
   description: "在输入框四周放图标、文字或按钮。",
+  Showcase: ShareScene,
   Content: InputGroups,
 };

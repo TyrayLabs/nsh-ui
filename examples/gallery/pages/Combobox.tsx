@@ -1,7 +1,49 @@
 import { signal, Text, View } from "nsh";
 import type { SelectItem } from "nsh/base";
 import { Button, Combobox, Icon } from "nsh-ui";
-import { type GalleryPage, Row, Section } from "./section";
+import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
+
+/** 查火车票：出发和到达城市。 */
+function TripScene() {
+  const from = signal(["beijing"]);
+  const to = signal(["hangzhou"]);
+  const swap = () => {
+    const start = from();
+    from.set(to());
+    to.set(start);
+  };
+  return (
+    <Scene class="max-w-xl gap-5 p-6">
+      <SceneTitle title="查火车票" detail="输入城市名或拼音。" />
+      <View class="flex-row items-end gap-2">
+        <View class="flex-1 gap-2">
+          <Text class="text-sm font-medium text-card-foreground">出发</Text>
+          <Combobox
+            items={cities}
+            value={from()}
+            onChange={({ value }) => from.set(value)}
+            prefix={<Icon name="map-pin" class="size-4 tint-muted-foreground" />}
+            accessibilityLabel="从哪里出发"
+          />
+        </View>
+        <Button variant="ghost" size="icon" accessibilityLabel="交换出发和到达" onPress={swap}>
+          <Icon name="refresh-cw" />
+        </Button>
+        <View class="flex-1 gap-2">
+          <Text class="text-sm font-medium text-card-foreground">到达</Text>
+          <Combobox
+            items={cities}
+            value={to()}
+            onChange={({ value }) => to.set(value)}
+            prefix={<Icon name="map-pin" class="size-4 tint-muted-foreground" />}
+            accessibilityLabel="到哪里去"
+          />
+        </View>
+      </View>
+      <Button disabled={!from()[0] || !to()[0]}>查询车次</Button>
+    </Scene>
+  );
+}
 
 const frameworks: SelectItem[] = [
   { value: "next", title: "Next.js" },
@@ -147,5 +189,6 @@ export const comboboxPage: GalleryPage = {
   id: "combobox",
   title: "可筛选选择 Combobox",
   description: "打字筛选列表，选一个或多个值。",
+  Showcase: TripScene,
   Content: Comboboxes,
 };

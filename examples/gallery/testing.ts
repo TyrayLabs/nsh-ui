@@ -12,6 +12,11 @@ export async function gallery(id: string, options: { colorScheme?: "light" | "da
   return app;
 }
 
+/** 把页面滚到能看见这个控件。鼠标滚轮只对窗口里看得见的东西有效。 */
+export async function reveal(app: App, selector: string) {
+  await app.scroll("id:page", (app.layout(selector)?.y ?? 0) - 150);
+}
+
 /** 这个控件有没有画出键盘焦点的光环（3 宽）。 */
 export function focused(app: App, selector: string) {
   return (app.viewStyle(selector)?.boxShadow ?? []).some((layer) => layer.spread === 3);
