@@ -22,12 +22,12 @@
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>76 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加闪卡、二维码、穿梭框等 10 个</sub></td>
-<td width="50%" align="center" valign="top"><img src="docs/readme/theme.svg" width="72" alt=""><br><b>跟着主题变</b><br><sub>颜色、圆角、字号都来自主题，自动适应浅色和深色</sub></td>
+<td width="600" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>76 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加闪卡、二维码、穿梭框等 10 个</sub></td>
+<td width="600" align="center" valign="top"><img src="docs/readme/theme.svg" width="72" alt=""><br><b>跟着主题变</b><br><sub>颜色、圆角、字号都来自主题，自动适应浅色和深色</sub></td>
 </tr>
 <tr>
-<td width="50%" align="center" valign="top"><img src="docs/readme/keys.svg" width="72" alt=""><br><b>键盘也能用</b><br><sub>方向键、焦点和弹出位置交给 nsh/base，读屏软件也照顾到</sub></td>
-<td width="50%" align="center" valign="top"><img src="docs/readme/code.svg" width="72" alt=""><br><b>纯 TSX</b><br><sub>样式就是 Tailwind，打开就能看懂，拿去就能改</sub></td>
+<td width="600" align="center" valign="top"><img src="docs/readme/keys.svg" width="72" alt=""><br><b>键盘也能用</b><br><sub>方向键、焦点和弹出位置交给 nsh/base，读屏软件也照顾到</sub></td>
+<td width="600" align="center" valign="top"><img src="docs/readme/code.svg" width="72" alt=""><br><b>纯 TSX</b><br><sub>样式就是 Tailwind，打开就能看懂，拿去就能改</sub></td>
 </tr>
 </table>
 
@@ -150,7 +150,7 @@ setTheme({
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="600" valign="top">
 
 #### 📝 表单
 
@@ -159,7 +159,7 @@ setTheme({
 <a href="https://tyraylabs.github.io/nsh-ui/?page=input"><code>Input</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=textarea"><code>Textarea</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=label"><code>Label</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=field"><code>Field</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=input-group"><code>InputGroup</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=input-otp"><code>InputOTP</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=checkbox"><code>Checkbox</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=switch"><code>Switch</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=radio-group"><code>RadioGroup</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=slider"><code>Slider</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=rate"><code>Rate</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=mentions"><code>Mentions</code></a>
 
 </td>
-<td width="50%" valign="top">
+<td width="600" valign="top">
 
 #### ✨ 显示
 
@@ -170,7 +170,7 @@ setTheme({
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td width="600" valign="top">
 
 #### 🎯 选择和日期
 
@@ -179,7 +179,7 @@ setTheme({
 <a href="https://tyraylabs.github.io/nsh-ui/?page=select"><code>Select</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=native-select"><code>NativeSelect</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=combobox"><code>Combobox</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=command"><code>Command</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=calendar"><code>Calendar</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=date-picker"><code>DatePicker</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=cascader"><code>Cascader</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=transfer"><code>Transfer</code></a>
 
 </td>
-<td width="50%" valign="top">
+<td width="600" valign="top">
 
 #### 🔔 弹层
 
@@ -190,7 +190,7 @@ setTheme({
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td width="600" valign="top">
 
 #### 🧭 导航和操作
 
@@ -199,7 +199,7 @@ setTheme({
 <a href="https://tyraylabs.github.io/nsh-ui/?page=button-group"><code>ButtonGroup</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=toggle"><code>Toggle</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=toggle-group"><code>ToggleGroup</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=tabs"><code>Tabs</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=accordion"><code>Accordion</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=collapsible"><code>Collapsible</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=breadcrumb"><code>Breadcrumb</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=pagination"><code>Pagination</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=navigation-menu"><code>NavigationMenu</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=sidebar"><code>Sidebar</code></a>
 
 </td>
-<td width="50%" valign="top">
+<td width="600" valign="top">
 
 #### 📊 数据
 
@@ -210,7 +210,7 @@ setTheme({
 </td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td width="600" valign="top">
 
 #### 💬 对话
 
@@ -219,7 +219,7 @@ setTheme({
 <a href="https://tyraylabs.github.io/nsh-ui/?page=message"><code>Message</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=message-scroller"><code>MessageScroller</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=bubble"><code>Bubble</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=marker"><code>Marker</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=attachment"><code>Attachment</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=trace"><code>Trace</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=questionnaire"><code>Questionnaire</code></a>
 
 </td>
-<td width="50%" valign="top">
+<td width="600" valign="top">
 
 #### 🧱 基础
 
