@@ -2,7 +2,7 @@ import { expect, open, test } from "nsh/test";
 import { focused, gallery, tabTo } from "./testing";
 
 const zh = async () => {
-  const app = await open("App.tsx", { width: 1120, height: 900, platform: "windows", colorScheme: "light", locale: "zh-CN" });
+  const app = await open("fixtures/Gallery.tsx", { width: 1120, height: 900, platform: "windows", colorScheme: "light", locale: "zh-CN" });
   await app.press("id:page-date-picker");
   return app;
 };
@@ -71,7 +71,7 @@ test("尺寸、禁用、出错和读屏", async () => {
 });
 
 test("手机上从底部弹出，选了就关", async () => {
-  const app = await open("App.tsx", { width: 800, height: 844, platform: "ios", locale: "zh-CN" });
+  const app = await open("fixtures/Gallery.tsx", { width: 800, height: 844, platform: "ios", locale: "zh-CN" });
   await app.press("id:page-date-picker");
   await app.press("id:presets");
   await app.wait(500);

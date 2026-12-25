@@ -146,7 +146,7 @@ setTheme({
 
 ## 🧩 全部组件
 
-点名字看完整用法，想直接上手就去[在线展示](https://tyraylabs.github.io/nsh-ui/)。
+点名字直接打开它的在线演示。每个演示的代码在 [`examples/gallery/pages`](examples/gallery/pages)。
 
 <table>
 <tr>
@@ -156,7 +156,7 @@ setTheme({
 
 <sub>填写、勾选、打分</sub>
 
-<a href="examples/gallery/pages/Input.tsx"><code>Input</code></a> <a href="examples/gallery/pages/Textarea.tsx"><code>Textarea</code></a> <a href="examples/gallery/pages/Label.tsx"><code>Label</code></a> <a href="examples/gallery/pages/Field.tsx"><code>Field</code></a> <a href="examples/gallery/pages/InputGroup.tsx"><code>InputGroup</code></a> <a href="examples/gallery/pages/InputOTP.tsx"><code>InputOTP</code></a> <a href="examples/gallery/pages/Checkbox.tsx"><code>Checkbox</code></a> <a href="examples/gallery/pages/Switch.tsx"><code>Switch</code></a> <a href="examples/gallery/pages/RadioGroup.tsx"><code>RadioGroup</code></a> <a href="examples/gallery/pages/Slider.tsx"><code>Slider</code></a> <a href="examples/gallery/pages/Rate.tsx"><code>Rate</code></a> <a href="examples/gallery/pages/Mentions.tsx"><code>Mentions</code></a>
+<a href="https://tyraylabs.github.io/nsh-ui/?page=input"><code>Input</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=textarea"><code>Textarea</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=label"><code>Label</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=field"><code>Field</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=input-group"><code>InputGroup</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=input-otp"><code>InputOTP</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=checkbox"><code>Checkbox</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=switch"><code>Switch</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=radio-group"><code>RadioGroup</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=slider"><code>Slider</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=rate"><code>Rate</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=mentions"><code>Mentions</code></a>
 
 </td>
 <td width="50%" valign="top">
@@ -165,7 +165,7 @@ setTheme({
 
 <sub>信息怎么摆好看</sub>
 
-<a href="examples/gallery/pages/Alert.tsx"><code>Alert</code></a> <a href="examples/gallery/pages/Badge.tsx"><code>Badge</code></a> <a href="examples/gallery/pages/Card.tsx"><code>Card</code></a> <a href="examples/gallery/pages/Empty.tsx"><code>Empty</code></a> <a href="examples/gallery/pages/Item.tsx"><code>Item</code></a> <a href="examples/gallery/pages/Avatar.tsx"><code>Avatar</code></a> <a href="examples/gallery/pages/Progress.tsx"><code>Progress</code></a> <a href="examples/gallery/pages/Skeleton.tsx"><code>Skeleton</code></a> <a href="examples/gallery/pages/Spinner.tsx"><code>Spinner</code></a> <a href="examples/gallery/pages/Kbd.tsx"><code>Kbd</code></a> <a href="examples/gallery/pages/Separator.tsx"><code>Separator</code></a> <a href="examples/gallery/pages/AspectRatio.tsx"><code>AspectRatio</code></a> <a href="examples/gallery/pages/Typography.tsx"><code>Typography</code></a> <a href="examples/gallery/pages/Direction.tsx"><code>Direction</code></a> <a href="examples/gallery/pages/QRCode.tsx"><code>QRCode</code></a> <a href="examples/gallery/pages/Timeline.tsx"><code>Timeline</code></a> <a href="examples/gallery/pages/Watermark.tsx"><code>Watermark</code></a> <a href="examples/gallery/pages/BorderBeam.tsx"><code>BorderBeam</code></a>
+<a href="https://tyraylabs.github.io/nsh-ui/?page=alert"><code>Alert</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=badge"><code>Badge</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=card"><code>Card</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=empty"><code>Empty</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=item"><code>Item</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=avatar"><code>Avatar</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=progress"><code>Progress</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=skeleton"><code>Skeleton</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=spinner"><code>Spinner</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=kbd"><code>Kbd</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=separator"><code>Separator</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=aspect-ratio"><code>AspectRatio</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=typography"><code>Typography</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=direction"><code>Direction</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=qr-code"><code>QRCode</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=timeline"><code>Timeline</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=watermark"><code>Watermark</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=border-beam"><code>BorderBeam</code></a>
 
 </td>
 </tr>
@@ -176,7 +176,7 @@ setTheme({
 
 <sub>从列表、日历里挑</sub>
 
-<a href="examples/gallery/pages/Select.tsx"><code>Select</code></a> <a href="examples/gallery/pages/NativeSelect.tsx"><code>NativeSelect</code></a> <a href="examples/gallery/pages/Combobox.tsx"><code>Combobox</code></a> <a href="examples/gallery/pages/Command.tsx"><code>Command</code></a> <a href="examples/gallery/pages/Calendar.tsx"><code>Calendar</code></a> <a href="examples/gallery/pages/DatePicker.tsx"><code>DatePicker</code></a> <a href="examples/gallery/pages/Cascader.tsx"><code>Cascader</code></a> <a href="examples/gallery/pages/Transfer.tsx"><code>Transfer</code></a>
+<a href="https://tyraylabs.github.io/nsh-ui/?page=select"><code>Select</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=native-select"><code>NativeSelect</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=combobox"><code>Combobox</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=command"><code>Command</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=calendar"><code>Calendar</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=date-picker"><code>DatePicker</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=cascader"><code>Cascader</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=transfer"><code>Transfer</code></a>
 
 </td>
 <td width="50%" valign="top">
@@ -185,7 +185,7 @@ setTheme({
 
 <sub>盖在页面上的一切</sub>
 
-<a href="examples/gallery/pages/Dialog.tsx"><code>Dialog</code></a> <a href="examples/gallery/pages/AlertDialog.tsx"><code>AlertDialog</code></a> <a href="examples/gallery/pages/Sheet.tsx"><code>Sheet</code></a> <a href="examples/gallery/pages/Drawer.tsx"><code>Drawer</code></a> <a href="examples/gallery/pages/Popover.tsx"><code>Popover</code></a> <a href="examples/gallery/pages/HoverCard.tsx"><code>HoverCard</code></a> <a href="examples/gallery/pages/Tooltip.tsx"><code>Tooltip</code></a> <a href="examples/gallery/pages/DropdownMenu.tsx"><code>DropdownMenu</code></a> <a href="examples/gallery/pages/ContextMenu.tsx"><code>ContextMenu</code></a> <a href="examples/gallery/pages/Menubar.tsx"><code>Menubar</code></a> <a href="examples/gallery/pages/Toast.tsx"><code>Toast</code></a> <a href="examples/gallery/pages/UserGuide.tsx"><code>UserGuide</code></a>
+<a href="https://tyraylabs.github.io/nsh-ui/?page=dialog"><code>Dialog</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=alert-dialog"><code>AlertDialog</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=sheet"><code>Sheet</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=drawer"><code>Drawer</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=popover"><code>Popover</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=hover-card"><code>HoverCard</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=tooltip"><code>Tooltip</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=dropdown-menu"><code>DropdownMenu</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=context-menu"><code>ContextMenu</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=menubar"><code>Menubar</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=toast"><code>Toast</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=user-guide"><code>UserGuide</code></a>
 
 </td>
 </tr>
@@ -196,7 +196,7 @@ setTheme({
 
 <sub>切换、展开、翻页</sub>
 
-<a href="examples/gallery/pages/ButtonGroup.tsx"><code>ButtonGroup</code></a> <a href="examples/gallery/pages/Toggle.tsx"><code>Toggle</code></a> <a href="examples/gallery/pages/ToggleGroup.tsx"><code>ToggleGroup</code></a> <a href="examples/gallery/pages/Tabs.tsx"><code>Tabs</code></a> <a href="examples/gallery/pages/Accordion.tsx"><code>Accordion</code></a> <a href="examples/gallery/pages/Collapsible.tsx"><code>Collapsible</code></a> <a href="examples/gallery/pages/Breadcrumb.tsx"><code>Breadcrumb</code></a> <a href="examples/gallery/pages/Pagination.tsx"><code>Pagination</code></a> <a href="examples/gallery/pages/NavigationMenu.tsx"><code>NavigationMenu</code></a> <a href="examples/gallery/pages/Sidebar.tsx"><code>Sidebar</code></a>
+<a href="https://tyraylabs.github.io/nsh-ui/?page=button-group"><code>ButtonGroup</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=toggle"><code>Toggle</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=toggle-group"><code>ToggleGroup</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=tabs"><code>Tabs</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=accordion"><code>Accordion</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=collapsible"><code>Collapsible</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=breadcrumb"><code>Breadcrumb</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=pagination"><code>Pagination</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=navigation-menu"><code>NavigationMenu</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=sidebar"><code>Sidebar</code></a>
 
 </td>
 <td width="50%" valign="top">
@@ -205,7 +205,7 @@ setTheme({
 
 <sub>表格、图表、代码</sub>
 
-<a href="examples/gallery/pages/Table.tsx"><code>Table</code></a> <a href="examples/gallery/pages/DataTable.tsx"><code>DataTable</code></a> <a href="examples/gallery/pages/Chart.tsx"><code>Chart</code></a> <a href="examples/gallery/pages/Carousel.tsx"><code>Carousel</code></a> <a href="examples/gallery/pages/Resizable.tsx"><code>Resizable</code></a> <a href="examples/gallery/pages/ScrollArea.tsx"><code>ScrollArea</code></a> <a href="examples/gallery/pages/CodeBlock.tsx"><code>CodeBlock</code></a>
+<a href="https://tyraylabs.github.io/nsh-ui/?page=table"><code>Table</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=data-table"><code>DataTable</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=chart"><code>Chart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=carousel"><code>Carousel</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=resizable"><code>Resizable</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=scroll-area"><code>ScrollArea</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=code-block"><code>CodeBlock</code></a>
 
 </td>
 </tr>
@@ -216,7 +216,7 @@ setTheme({
 
 <sub>聊天和 AI 界面</sub>
 
-<a href="examples/gallery/pages/Message.tsx"><code>Message</code></a> <a href="examples/gallery/pages/MessageScroller.tsx"><code>MessageScroller</code></a> <a href="examples/gallery/pages/Bubble.tsx"><code>Bubble</code></a> <a href="examples/gallery/pages/Marker.tsx"><code>Marker</code></a> <a href="examples/gallery/pages/Attachment.tsx"><code>Attachment</code></a> <a href="examples/gallery/pages/Trace.tsx"><code>Trace</code></a> <a href="examples/gallery/pages/Questionnaire.tsx"><code>Questionnaire</code></a>
+<a href="https://tyraylabs.github.io/nsh-ui/?page=message"><code>Message</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=message-scroller"><code>MessageScroller</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=bubble"><code>Bubble</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=marker"><code>Marker</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=attachment"><code>Attachment</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=trace"><code>Trace</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=questionnaire"><code>Questionnaire</code></a>
 
 </td>
 <td width="50%" valign="top">
@@ -225,7 +225,7 @@ setTheme({
 
 <sub>每个界面都要用</sub>
 
-<a href="examples/gallery/pages/Button.tsx"><code>Button</code></a> <a href="src/components/icon.tsx"><code>Icon</code></a>
+<a href="https://tyraylabs.github.io/nsh-ui/?page=button"><code>Button</code></a> <a href="src/components/icon.tsx"><code>Icon</code></a>
 
 </td>
 </tr>
@@ -240,7 +240,7 @@ setTheme({
 ```sh
 git clone https://github.com/TyrayLabs/nsh-ui
 cd nsh-ui/examples/gallery
-nsh run                # 打开展示窗口
+nsh run                # 打开首页和展示窗口
 nsh run --target web   # 或者在浏览器里看
 ```
 

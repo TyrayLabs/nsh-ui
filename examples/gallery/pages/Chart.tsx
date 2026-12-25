@@ -19,14 +19,14 @@ function DashboardScene() {
     ["手机", "8,600", "占 41%"],
   ];
   return (
-    <Scene class="max-w-2xl">
+    <Scene class="@container/board max-w-2xl">
       <View class="flex-row">
         {stats.map(([name, value, note], i) => (
           <>
             {i > 0 ? <Separator orientation="vertical" /> : null}
-            <View class="flex-1 gap-1 px-5 py-4">
+            <View class="flex-1 gap-1 px-4 py-4 @md/board:px-5">
               <Text class="text-sm text-muted-foreground">{name}</Text>
-              <Text class="text-2xl font-semibold tracking-tight text-card-foreground tabular-nums">{value}</Text>
+              <Text class="text-xl font-semibold tracking-tight text-card-foreground tabular-nums @md/board:text-2xl">{value}</Text>
               <Text class="text-xs text-muted-foreground">{note}</Text>
             </View>
           </>

@@ -39,7 +39,7 @@ curl -s https://ui.shadcn.com/docs/components/base/<组件>.md    # 用法和示
 仓库根目录只是 nshm，没有入口，命令都在 `examples/gallery` 目录下执行：
 
 ```sh
-nsh run                                       # 打开展示窗口，有副屏时开在副屏
+nsh run                                       # 打开首页和组件页，有副屏时开在副屏
 nsh run --target web --port 8795              # 网页版
 nsh check                                     # 类型和 class 检查，不能有警告
 nsh test                                      # 全部测试
@@ -64,6 +64,7 @@ nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<
 - **文字子元素**：nsh 不显示直接写在视图里的字符串，用 `text.tsx` 的 `withText` 包；只负责排版的部件用 `part.tsx` 的 `viewPart`、`textPart` 生成。
 - **弹层**：触发控件写在 `trigger` 属性里，不做 `XxxTrigger`、`XxxContent`。`DropdownMenu`、`ContextMenu`、`Menubar` 的菜单项都来自 `menu.tsx`，只改那一份。
 - **拼成一条**：`ButtonGroup` 通过 `joined.ts` 告诉里面的控件自己是不是首尾，所以里面放 `ButtonGroupButton`，不是 `Button`。
+- **展示程序**：也是官网，推送 main 后发布到 https://tyraylabs.github.io/nsh-ui/ 。`Site.tsx` 是外壳，`Home.tsx` 是首页，`route.tsx` 管网址（`?page=rate`）。首页的组件墙直接用各页的 `Showcase`，列在 `Home.tsx` 的 `wall` 里。
 - **主题**：展示程序在 `nsh.json` 里引用 `theme.json`；外部项目调用 `applyTheme()`，它在运行时设置同一份主题和滚动条样式。
 
 ## 加一个组件
@@ -75,7 +76,7 @@ nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<
 
 ## 写测试
 
-- 用 `testing.ts` 的 `gallery(id)` 打开某一页。
+- 用 `testing.ts` 的 `gallery(id)` 打开某一页；它的入口是 `fixtures/Gallery.tsx`，跳过首页。要自己 `open` 时也用这个入口，只有 `Home.test.tsx` 用 `App.tsx`。
 - 桌面上鼠标点击不会给控件键盘焦点，测键盘时先用 `tabTo()` 移过去。
 - `app.texts(选择器)` 会把里面的文字连成一个字符串。
 - `layout()` 不包含 `translate` 这类位移。

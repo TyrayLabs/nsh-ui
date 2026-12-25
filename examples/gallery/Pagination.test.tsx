@@ -40,7 +40,8 @@ test("页码 32 见方；窗口窄时上一页只剩箭头，读屏仍有名字"
   expect(wide.layout("id:basic >> role:button[2]")?.width).toBe(32);
   expect(wide.layout("id:basic >> role:button[2]")?.height).toBe(32);
   expect(wide.layout("id:basic >> role:button[上一页]")?.width).toBeGreaterThan(60);
-  const narrow = await open("App.tsx", { width: 600, height: 900, platform: "windows" });
+  const narrow = await open("fixtures/Gallery.tsx", { width: 600, height: 900, platform: "windows" });
+  await narrow.press("id:menu");
   await narrow.press("id:page-pagination");
   expect(narrow.layout("id:basic >> role:button[上一页]")?.width).toBe(32);
 });

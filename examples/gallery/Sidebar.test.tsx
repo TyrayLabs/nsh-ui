@@ -1,5 +1,5 @@
 import { expect, open, test } from "nsh/test";
-import { gallery, tabTo } from "./testing";
+import { focused, gallery, tabTo } from "./testing";
 
 test("收起后只剩图标，再按一次展开", async () => {
   const app = await gallery("sidebar");
@@ -68,13 +68,12 @@ test("`offcanvas` 整个收走，里面的按钮不再占用键盘焦点", async
   expect(app.shows("text:快速上手")).toBe(false);
   await tabTo(app, "id:toggle-outline");
   await app.keyboard.press("tab");
-  await app.keyboard.press("enter");
-  expect(app.count("text:产品手册：概述")).toBe(1);
-  expect(app.shows("text:快速上手")).toBe(false);
+  await app.wait(50);
+  expect(focused(app, "id:go-home")).toBe(true); // 后面没有停靠点了，绕回窗口开头
 });
 
 test("窗口窄时是抽屉，选了一页或按 Esc 后关上", async () => {
-  const app = await open("App.tsx", { width: 720, height: 900, platform: "windows" });
+  const app = await open("fixtures/Gallery.tsx", { width: 720, height: 900, platform: "windows" });
   await app.press("id:page-sidebar");
   expect(app.count("id:page-of-send")).toBe(0);
   await app.press("id:toggle-sidebar");

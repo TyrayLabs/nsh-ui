@@ -13,16 +13,18 @@ function BookingScene() {
     return day ? `${Number(month)} 月 ${Number(day)} 日 ${time()}` : "先选一天";
   };
   return (
-    <Scene class="max-w-lg">
-      <View class="flex-row flex-wrap">
-        <Calendar
-          value={date()}
-          defaultMonth="2026-12-01"
-          disabledMatcher={[0, 6]}
-          onChange={({ value }) => date.set(value)}
-          class="bg-card p-4"
-        />
-        <View class="min-w-40 flex-1 gap-2 border-border p-4 md:border-s">
+    <Scene class="@container/booking max-w-lg">
+      <View class="@md/booking:flex-row">
+        <View class="items-center">
+          <Calendar
+            value={date()}
+            defaultMonth="2026-12-01"
+            disabledMatcher={[0, 6]}
+            onChange={({ value }) => date.set(value)}
+            class="bg-card p-4"
+          />
+        </View>
+        <View class="gap-2 border-border p-4 @md/booking:flex-1 @md/booking:border-s">
           <Text class="pb-1 text-sm font-medium text-card-foreground">可以预约的时间</Text>
           {times.map((value) => (
             <Button variant={time() === value ? "default" : "outline"} onPress={() => time.set(value)}>

@@ -7,7 +7,7 @@ import { groups } from "./pages";
 for (const group of groups)
   for (const scheme of ["light", "dark"] as const)
     test(`截图：${group.title} ${scheme}`, async () => {
-      const app = await open("App.tsx", { width: 1120, height: 1000, platform: "windows", colorScheme: scheme });
+      const app = await open("fixtures/Gallery.tsx", { width: 1120, height: 1000, platform: "windows", colorScheme: scheme });
       const drawn = await app.screenshot().then(
         () => true,
         () => false,

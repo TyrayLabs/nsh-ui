@@ -6,7 +6,7 @@ import { pages } from "./pages";
 export async function gallery(id: string, options: { colorScheme?: "light" | "dark"; reducedMotion?: boolean } = {}) {
   const page = pages.find((p) => p.id === id);
   if (!page) throw new Error(`没有这一页：${id}`);
-  const app = await open("App.tsx", { width: 1120, height: 900, platform: "windows", colorScheme: "light", ...options });
+  const app = await open("fixtures/Gallery.tsx", { width: 1120, height: 900, platform: "windows", colorScheme: "light", ...options });
   await app.press(`id:page-${id}`);
   await app.waitFor(`text:${page.description}`);
   return app;

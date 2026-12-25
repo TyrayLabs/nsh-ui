@@ -17,7 +17,7 @@
 | 颜色 | 按用途取名：`background`、`primary`、`muted`、`destructive`、`border`、`ring` 等，每个都有浅色和深色值 |
 | 圆角 | 由 `radius`（10）推算：`sm` 6、`md` 8、`lg` 10、`xl` 14、`2xl` 18、`3xl` 22、`4xl` 26 |
 | 字号 | `xs` 12/16、`sm` 14/20、`base` 16/24、`lg` 18/28、`xl` 20/28、`2xl` 24/32、`3xl` 30/36、`4xl` 36/40 |
-| 字体 | 系统界面字体，中文清晰，不用另外打包 |
+| 字体 | 系统界面字体，中文清晰，不用另外打包；代码用 `font-mono`，写明了各系统的等宽字体，否则中文 Windows 的浏览器会用宋体 |
 
 圆角用法：控件 `rounded-lg`，`xs`、`sm` 控件 `rounded-md`，卡片和对话框 `rounded-xl`。
 

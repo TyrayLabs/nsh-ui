@@ -82,7 +82,8 @@ test("底部面板里，子菜单原地换页并能返回", async () => {
 });
 
 test("手机上是底部面板，每行至少高 44", async () => {
-  const app = await open("App.tsx", { width: 390, height: 844, platform: "ios", safeArea: { bottom: 34 } });
+  const app = await open("fixtures/Gallery.tsx", { width: 390, height: 844, platform: "ios", safeArea: { bottom: 34 } });
+  await app.press("id:menu");
   await app.press("id:page-dropdown-menu");
   await app.press("id:open-account");
   await app.waitFor("id:item-profile");

@@ -2,7 +2,7 @@ import { expect, open, test } from "nsh/test";
 import { pages } from "./pages";
 
 test("侧边栏能打开每一页", async () => {
-  const app = await open("App.tsx", { width: 1120, height: 900, platform: "windows" });
+  const app = await open("fixtures/Gallery.tsx", { width: 1120, height: 900, platform: "windows" });
   for (const page of pages) {
     await app.press(`id:page-${page.id}`);
     await app.waitFor(`text:${page.description}`);
@@ -11,7 +11,7 @@ test("侧边栏能打开每一页", async () => {
 });
 
 test("能切换深浅色", async () => {
-  const app = await open("App.tsx", { width: 1120, height: 900, platform: "windows", colorScheme: "light" });
+  const app = await open("fixtures/Gallery.tsx", { width: 1120, height: 900, platform: "windows", colorScheme: "light" });
   expect(app.accessibility("id:appearance")?.name).toBe("切换到深色");
   await app.press("id:appearance");
   expect(app.accessibility("id:appearance")?.name).toBe("切换到浅色");
@@ -20,7 +20,7 @@ test("能切换深浅色", async () => {
 });
 
 test("搜索中英文名都能找到组件，回车打开第一个", async () => {
-  const app = await open("App.tsx", { width: 1120, height: 900, platform: "windows" });
+  const app = await open("fixtures/Gallery.tsx", { width: 1120, height: 900, platform: "windows" });
   await app.type("id:find", "滑块");
   await app.waitFor("id:page-input", { state: "gone" });
   expect(app.count("role:tab")).toBe(1);

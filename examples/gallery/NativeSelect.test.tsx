@@ -51,7 +51,7 @@ function nativeMenu(app: App, inside: string) {
 
 test("手机：用系统菜单，选了值就变，选中的项打勾", async () => {
   for (const platform of ["ios", "android"] as const) {
-    const app = await open("App.tsx", { width: 800, height: 844, platform, colorScheme: "light" });
+    const app = await open("fixtures/Gallery.tsx", { width: 800, height: 844, platform, colorScheme: "light" });
     await app.press("id:page-native-select");
     await app.nativeEvent(nativeMenu(app, "id:state").selector, "select", "done");
     await app.waitFor("text:当前是已完成");
@@ -63,7 +63,7 @@ test("手机：用系统菜单，选了值就变，选中的项打勾", async ()
 });
 
 test("网页没有系统菜单，用 Select 的列表", async () => {
-  const app = await open("App.tsx", { width: 1120, height: 900, platform: "web", colorScheme: "light" });
+  const app = await open("fixtures/Gallery.tsx", { width: 1120, height: 900, platform: "web", colorScheme: "light" });
   await app.press("id:page-native-select");
   await app.press("id:state");
   await app.press("role:option[待办]");

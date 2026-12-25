@@ -1,7 +1,7 @@
 import { expect, open, test } from "nsh/test";
 
 const calendar = async (locale = "zh-CN") => {
-  const app = await open("App.tsx", { width: 1120, height: 900, platform: "windows", colorScheme: "light", locale });
+  const app = await open("fixtures/Gallery.tsx", { width: 1120, height: 900, platform: "windows", colorScheme: "light", locale });
   await app.press("id:page-calendar");
   return app;
 };

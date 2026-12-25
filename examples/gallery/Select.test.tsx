@@ -81,7 +81,7 @@ test("禁用后打不开，出错时用危险色边框", async () => {
 });
 
 test("手机上是贴着底部的面板，每行至少 44 高", async () => {
-  const app = await open("App.tsx", { width: 800, height: 844, platform: "ios", colorScheme: "light" });
+  const app = await open("fixtures/Gallery.tsx", { width: 800, height: 844, platform: "ios", colorScheme: "light" });
   await app.press("id:page-select");
   await app.press("id:groups");
   await app.wait(500);

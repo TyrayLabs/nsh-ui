@@ -1,6 +1,7 @@
 {
   "cssVars": {
     "theme": {
+      "font-mono": "ui-monospace, 'SF Mono', Menlo, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace",
       "radius": "0.625rem",
       "radius-sm": "calc(var(--radius) * 0.6)",
       "radius-md": "calc(var(--radius) * 0.8)",

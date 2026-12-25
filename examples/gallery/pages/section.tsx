@@ -33,7 +33,7 @@ export function Section(props: { title: string; children: JSX.Element }) {
 /** 大展示区：浅灰底，内容居中。 */
 export function Stage(props: { children: JSX.Element }) {
   return (
-    <View testID="stage" class="min-h-80 items-center justify-center rounded-2xl bg-muted/60 px-6 py-12 dark:bg-muted/30">
+    <View testID="stage" class="min-h-80 items-center justify-center rounded-2xl bg-muted/60 px-3 py-8 sm:px-6 sm:py-12 dark:bg-muted/30">
       {props.children}
     </View>
   );
