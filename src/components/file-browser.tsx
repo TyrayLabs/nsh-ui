@@ -459,28 +459,25 @@ export function FileBrowser(props: FileBrowserProps) {
               ))}
             </View>
           </If>
-          <View
-            testID={props.testID && `${props.testID}-list`}
-            class="group/area min-h-0 flex-1 data-drag-over:bg-accent/50 data-drag-over:inset-ring-2 data-drag-over:inset-ring-ring/50"
-            canDrop={accepts(folder())}
-            onDrop={receive(folder())}
-            onFileDrop={props.onFileDrop ? (event) => props.onFileDrop?.({ uris: event.uris, folder: folder() }) : undefined}
-            onFocusIn={() => focused.set(true)}
-            onFocusOut={() => focused.set(false)}
+          {/* 右键点在某一行上时，只弹出那一行自己的菜单。 */}
+          <ContextMenu
+            class="min-h-0 flex-1"
+            popupClass="w-44"
+            onOpenChange={(event) => event.open && picked().size > 0 && pick(new Set())}
+            trigger={<Area />}
           >
-            <If when={state() === "failed"} else={<Content />}>
-              <Notice icon="circle-alert" title="打不开这个文件夹" detail={problem()}>
-                <If when={past().length}>
-                  <Button variant="outline" size="sm" onPress={back}>
-                    返回
-                  </Button>
-                </If>
-                <Button size="sm" onPress={() => void reload()}>
-                  重试
-                </Button>
-              </Notice>
+            <ContextMenuItem onSelect={() => void reload()}>
+              <Icon name="refresh-cw" />
+              刷新
+              <ContextMenuShortcut>F5</ContextMenuShortcut>
+            </ContextMenuItem>
+            <If when={props.source.makeFolder}>
+              <ContextMenuItem disabled={state() !== "ready"} onSelect={newFolder}>
+                <Icon name="folder-plus" />
+                新建文件夹
+              </ContextMenuItem>
             </If>
-          </View>
+          </ContextMenu>
         </View>
       </View>
 
@@ -544,6 +541,34 @@ export function FileBrowser(props: FileBrowserProps) {
         <Text class={`text-xs ${on() ? "font-medium text-foreground" : "text-muted-foreground"}`}>{own.name}</Text>
         <If when={on()}>
           <Icon name={sort().descending ? "chevron-down" : "chevron-up"} class="size-3 tint-foreground" />
+        </If>
+      </View>
+    );
+  }
+
+  /** 表头下面的整块地方：列表，或者打不开的原因。 */
+  function Area() {
+    return (
+      <View
+        testID={props.testID && `${props.testID}-list`}
+        class="group/area min-h-0 flex-1 data-drag-over:bg-accent/50 data-drag-over:inset-ring-2 data-drag-over:inset-ring-ring/50"
+        canDrop={accepts(folder())}
+        onDrop={receive(folder())}
+        onFileDrop={props.onFileDrop ? (event) => props.onFileDrop?.({ uris: event.uris, folder: folder() }) : undefined}
+        onFocusIn={() => focused.set(true)}
+        onFocusOut={() => focused.set(false)}
+      >
+        <If when={state() === "failed"} else={<Content />}>
+          <Notice icon="circle-alert" title="打不开这个文件夹" detail={problem()}>
+            <If when={past().length}>
+              <Button variant="outline" size="sm" onPress={back}>
+                返回
+              </Button>
+            </If>
+            <Button size="sm" onPress={() => void reload()}>
+              重试
+            </Button>
+          </Notice>
         </If>
       </View>
     );

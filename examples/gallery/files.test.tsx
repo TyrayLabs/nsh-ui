@@ -181,6 +181,47 @@ test("文件浏览：新建文件夹后直接改名，删除前先问", async ()
   await gone(app, row("browser", "/Users/me/site/图片"));
 });
 
+/** 到只有一个文件夹的 /Users 去：右键按的是列表正中，那里要是空白。 */
+const toUsers = async (app: App, id: string, name: string) => {
+  await reveal(app, `id:${id}`);
+  await app.press(`label:${name}的路径，按下后输入`);
+  const input = `label:${name}的路径`;
+  await app.waitFor(input);
+  await app.clear(input);
+  await app.type(input, "/Users");
+  await app.keyboard.press("enter");
+  await app.waitFor(row(id, "/Users/me"));
+};
+
+test("文件浏览：右键空白处能刷新和新建文件夹，点在文件上还是文件的菜单", async () => {
+  const app = await gallery("file-browser");
+  await toUsers(app, "browser", "我的电脑");
+  await app.press(row("browser", "/Users/me"));
+  expect(status(app, "browser")).toMatch(/^已选 1 项/);
+  await app.rightClick("id:browser-list");
+  await app.waitFor("role:menuitem >> text:刷新");
+  expect(app.count("role:menuitem")).toBe(2);
+  expect(status(app, "browser")).toBe("1 项");
+  await app.press("role:menuitem >> text:新建文件夹");
+  await app.waitFor("label:新建文件夹 的新名字");
+  await app.keyboard.press("escape");
+  await app.waitFor(row("browser", "/Users/新建文件夹"));
+  await app.rightClick(row("browser", "/Users/me"));
+  await app.waitFor("role:menuitem >> text:改名");
+  expect(app.shows("role:menuitem >> text:刷新")).toBe(false);
+});
+
+test("文件浏览：只能看的位置，右键空白处只有刷新", async () => {
+  const app = await gallery("file-browser");
+  await toUsers(app, "readonly", "只读");
+  await app.rightClick("id:readonly-list");
+  await app.waitFor("role:menuitem >> text:刷新");
+  expect(app.count("role:menuitem")).toBe(1);
+  await app.press("role:menuitem >> text:刷新");
+  await gone(app, "role:menuitem");
+  expect(app.shows(row("readonly", "/Users/me"))).toBe(true);
+});
+
 test("文件浏览：改权限，勾格子和写数字是同一个值", async () => {
   const app = await gallery("file-browser");
   await reveal(app, "id:browser");
