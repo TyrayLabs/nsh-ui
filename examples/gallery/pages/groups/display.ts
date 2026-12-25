@@ -6,6 +6,7 @@ import { borderBeamPage } from "../BorderBeam";
 import { cardPage } from "../Card";
 import { directionPage } from "../Direction";
 import { emptyPage } from "../Empty";
+import { holoCardPage } from "../HoloCard";
 import { itemPage } from "../Item";
 import { kbdPage } from "../Kbd";
 import { progressPage } from "../Progress";
@@ -39,5 +40,6 @@ export const display: GalleryGroup = {
     timelinePage,
     watermarkPage,
     borderBeamPage,
+    holoCardPage,
   ],
 };

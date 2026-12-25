@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://tyraylabs.github.io/nsh-ui/"><img src="docs/readme/hero.svg" width="100%" alt="nsh-ui：75 个组件，纯 TSX，装上就能用。点这里在线看。"></a>
+<a href="https://tyraylabs.github.io/nsh-ui/"><img src="docs/readme/hero.svg" width="100%" alt="nsh-ui：76 个组件，纯 TSX，装上就能用。点这里在线看。"></a>
 
 <br>
 
 <a href="https://tyraylabs.github.io/nsh-ui/"><img src="https://img.shields.io/badge/在线玩一玩-ec4899?style=for-the-badge" alt="在线玩一玩"></a>
 <a href="#-三步用起来"><img src="https://img.shields.io/badge/三步用起来-f97316?style=for-the-badge&logo=rocket&logoColor=white" alt="三步用起来"></a>
-<a href="#-全部组件"><img src="https://img.shields.io/badge/全部组件-75-8b5cf6?style=for-the-badge" alt="全部组件：75 个"></a>
+<a href="#-全部组件"><img src="https://img.shields.io/badge/全部组件-76-8b5cf6?style=for-the-badge" alt="全部组件：76 个"></a>
 
 <a href="https://github.com/TyrayLabs/nsh-ui/actions/workflows/site.yml"><img src="https://github.com/TyrayLabs/nsh-ui/actions/workflows/site.yml/badge.svg" alt="检查、测试和发布的状态"></a>
 <a href="https://nsh.dev"><img src="https://img.shields.io/badge/nsh-0.11+-0ea5e9" alt="需要 nsh 0.11 或更新"></a>
@@ -22,7 +22,7 @@
 
 <table>
 <tr>
-<td width="50%" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>75 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加二维码、穿梭框等 9 个</sub></td>
+<td width="50%" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>76 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加闪卡、二维码、穿梭框等 10 个</sub></td>
 <td width="50%" align="center" valign="top"><img src="docs/readme/theme.svg" width="72" alt=""><br><b>跟着主题变</b><br><sub>颜色、圆角、字号都来自主题，自动适应浅色和深色</sub></td>
 </tr>
 <tr>
@@ -165,7 +165,7 @@ setTheme({
 
 <sub>信息怎么摆好看</sub>
 
-<a href="https://tyraylabs.github.io/nsh-ui/?page=alert"><code>Alert</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=badge"><code>Badge</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=card"><code>Card</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=empty"><code>Empty</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=item"><code>Item</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=avatar"><code>Avatar</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=progress"><code>Progress</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=skeleton"><code>Skeleton</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=spinner"><code>Spinner</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=kbd"><code>Kbd</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=separator"><code>Separator</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=aspect-ratio"><code>AspectRatio</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=typography"><code>Typography</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=direction"><code>Direction</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=qr-code"><code>QRCode</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=timeline"><code>Timeline</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=watermark"><code>Watermark</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=border-beam"><code>BorderBeam</code></a>
+<a href="https://tyraylabs.github.io/nsh-ui/?page=alert"><code>Alert</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=badge"><code>Badge</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=card"><code>Card</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=empty"><code>Empty</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=item"><code>Item</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=avatar"><code>Avatar</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=progress"><code>Progress</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=skeleton"><code>Skeleton</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=spinner"><code>Spinner</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=kbd"><code>Kbd</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=separator"><code>Separator</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=aspect-ratio"><code>AspectRatio</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=typography"><code>Typography</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=direction"><code>Direction</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=qr-code"><code>QRCode</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=timeline"><code>Timeline</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=watermark"><code>Watermark</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=border-beam"><code>BorderBeam</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=holo-card"><code>HoloCard</code></a>
 
 </td>
 </tr>
@@ -261,7 +261,7 @@ nsh run --target web   # 或者在浏览器里看
 **站在这些项目的肩膀上**
 
 [shadcn/ui](https://github.com/shadcn-ui/ui) 的命名、尺寸和样式　·　[Lucide](https://lucide.dev) 的图标　·　[Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) 的二维码编码方法<br>
-补充的组件参考了 [Ant Design](https://ant.design) 和 [Semi Design](https://semi.design) 的功能，代码是重新写的
+补充的组件参考了 [Ant Design](https://ant.design) 和 [Semi Design](https://semi.design) 的功能，HoloCard 的点子来自 [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css)，代码都是重新写的
 
 <sub>[MIT 许可](LICENSE)　·　[第三方许可](THIRD_PARTY_LICENSES.md)</sub>
 

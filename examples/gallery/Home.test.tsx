@@ -34,6 +34,15 @@ test("墙上的组件是真的，能操作", async () => {
   expect(app.enabled("id:wall >> role:button[发布评价]")).toBe(true);
 });
 
+test("闪卡：桌面三张，手机一张，能进到组件页", async () => {
+  const app = await home();
+  expect(app.count("id:foils >> role:group")).toBe(3);
+  const phone = await home({ width: 390, height: 844, platform: "ios" });
+  expect(phone.count("id:foils >> role:group")).toBe(1);
+  await phone.press("id:see-foils");
+  await phone.waitFor("role:header[HoloCard]");
+});
+
 test("换主色和圆角，整个网站一起变，默认能换回来", async () => {
   const app = await home();
   const look = () => [app.viewStyle("id:sample")?.backgroundColor, app.viewStyle("id:sample")?.cornerRadii?.[0]];

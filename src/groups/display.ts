@@ -6,6 +6,7 @@ export * from "../components/border-beam";
 export * from "../components/card";
 export * from "../components/direction";
 export * from "../components/empty";
+export * from "../components/holo-card";
 export * from "../components/item";
 export * from "../components/progress";
 export * from "../components/qr-code";

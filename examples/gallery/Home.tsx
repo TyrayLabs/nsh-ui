@@ -1,5 +1,5 @@
 // 首页。除了排版，全部用 nsh-ui 自己的组件拼成。
-import { Clipboard, colorScheme, computed, type JSX, openUrl, Scroll, signal, Text, token, View, windowSize } from "nsh";
+import { Clipboard, colorScheme, computed, Image, type JSX, openUrl, Scroll, signal, Text, token, View, windowSize } from "nsh";
 import { Link, Radio, RadioGroup } from "nsh/base";
 import { Head } from "nsh/web";
 import {
@@ -21,6 +21,7 @@ import {
 } from "nsh-ui";
 import { Appearance, Logo } from "./bar";
 import { groups, pages } from "./pages";
+import { CreatureCard, creatures } from "./pages/cards/creatures";
 import { pageName, Scene } from "./pages/section";
 import { corner, corners, palette, palettes, restyle } from "./palette";
 import { PageLink, Route } from "./route";
@@ -86,9 +87,9 @@ function Hero() {
   const route = Route();
   return (
     <View class={`items-center gap-8 py-16 sm:py-24 ${page}`}>
-      <PageLink page="qr-code" class="rounded-4xl">
+      <PageLink page="holo-card" class="rounded-4xl">
         <Badge variant="secondary" iconStart={<Icon name="sparkles" />} iconEnd={<Icon name="arrow-right" />}>
-          新增二维码、穿梭框、级联选择等 9 个组件
+          新增闪卡、二维码、穿梭框等 10 个组件
         </Badge>
       </PageLink>
       <View class="items-center gap-5">
@@ -107,6 +108,55 @@ function Hero() {
         <Button size="lg" variant="outline" class="px-4" iconEnd={<Icon name="arrow-up-right" />} onPress={() => void openUrl(github)}>
           GitHub
         </Button>
+      </View>
+    </View>
+  );
+}
+
+/** 闪卡后面的环境光：三团颜色。画成图片，比大阴影省事得多。 */
+const ambient = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><defs>${[
+    ["#7c6cff", 0.22, 0.42],
+    ["#f5b52e", 0.5, 0.5],
+    ["#4cc9f0", 0.78, 0.42],
+  ]
+    .map(([color, x, y], i) => `<radialGradient id="g${i}" cx="${x}" cy="${y}" r=".42"><stop stop-color="${color}" stop-opacity=".3"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`)
+    .join("")}</defs>${[0, 1, 2].map((i) => `<rect width="1200" height="700" fill="url(#g${i})"/>`).join("")}</svg>`,
+)}`;
+
+/** 三张闪卡，扇形摆开；手机上只放一张。 */
+function Foils(props: { visible: boolean }) {
+  const fan = [
+    { creature: creatures[0], look: "-rotate-6 translate-y-5" },
+    { creature: creatures[5], look: "z-10" },
+    { creature: creatures[3], look: "rotate-6 translate-y-5" },
+  ];
+  const shown = () => (windowSize().width < 720 ? fan.slice(1, 2) : fan);
+  return (
+    <View testID="foils" class="overflow-hidden bg-[#08080d]">
+      <Image src={ambient} class="pointer-events-none absolute inset-0 size-full object-cover" />
+      <View class={`items-center gap-12 py-16 sm:py-20 ${page}`}>
+        <View class="flex-row justify-center gap-2">
+          <Each of={shown()} key={(card) => card.creature.id}>
+            {(card) => (
+              <View class={card().look}>
+                <CreatureCard creature={card().creature} idle={props.visible && card().creature === creatures[5]} class="w-60 lg:w-64" />
+              </View>
+            )}
+          </Each>
+        </View>
+        <View class="items-center gap-3">
+          <Text role="header" class="text-center text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            会反光的卡片，也是组件
+          </Text>
+          <Text class="max-w-lg text-center text-base text-balance text-white/60">
+            把指针移上去看看。六种闪膜、四种金属边框，能翻面，会员卡和成就徽章也能用。
+          </Text>
+          <PageLink page="holo-card" testID="see-foils" class="flex-row items-center gap-1.5 rounded-md px-2 py-1">
+            <Text class="text-sm font-medium text-white">看 HoloCard</Text>
+            <Icon name="arrow-right" class="size-4 tint-white" />
+          </PageLink>
+        </View>
       </View>
     </View>
   );
@@ -183,7 +233,7 @@ function Title(props: { title: string; detail: string }) {
 }
 
 const features: [IconName, string, string][] = [
-  ["layout-grid", `${count} 个组件`, "shadcn/ui 目录里的 66 个全都有，再加二维码、穿梭框、用户引导等 9 个。"],
+  ["layout-grid", `${count} 个组件`, "shadcn/ui 目录里的 66 个全都有，再加闪卡、二维码、穿梭框等 10 个。"],
   ["palette", "跟着主题变", "颜色、圆角、字号都来自主题，自动适应浅色和深色。"],
   ["keyboard", "键盘也能用", "方向键、焦点和弹出位置交给 nsh/base，读屏软件也照顾到。"],
   ["code", "纯 TSX", "不用写 Rust。样式就是 Tailwind，打开就能看懂，拿去就能改。"],
@@ -325,6 +375,7 @@ function Footer() {
 export function Home(): JSX.Element {
   const route = Route();
   const start = route?.homeOffset ?? 0;
+  const offset = signal(start);
   return (
     <View class="flex-1 bg-background">
       <Head title="nsh-ui · nsh 的组件库" description={`${count} 个组件，外观照 shadcn/ui，用 TSX 和 Tailwind 写。`} />
@@ -333,11 +384,13 @@ export function Home(): JSX.Element {
         testID="home-page"
         class="flex-1"
         contentOffset={{ y: start }}
-        onScroll={({ offset }) => {
-          if (route) route.homeOffset = offset.y;
+        onScroll={({ offset: at }) => {
+          if (route) route.homeOffset = at.y;
+          offset.set(at.y);
         }}
       >
         <Hero />
+        <Foils visible={offset() < 1000} />
         <Wall />
         <Features />
         <Restyle />

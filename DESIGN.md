@@ -98,7 +98,7 @@
 
 ## 补充的组件
 
-shadcn 没有、参考 [Ant Design](https://ant.design) 和 [Semi Design](https://semi.design) 的功能重写的 9 项。外观仍按上面的规则，和原来不同的地方：
+shadcn 没有、参考 [Ant Design](https://ant.design) 和 [Semi Design](https://semi.design) 的功能重写的 9 项，和受 [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css) 启发的 HoloCard。外观仍按上面的规则，和原来不同的地方：
 
 | 组件 | 参考 | 不同 | 原因 |
 |---|---|---|---|
@@ -111,10 +111,17 @@ shadcn 没有、参考 [Ant Design](https://ant.design) 和 [Semi Design](https:
 | BorderBeam | Ant Design | 包在内容外面，圆角用 `rounded` 写成和内容一致 | nsh 读不到子元素的圆角 |
 | Timeline | Semi Design | 只用 `items` 数据；状态用形状区分，不只靠颜色 | 要知道第几条、是不是最后一条 |
 | UserGuide | Semi Design | 没有 `mode`：写了 `target` 就在控件旁边，不写就在窗口中间；没有小箭头 | 两种可以混用 |
+| HoloCard | pokemon-cards-css | 用着色器画，不用混合模式和贴图；材质的颜色写在 `src/lib/foil.ts`，不跟主题走 | 原项目是 GPL-3.0，只参考效果，不能搬代码 |
+
+HoloCard 的几点注意：
+
+- 闪膜读出 `backdrop` 的画面再加反光。网页上它只认图片和纯色，`bg-linear-*` 这类渐变读不到，要画成图片（SVG 也行）。
+- `idle` 会一直重画，一屏放一两张，滚出视野就关掉。
+- 主体和背景分开出图，主体放进 `HoloCardLayer`，才有浮起来的感觉。
 
 ## 组件清单
 
-shadcn 目录里的 66 项全部完成，另外补充了 Icon 和上面的 9 项。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
+shadcn 目录里的 66 项全部完成，另外补充了 Icon 和上面的 10 项。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
 
 | 分组 | 组件 | 行为 |
 |---|---|---|
@@ -144,6 +151,7 @@ shadcn 目录里的 66 项全部完成，另外补充了 Icon 和上面的 9 项
 | 显示 | Avatar、Progress | 同名组件 |
 | | Alert、Badge、Card、Empty、Item、Skeleton、AspectRatio、Typography、Direction | — |
 | | QRCode、Watermark、BorderBeam | `Canvas` |
+| | HoloCard | `Shader`、`ShaderEffect` |
 | | Timeline | — |
 | 对话 | Message、MessageScroller、Bubble、Marker、Attachment | `List`、`Button` |
 | | Trace、Questionnaire | `Collapsible`、`RadioGroup`、`Checkbox` |
