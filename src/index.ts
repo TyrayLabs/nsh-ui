@@ -6,5 +6,6 @@ export * from "./groups/form";
 export * from "./groups/navigation";
 export * from "./groups/overlays";
 export * from "./groups/pickers";
+export * from "./groups/text";
 export type { IconName } from "./icons";
 export * from "./theme";

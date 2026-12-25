@@ -43,6 +43,15 @@ test("闪卡：桌面三张，手机一张，能进到组件页", async () => {
   await phone.waitFor("role:header[HoloCard]");
 });
 
+test("会动的文字：滚到了才开始翻，点小的进到它的页面", async () => {
+  const app = await home();
+  expect(app.accessibility("id:words-board")?.name ?? "").toBe("");
+  await app.scroll("id:home-page", 1000);
+  await app.waitUntil(() => app.accessibility("id:words-board")?.name === "一套代码 桌面和网页都能用");
+  await app.press("id:word-canvas-text");
+  await app.waitFor("role:header[CanvasText]");
+});
+
 test("换主色和圆角，整个网站一起变，默认能换回来", async () => {
   const app = await home();
   const look = () => [app.viewStyle("id:sample")?.backgroundColor, app.viewStyle("id:sample")?.cornerRadii?.[0]];

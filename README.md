@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://tyraylabs.github.io/nsh-ui/"><img src="docs/readme/hero.svg" width="100%" alt="nsh-ui：76 个组件，纯 TSX，装上就能用。点这里在线看。"></a>
+<a href="https://tyraylabs.github.io/nsh-ui/"><img src="docs/readme/hero.svg" width="100%" alt="nsh-ui：84 个组件，纯 TSX，装上就能用。点这里在线看。"></a>
 
 <br>
 
 <a href="https://tyraylabs.github.io/nsh-ui/"><img src="https://img.shields.io/badge/在线玩一玩-ec4899?style=for-the-badge" alt="在线玩一玩"></a>
 <a href="#-三步用起来"><img src="https://img.shields.io/badge/三步用起来-f97316?style=for-the-badge&logo=rocket&logoColor=white" alt="三步用起来"></a>
-<a href="#-全部组件"><img src="https://img.shields.io/badge/全部组件-76-8b5cf6?style=for-the-badge" alt="全部组件：76 个"></a>
+<a href="#-全部组件"><img src="https://img.shields.io/badge/全部组件-84-8b5cf6?style=for-the-badge" alt="全部组件：84 个"></a>
 
 <a href="https://github.com/TyrayLabs/nsh-ui/actions/workflows/site.yml"><img src="https://github.com/TyrayLabs/nsh-ui/actions/workflows/site.yml/badge.svg" alt="检查、测试和发布的状态"></a>
 <a href="https://nsh.dev"><img src="https://img.shields.io/badge/nsh-0.11+-0ea5e9" alt="需要 nsh 0.11 或更新"></a>
@@ -22,7 +22,7 @@
 
 <table>
 <tr>
-<td width="600" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>76 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加闪卡、二维码、穿梭框等 10 个</sub></td>
+<td width="600" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>84 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加闪卡、二维码、文字动效等 18 个</sub></td>
 <td width="600" align="center" valign="top"><img src="docs/readme/theme.svg" width="72" alt=""><br><b>跟着主题变</b><br><sub>颜色、圆角、字号都来自主题，自动适应浅色和深色</sub></td>
 </tr>
 <tr>
@@ -150,6 +150,17 @@ setTheme({
 
 <table>
 <tr>
+<td colspan="2" width="1200" valign="top">
+
+#### 🪄 文字动效
+
+<sub>会动的标题和句子，适合首页和 AI 回答</sub>
+
+<a href="https://tyraylabs.github.io/nsh-ui/?page=text-flip"><code>TextFlip</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=typewriter"><code>Typewriter</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=text-reveal"><code>TextReveal</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=scramble-text"><code>ScrambleText</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=canvas-text"><code>CanvasText</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=squiggly-text"><code>SquigglyText</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=text-highlight"><code>TextHighlight</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=flip-board"><code>FlipBoard</code></a>
+
+</td>
+</tr>
+<tr>
 <td width="600" valign="top">
 
 #### 📝 表单
@@ -261,7 +272,7 @@ nsh run --target web   # 或者在浏览器里看
 **站在这些项目的肩膀上**
 
 [shadcn/ui](https://github.com/shadcn-ui/ui) 的命名、尺寸和样式　·　[Lucide](https://lucide.dev) 的图标　·　[Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) 的二维码编码方法<br>
-补充的组件参考了 [Ant Design](https://ant.design) 和 [Semi Design](https://semi.design) 的功能，HoloCard 的点子来自 [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css)，代码都是重新写的
+补充的组件参考了 [Ant Design](https://ant.design) 和 [Semi Design](https://semi.design) 的功能，HoloCard 的点子来自 [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css)，文字动效参考了 [Aceternity UI](https://ui.aceternity.com) 的效果，代码都是重新写的
 
 <sub>[MIT 许可](LICENSE)　·　[第三方许可](THIRD_PARTY_LICENSES.md)</sub>
 

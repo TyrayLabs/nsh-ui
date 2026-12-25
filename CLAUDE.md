@@ -64,6 +64,7 @@ nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<
 - **文字子元素**：nsh 不显示直接写在视图里的字符串，用 `text.tsx` 的 `withText` 包；只负责排版的部件用 `part.tsx` 的 `viewPart`、`textPart` 生成。
 - **弹层**：触发控件写在 `trigger` 属性里，不做 `XxxTrigger`、`XxxContent`。`DropdownMenu`、`ContextMenu`、`Menubar` 的菜单项都来自 `menu.tsx`，只改那一份。
 - **拼成一条**：`ButtonGroup` 通过 `joined.ts` 告诉里面的控件自己是不是首尾，所以里面放 `ButtonGroupButton`，不是 `Button`。
+- **文字动效**：`moving-text.tsx` 的 `Sentence` 是外壳，读屏只读整句；拆字用 `letters`、`pieces`，不要用 `Intl.Segmenter`，Windows 上没有。
 - **展示程序**：也是官网，推送 main 后发布到 https://tyraylabs.github.io/nsh-ui/ 。`Site.tsx` 是外壳，`Home.tsx` 是首页，`route.tsx` 管网址（`?page=rate`）。首页的组件墙直接用各页的 `Showcase`，列在 `Home.tsx` 的 `wall` 里。
 - **主题**：展示程序在 `nsh.json` 里引用 `theme.json`；外部项目调用 `applyTheme()`，它在运行时设置同一份主题和滚动条样式。
 
@@ -71,7 +72,7 @@ nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<
 
 1. `src/components/<组件>.tsx`，在 `src/groups/<组>.ts` 里导出。
 2. `examples/gallery/pages/<组件>.tsx`，在 `pages/groups/<组>.ts` 里登记。页面 `id` 用 shadcn 的短横线名字。`Showcase` 是最上面的大展示区，把组件放进一个真实的界面里；场景里的文字和读屏名字不要和下面的示例重复，否则测试会找到两个。
-3. `examples/gallery/<组件>.test.tsx`。显示类和对话类的测试合在 `display.test.tsx`、`chat.test.tsx`；子元素变化后要更新的，加到 `live.test.tsx`。
+3. `examples/gallery/<组件>.test.tsx`。显示类、对话类和文字动效的测试合在 `display.test.tsx`、`chat.test.tsx`、`moving-text.test.tsx`；子元素变化后要更新的，加到 `live.test.tsx`。
 4. DESIGN.md 的组件清单；和 shadcn 不一样的地方也写进去。缺图标时加到 `src/icons.ts`。
 
 ## 写测试

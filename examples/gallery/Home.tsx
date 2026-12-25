@@ -1,12 +1,14 @@
 // 首页。除了排版，全部用 nsh-ui 自己的组件拼成。
-import { Clipboard, colorScheme, computed, Image, type JSX, openUrl, Scroll, signal, Text, token, View, windowSize } from "nsh";
+import { Clipboard, cleanup, colorScheme, computed, effect, Image, type JSX, openUrl, Scroll, signal, Text, token, View, windowSize } from "nsh";
 import { Link, Radio, RadioGroup } from "nsh/base";
 import { Head } from "nsh/web";
 import {
   Badge,
   BorderBeam,
   Button,
+  CanvasText,
   Checkbox,
+  FlipBoard,
   Icon,
   type IconName,
   Input,
@@ -15,9 +17,13 @@ import {
   Rate,
   Separator,
   Slider,
+  SquigglyText,
   Switch,
+  TextFlip,
+  TextHighlight,
   ToggleGroup,
   ToggleGroupItem,
+  Typewriter,
 } from "nsh-ui";
 import { Appearance, Logo } from "./bar";
 import { groups, pages } from "./pages";
@@ -87,9 +93,9 @@ function Hero() {
   const route = Route();
   return (
     <View class={`items-center gap-8 py-16 sm:py-24 ${page}`}>
-      <PageLink page="holo-card" class="rounded-4xl">
+      <PageLink page="flip-board" class="rounded-4xl">
         <Badge variant="secondary" iconStart={<Icon name="sparkles" />} iconEnd={<Icon name="arrow-right" />}>
-          新增闪卡、二维码、穿梭框等 10 个组件
+          新增 8 个会动的文字组件
         </Badge>
       </PageLink>
       <View class="items-center gap-5">
@@ -157,6 +163,72 @@ function Foils(props: { visible: boolean }) {
             <Icon name="arrow-right" class="size-4 tint-white" />
           </PageLink>
         </View>
+      </View>
+    </View>
+  );
+}
+
+/** 翻页板上轮流出现的话。 */
+const phrases = ["一套代码\n桌面和网页都能用", "HELLO NSH\n很高兴见到你", "换个主题\n颜色自动跟着变"];
+
+/** 会动的文字：一块翻页板，下面四种小的，点了去看用法。滚到这里才开始动，离开就停。 */
+function Words(props: { offset: number }) {
+  const box = signal({ top: Infinity, height: 0 });
+  const visible = computed(() => props.offset + windowSize().height > box().top + 160 && props.offset < box().top + box().height);
+  const at = signal(0);
+  effect(() => {
+    if (!visible()) return;
+    const timer = setInterval(() => at.update((n) => (n + 1) % phrases.length), 6500);
+    cleanup(() => clearInterval(timer));
+  });
+  const big = "text-center text-2xl font-bold tracking-tight";
+  const samples: [id: string, sample: () => JSX.Element][] = [
+    ["canvas-text", () => <CanvasText class="text-center text-3xl font-black tracking-tight sm:text-4xl" text="流动的字" active={visible()} />],
+    ["squiggly-text", () => <SquigglyText class="text-center text-3xl font-black tracking-tight sm:text-4xl" text="手绘的字" active={visible()} />],
+    ["typewriter", () => <Typewriter class={big} text={["正在打字", "删掉重来"]} active={visible()} />],
+    ["text-flip", () => <TextFlip variant="box" class={big} words={["早上好", "下午好", "晚安"]} active={visible()} />],
+  ];
+  return (
+    <View
+      testID="words"
+      class={`gap-10 py-16 sm:py-20 ${page}`}
+      onLayout={({ bounds }) => box.set({ top: bounds.origin.y, height: bounds.size.height })}
+    >
+      <View class="items-center gap-3">
+        <TextHighlight
+          level={2}
+          class="text-center text-2xl font-semibold tracking-tight sm:text-3xl"
+          text="标题不一定要站着不动"
+          marks="不一定"
+          variant="half"
+          active={visible()}
+        />
+        <Text class="max-w-lg text-center text-base text-balance text-muted-foreground">
+          八种文字动效，读屏软件仍然只读一遍完整的句子，关掉动态效果时直接显示结果。
+        </Text>
+      </View>
+      <FlipBoard
+        testID="words-board"
+        class="mx-auto w-full max-w-4xl"
+        variant={colorScheme() === "dark" ? "default" : "inverse"}
+        columns={windowSize().width < 640 ? 10 : 18}
+        rows={4}
+        text={visible() ? phrases[at()] : ""}
+        colors={[token("chart-1"), token("chart-2"), token("chart-4"), token("chart-5")]}
+      />
+      <View class="flex-row flex-wrap gap-4">
+        {samples.map(([id, sample]) => {
+          const { name } = pageName(pages.find((each) => each.id === id)!);
+          return (
+            <PageLink page={id} testID={`word-${id}`} label={`看 ${name}`} class="grow basis-36 gap-4 rounded-xl border border-border bg-card p-4 transition-colors motion-reduce:transition-none hover:bg-muted/50">
+              <View class="h-20 items-center justify-center">{sample()}</View>
+              <View class="flex-row items-center justify-center gap-1.5">
+                <Text class="text-sm text-muted-foreground">{name}</Text>
+                <Icon name="arrow-right" class="size-3.5 tint-muted-foreground" />
+              </View>
+            </PageLink>
+          );
+        })}
       </View>
     </View>
   );
@@ -233,7 +305,7 @@ function Title(props: { title: string; detail: string }) {
 }
 
 const features: [IconName, string, string][] = [
-  ["layout-grid", `${count} 个组件`, "shadcn/ui 目录里的 66 个全都有，再加闪卡、二维码、穿梭框等 10 个。"],
+  ["layout-grid", `${count} 个组件`, "shadcn/ui 目录里的 66 个全都有，再加闪卡、二维码、文字动效等 18 个。"],
   ["palette", "跟着主题变", "颜色、圆角、字号都来自主题，自动适应浅色和深色。"],
   ["keyboard", "键盘也能用", "方向键、焦点和弹出位置交给 nsh/base，读屏软件也照顾到。"],
   ["code", "纯 TSX", "不用写 Rust。样式就是 Tailwind，打开就能看懂，拿去就能改。"],
@@ -391,6 +463,7 @@ export function Home(): JSX.Element {
       >
         <Hero />
         <Foils visible={offset() < 1000} />
+        <Words offset={offset()} />
         <Wall />
         <Features />
         <Restyle />

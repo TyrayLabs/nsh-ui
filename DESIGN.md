@@ -50,6 +50,7 @@
 |---|---|---|
 | 悬停、按下、焦点 | `transition-all`，150ms | 直接切换 |
 | 加载图标 | `animate-spin` | 不转，文字仍说明状态 |
+| 文字动效 | 每个组件自己的动画，见“文字动效”一节 | 直接显示最后的文字 |
 
 ## 图标
 
@@ -119,9 +120,32 @@ HoloCard 的几点注意：
 - `idle` 会一直重画，一屏放一两张，滚出视野就关掉。
 - 主体和背景分开出图，主体放进 `HoloCardLayer`，才有浮起来的感觉。
 
+## 文字动效
+
+八个组件，参考 [Aceternity UI](https://ui.aceternity.com) 的效果重新写的，没有用它的代码。它有 13 个，三种换词的合成了一个 `TextFlip`；`Text Hover Effect`、`Text Reveal Card` 离不开鼠标，`Colourful Text` 和 `CanvasText` 作用重复，没有做。
+
+| 组件 | 做法 | 要注意 |
+|---|---|---|
+| TextFlip | 换词时用 `animateLayout`，两边的字一起平滑让开 | 放在 `flex-row` 里用，不要写进 `Text`：段落里的字不会平滑移动 |
+| Typewriter | 先用看不见的一份占好位置，再逐字显示 | 几句轮流时按最长的一句占位 |
+| TextReveal | 每个词是段落里的一个小视图，各自淡入 | 在后面加字时接着往下，可以直接接 AI 的回答 |
+| ScrambleText | 汉字换汉字、数字换数字，宽度不会乱跳 | 英文最好用 `font-mono` |
+| CanvasText | 着色器，按字的形状裁出曲线 | 字要大、要粗；没有 GPU 时是普通文字 |
+| SquigglyText | 着色器，按噪声推动字的边缘 | 字越小 `strength` 要越小；没有 GPU 时是普通文字 |
+| TextHighlight | 用夹在字里的零宽视图量出位置，画在文字下面 | `marks` 写完整的词，不要只写半个英文单词 |
+| FlipBoard | 画在一张画布上，所有格子同一拍翻 | 高度由格子数算出，用宽度控制大小 |
+
+共同的约定，都在 `src/lib/moving-text.tsx`：
+
+- 内容写在 `text` 属性里，不用子元素，因为要拆开来处理。
+- 读屏软件只读一遍完整的句子。是标题时写 `level`。
+- 除了 FlipBoard，都有 `active`。nsh 没有“滚动到了”的事件，要滚到才开始时，自己按滚动位置改它，做法见首页的 `Words`。
+- 网页上着色器取到的画面不认字距，所以 `CanvasText`、`SquigglyText` 在网页上不理会 `tracking-*`。
+- 一屏放一两处就好，其余的字不要动。
+
 ## 组件清单
 
-shadcn 目录里的 66 项全部完成，另外补充了 Icon 和上面的 10 项。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
+shadcn 目录里的 66 项全部完成，另外补充了 Icon、上面的 10 项和 8 个文字动效。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
 
 | 分组 | 组件 | 行为 |
 |---|---|---|
@@ -153,5 +177,8 @@ shadcn 目录里的 66 项全部完成，另外补充了 Icon 和上面的 10 �
 | | QRCode、Watermark、BorderBeam | `Canvas` |
 | | HoloCard | `Shader`、`ShaderEffect` |
 | | Timeline | — |
+| 文字动效 | TextFlip、Typewriter、TextReveal、ScrambleText | — |
+| | CanvasText、SquigglyText | `ShaderEffect` |
+| | TextHighlight、FlipBoard | `Canvas` |
 | 对话 | Message、MessageScroller、Bubble、Marker、Attachment | `List`、`Button` |
 | | Trace、Questionnaire | `Collapsible`、`RadioGroup`、`Checkbox` |
