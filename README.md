@@ -22,10 +22,12 @@
 
 <table>
 <tr>
-<td width="25%" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>75 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加二维码、穿梭框等 9 个</sub></td>
-<td width="25%" align="center" valign="top"><img src="docs/readme/theme.svg" width="72" alt=""><br><b>跟着主题变</b><br><sub>颜色、圆角、字号都来自主题，自动适应浅色和深色</sub></td>
-<td width="25%" align="center" valign="top"><img src="docs/readme/keys.svg" width="72" alt=""><br><b>键盘也能用</b><br><sub>方向键、焦点和弹出位置交给 nsh/base，读屏软件也照顾到</sub></td>
-<td width="25%" align="center" valign="top"><img src="docs/readme/code.svg" width="72" alt=""><br><b>纯 TSX</b><br><sub>样式就是 Tailwind，打开就能看懂，拿去就能改</sub></td>
+<td width="50%" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>75 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加二维码、穿梭框等 9 个</sub></td>
+<td width="50%" align="center" valign="top"><img src="docs/readme/theme.svg" width="72" alt=""><br><b>跟着主题变</b><br><sub>颜色、圆角、字号都来自主题，自动适应浅色和深色</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><img src="docs/readme/keys.svg" width="72" alt=""><br><b>键盘也能用</b><br><sub>方向键、焦点和弹出位置交给 nsh/base，读屏软件也照顾到</sub></td>
+<td width="50%" align="center" valign="top"><img src="docs/readme/code.svg" width="72" alt=""><br><b>纯 TSX</b><br><sub>样式就是 Tailwind，打开就能看懂，拿去就能改</sub></td>
 </tr>
 </table>
 
