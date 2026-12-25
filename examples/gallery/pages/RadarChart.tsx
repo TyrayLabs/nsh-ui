@@ -1,5 +1,5 @@
 import { signal, View } from "nsh";
-import { type ChartConfig, RadarChart, ToggleGroup, ToggleGroupItem } from "nsh-ui";
+import { type ChartConfig, RadarChart, ToggleGroup, ToggleGroupItem } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const phones = [

@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { TreeChart, type TreeNode } from "nsh-ui";
+import { TreeChart, type TreeNode } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const team: TreeNode = {
@@ -11,7 +11,7 @@ const team: TreeNode = {
   ],
 };
 const files: TreeNode = {
-  name: "nsh-ui",
+  name: "tyray-nsh-ui",
   children: [
     {
       name: "src",
@@ -39,7 +39,7 @@ function Showcase() {
   return (
     <Scene class="max-w-2xl gap-5 p-5">
       <SceneTitle title="项目里有什么" detail="指着一个文件，从根目录到它的路会亮起来" />
-      <TreeChart accessibilityLabel="nsh-ui 项目的目录" data={files} class="aspect-auto h-72" />
+      <TreeChart accessibilityLabel="tyray-nsh-ui 项目的目录" data={files} class="aspect-auto h-72" />
     </Scene>
   );
 }

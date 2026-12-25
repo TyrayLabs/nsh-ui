@@ -13,7 +13,7 @@ import {
   CardTitle,
   Icon,
   Progress,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { landscape, portrait } from "./sample";
 import { type GalleryPage, Section } from "./section";
 

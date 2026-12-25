@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Alert, AlertDescription, AlertTitle, Badge, Button, Icon } from "nsh-ui";
+import { Alert, AlertDescription, AlertTitle, Badge, Button, Icon } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 /** 账单页，扣款失败时在最上面提醒。 */

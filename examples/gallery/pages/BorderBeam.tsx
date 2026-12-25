@@ -1,5 +1,5 @@
 import { signal, Text, token, View } from "nsh";
-import { BorderBeam, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from "nsh-ui";
+import { BorderBeam, Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Icon, InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from "tyray-nsh-ui";
 import { type GalleryPage, Section } from "./section";
 
 /** AI 对话的输入框，边框上有一道光。 */

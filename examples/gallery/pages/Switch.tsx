@@ -11,7 +11,7 @@ import {
   type IconName,
   Label,
   Switch,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const channels: [IconName, string, string, boolean][] = [

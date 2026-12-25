@@ -1,5 +1,5 @@
 // 展示用的假磁盘：文件都在内存里，每一步都等一会儿，像真的网络一样。
-import type { FileEntry, FileNode } from "nsh-ui";
+import type { FileEntry, FileNode } from "tyray-nsh-ui";
 
 /** `名字: 大小` 是文件，`名字: { … }` 是文件夹。 */
 export type Layout = { [name: string]: number | Layout };

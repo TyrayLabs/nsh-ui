@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { GaugeChart, type GaugeSegment, Slider } from "nsh-ui";
+import { GaugeChart, type GaugeSegment, Slider } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const levels: GaugeSegment[] = [

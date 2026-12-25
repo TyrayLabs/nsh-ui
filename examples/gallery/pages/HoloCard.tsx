@@ -1,6 +1,6 @@
 import type { SliderValue } from "nsh/base";
 import { Image, signal, Text, View } from "nsh";
-import { Button, HoloCard, type HoloFoil, type HoloFrame, HoloCardLayer, Icon, QRCode, Slider } from "nsh-ui";
+import { Button, HoloCard, type HoloFoil, type HoloFrame, HoloCardLayer, Icon, QRCode, Slider } from "tyray-nsh-ui";
 import { CardBack, CreatureCard, creatures } from "./cards/creatures";
 import { type GalleryPage, Row, Section } from "./section";
 
@@ -117,7 +117,7 @@ function MemberCard() {
       backdrop={<Image src={midnight} class="size-full object-cover" />}
       back={
         <View class="flex-1 flex-row items-center gap-4 bg-[#101118] p-5">
-          <QRCode value="https://tyraylabs.github.io/nsh-ui/?page=holo-card" size={104} bordered={false} accessibilityLabel="会员码" />
+          <QRCode value="https://tyraylabs.github.io/tyray-nsh-ui/?page=holo-card" size={104} bordered={false} accessibilityLabel="会员码" />
           <View class="min-w-0 flex-1 gap-1">
             <Text class="text-sm font-medium text-white">到店出示</Text>
             <Text class="text-xs leading-relaxed text-white/60">每次消费自动积分，有效期到 2027 年 12 月。</Text>

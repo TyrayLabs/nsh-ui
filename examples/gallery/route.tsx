@@ -10,7 +10,7 @@ const urlOf = (id: string) => (id ? `?page=${id}` : ".");
 
 /** 从网址认出是哪一页，没有这一页时回到首页。 */
 export function idOf(url: string | null) {
-  const id = url && new URL(url, "https://nsh-ui.invalid/").searchParams.get("page");
+  const id = url && new URL(url, "https://tyray-nsh-ui.invalid/").searchParams.get("page");
   return pages.some((page) => page.id === id) ? id! : HOME;
 }
 

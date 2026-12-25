@@ -1,5 +1,5 @@
 import { colorScheme, signal, token, View, windowSize } from "nsh";
-import { Button, FlipBoard, Input, ToggleGroup, ToggleGroupItem } from "nsh-ui";
+import { Button, FlipBoard, Input, ToggleGroup, ToggleGroupItem } from "tyray-nsh-ui";
 import { type GalleryPage, Section } from "./section";
 
 const boards = {

@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { Avatar, Button, HoverCard, Input } from "nsh-ui";
+import { Avatar, Button, HoverCard, Input } from "tyray-nsh-ui";
 import { portrait } from "./sample";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 
@@ -62,11 +62,11 @@ function HoverCards() {
             popupClass="gap-0.5"
             trigger={
               <Button variant="link" testID="hover">
-                @nsh-ui
+                @tyray-nsh-ui
               </Button>
             }
           >
-            <Text class="font-semibold">nsh-ui</Text>
+            <Text class="font-semibold">tyray-nsh-ui</Text>
             <Text>用 TSX 写的原生组件库，一份代码运行在电脑、手机和网页上。</Text>
             <Text class="mt-1 text-xs text-muted-foreground">2026 年 12 月加入</Text>
           </HoverCard>

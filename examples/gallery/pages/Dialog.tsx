@@ -14,7 +14,7 @@ import {
   Icon,
   type IconName,
   Input,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { DemoField } from "./demo-field";
 import { portrait } from "./sample";
 import { type GalleryPage, Row, Scene, Section } from "./section";

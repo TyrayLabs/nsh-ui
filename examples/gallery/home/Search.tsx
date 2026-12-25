@@ -1,5 +1,5 @@
 import { keymap, platform, signal, Text, View } from "nsh";
-import { Button, CommandDialog, type CommandItem, Icon, Kbd } from "nsh-ui";
+import { Button, CommandDialog, type CommandItem, Icon, Kbd } from "tyray-nsh-ui";
 import { groups } from "../pages";
 import { pageName } from "../pages/section";
 import { Route } from "../route";

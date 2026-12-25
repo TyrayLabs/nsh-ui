@@ -1,6 +1,6 @@
 import type { JSX } from "nsh";
 import { signal, Text, View } from "nsh";
-import { Button, Chevron, Collapsible, CollapsibleContent, CollapsibleTrigger, Icon } from "nsh-ui";
+import { Button, Chevron, Collapsible, CollapsibleContent, CollapsibleTrigger, Icon } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 /** 结算明细，收起时只看合计。 */

@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { CalendarChart } from "nsh-ui";
+import { CalendarChart } from "tyray-nsh-ui";
 import { dice } from "./ScatterChart";
 import { type GalleryPage, Scene, Section } from "./section";
 

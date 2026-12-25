@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { Badge, Button, Icon, Spinner } from "nsh-ui";
+import { Badge, Button, Icon, Spinner } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 /** 部署过程，正在做的一步前面转圈。 */

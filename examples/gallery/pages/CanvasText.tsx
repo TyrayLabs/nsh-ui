@@ -1,5 +1,5 @@
 import { signal, Text, token, View } from "nsh";
-import { Button, CanvasText, Icon } from "nsh-ui";
+import { Button, CanvasText, Icon } from "tyray-nsh-ui";
 import { type GalleryPage, Section } from "./section";
 
 /** 设计大会的主视觉。 */

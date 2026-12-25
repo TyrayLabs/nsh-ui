@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Icon, Questionnaire, type QuestionnaireItem } from "nsh-ui";
+import { Icon, Questionnaire, type QuestionnaireItem } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const welcome: QuestionnaireItem[] = [

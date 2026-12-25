@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { Button, Icon, type IconName } from "nsh-ui";
+import { Button, Icon, type IconName } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const storage: [IconName, string, string, string, string][] = [

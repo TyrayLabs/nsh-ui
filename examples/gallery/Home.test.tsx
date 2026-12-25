@@ -22,7 +22,7 @@ test("第一屏就是能用的应用，按钮进到组件页，左上角回来",
 test("点一下复制安装命令", async () => {
   const app = await home();
   await app.press("id:copy");
-  expect(app.clipboard()).toBe("nsh add github:TyrayLabs/nsh-ui");
+  expect(app.clipboard()).toBe("nsh add github:TyrayLabs/tyray-nsh-ui");
   expect(app.accessibility("id:copy")?.name).toBe("已复制");
 });
 
@@ -106,10 +106,10 @@ test("代码旁边的例子能用", async () => {
 });
 
 test("从网址认出是哪一页，认不出时是首页", () => {
-  expect(idOf("https://tyraylabs.github.io/nsh-ui/?page=rate")).toBe("rate");
+  expect(idOf("https://tyraylabs.github.io/tyray-nsh-ui/?page=rate")).toBe("rate");
   expect(idOf("?page=qr-code")).toBe("qr-code");
-  expect(idOf("https://tyraylabs.github.io/nsh-ui/?page=nothing")).toBe("");
-  expect(idOf("https://tyraylabs.github.io/nsh-ui/")).toBe("");
+  expect(idOf("https://tyraylabs.github.io/tyray-nsh-ui/?page=nothing")).toBe("");
+  expect(idOf("https://tyraylabs.github.io/tyray-nsh-ui/")).toBe("");
   expect(idOf(null)).toBe("");
 });
 

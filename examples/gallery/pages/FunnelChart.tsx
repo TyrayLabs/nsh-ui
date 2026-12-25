@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { Badge, FunnelChart } from "nsh-ui";
+import { Badge, FunnelChart } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const shop = [

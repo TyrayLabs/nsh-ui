@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Badge, Pagination } from "nsh-ui";
+import { Badge, Pagination } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const buyers = ["林晓", "周远", "陈默", "赵一鸣", "何苗"];

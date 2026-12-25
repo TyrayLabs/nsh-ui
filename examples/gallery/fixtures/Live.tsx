@@ -28,7 +28,7 @@ import {
   Toggle,
   TraceLine,
   TraceTitle,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 
 function App() {
   const on = signal(false);

@@ -8,7 +8,7 @@ import {
   LineChart,
   PieChart,
   Separator,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 
 /** 数据看板：关键数字加一张图。 */

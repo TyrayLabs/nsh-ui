@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { ChordChart, type ChartNode } from "nsh-ui";
+import { ChordChart, type ChartNode } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const table = (names: string[], amounts: number[][]) =>

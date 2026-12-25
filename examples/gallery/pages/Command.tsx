@@ -1,5 +1,5 @@
 import { keymap, signal, Text, View } from "nsh";
-import { Button, Command, CommandDialog, type CommandItem, Icon, Kbd } from "nsh-ui";
+import { Button, Command, CommandDialog, type CommandItem, Icon, Kbd } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 
 const actions: CommandItem[] = [

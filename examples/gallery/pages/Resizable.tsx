@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { ResizablePanel, ResizablePanelGroup } from "nsh-ui";
+import { ResizablePanel, ResizablePanelGroup } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const pages: [string, string, string][] = [

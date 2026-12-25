@@ -1,5 +1,5 @@
 import { cleanup, effect, signal, Text, View } from "nsh";
-import { Button, Icon, TextReveal } from "nsh-ui";
+import { Button, Icon, TextReveal } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const answers = [

@@ -1,5 +1,5 @@
 import { cleanup, effect, signal, Text, View } from "nsh";
-import { AreaChart, Button, type ChartConfig, type ChartZone, LineChart, ToggleGroup, ToggleGroupItem } from "nsh-ui";
+import { AreaChart, Button, type ChartConfig, type ChartZone, LineChart, ToggleGroup, ToggleGroupItem } from "tyray-nsh-ui";
 import { dice } from "./ScatterChart";
 import { type GalleryPage, Scene, Section } from "./section";
 

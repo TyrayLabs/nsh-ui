@@ -31,10 +31,10 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: nsh check
       - run: nsh test
-      - run: nsh package App.tsx --target web --name nsh-ui --out "$RUNNER_TEMP/site"
+      - run: nsh package App.tsx --target web --name tyray-nsh-ui --out "$RUNNER_TEMP/site"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ runner.temp }}/site/nsh-ui
+          path: ${{ runner.temp }}/site/tyray-nsh-ui
       - id: deploy
         uses: actions/deploy-pages@v4

@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { type ChartConfig, GraphChart, type GraphNode } from "nsh-ui";
+import { type ChartConfig, GraphChart, type GraphNode } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 export const houses: ChartConfig = { shu: { label: "蜀" }, wei: { label: "魏", color: "chart-3" }, wu: { label: "吴", color: "chart-2" }, other: { label: "其他", color: "muted" } };

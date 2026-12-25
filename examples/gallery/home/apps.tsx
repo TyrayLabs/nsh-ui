@@ -1,4 +1,4 @@
-// 首屏窗口里的四个应用。每个都是能操作的，只用 nsh-ui 的组件和排版。
+// 首屏窗口里的四个应用。每个都是能操作的，只用 tyray-nsh-ui 的组件和排版。
 import { cleanup, type JSX, Scroll, signal, Text, View } from "nsh";
 import {
   AreaChart,
@@ -33,7 +33,7 @@ import {
   TableRow,
   ToggleGroup,
   ToggleGroupItem,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { Disk, laptop, server } from "../pages/files/disk";
 import { portrait } from "../pages/sample";
 import { between } from "../pages/SftpManager";

@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { type ChartConfig, GanttChart } from "nsh-ui";
+import { type ChartConfig, GanttChart } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const teams: ChartConfig = { design: { label: "设计" }, build: { label: "开发" }, check: { label: "测试", color: "chart-4" } };

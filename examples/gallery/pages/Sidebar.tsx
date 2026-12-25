@@ -33,7 +33,7 @@ import {
   SidebarSeparator,
   SidebarTrigger,
   type SidebarVariant,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { portrait } from "./sample";
 import { type GalleryPage, Section } from "./section";
 

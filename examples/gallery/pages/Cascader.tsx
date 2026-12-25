@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, Cascader, type CascaderItem, Field, FieldDescription, FieldError, FieldLabel, Input } from "nsh-ui";
+import { Button, Cascader, type CascaderItem, Field, FieldDescription, FieldError, FieldLabel, Input } from "tyray-nsh-ui";
 import { regions } from "./regions";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 

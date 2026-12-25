@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-nsh-ui 把 shadcn/ui 的全部组件搬到 nsh（Native Shell），做成 TSX nshm，其他 nsh 项目用 `nsh add github:TyrayLabs/nsh-ui` 引入。nsh 不是 React：组件函数只运行一次，变化靠 `signal`，所以 props 要在用到的地方读（`props.x`），不能在参数里解构。
+tyray-nsh-ui 把 shadcn/ui 的全部组件搬到 nsh（Native Shell），做成 TSX nshm，其他 nsh 项目用 `nsh add github:TyrayLabs/tyray-nsh-ui` 引入。nsh 不是 React：组件函数只运行一次，变化靠 `signal`，所以 props 要在用到的地方读（`props.x`），不能在参数里解构。
 
 外观规则、组件清单、和 shadcn 不同的地方见 [DESIGN.md](DESIGN.md)，面向使用者的说明见 [README.md](README.md)。
 
@@ -55,7 +55,7 @@ mkdir -p shots && nsh test --target windows --headless --filter 表单 Screensho
 
 ## 结构
 
-nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<组件>.tsx`。展示程序按路径依赖根目录（`examples/gallery/nsh.json`），像外部项目一样从 `"nsh-ui"` 导入，所以没导出的东西在那里用不了。
+nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<组件>.tsx`。展示程序按路径依赖根目录（`examples/gallery/nsh.json`），像外部项目一样从 `"tyray-nsh-ui"` 导入，所以没导出的东西在那里用不了。
 
 组件是 `nsh/base` 的外观层，靠 `src/lib/` 和几个 context 协作：
 
@@ -68,7 +68,7 @@ nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<
 - **文件**：路径、大小、权限、图标和排序都在 `files.ts`；就地改名用 `rename.tsx` 的 `RenameField`。`FileBrowser` 的列表是一棵不展开的 `Tree`，多选由组件自己记，修饰键从 `onMouseUp` 读（`Tree` 的按下事件不带）。示例用的假磁盘在 `pages/files/disk.ts`。
 - **图表**：`chart.tsx`（在 `src/lib`）是共用的颜色、提示、图例、刻度和 `Plot` 外框 `ChartPlot`；柱状、折线、面积图再共用 `cartesian.tsx`。`Plot` 里没有的图形用 `figure.tsx` 的 `Figure` 画在 Canvas 上，它管提示、鼠标、触摸，键盘和读屏交给里面一个看不见的 `Plot`；图表只写怎么画（`draw`）和指着谁（`hit`）。画布上的颜色用 `ink`，不能写 class。布局的计算放进 `computed`，每次移动鼠标都会读它；大量计算用平铺的数组，脚本引擎比浏览器慢得多，超过 2 秒会被中断。
 - **文字动效**：`moving-text.tsx` 的 `Sentence` 是外壳，读屏只读整句；拆字用 `letters`、`pieces`，不要用 `Intl.Segmenter`，Windows 上没有。
-- **展示程序**：也是官网，推送 main 后发布到 https://tyraylabs.github.io/nsh-ui/ 。`Site.tsx` 是外壳，`Home.tsx` 是首页，`route.tsx` 管网址（`?page=rate`）。首页的每一段在 `home/` 里：首屏窗口里的应用在 `apps.tsx`，新组件值得给人看时放进 `Mosaic.tsx`。
+- **展示程序**：也是官网，推送 main 后发布到 https://tyraylabs.github.io/tyray-nsh-ui/ 。`Site.tsx` 是外壳，`Home.tsx` 是首页，`route.tsx` 管网址（`?page=rate`）。首页的每一段在 `home/` 里：首屏窗口里的应用在 `apps.tsx`，新组件值得给人看时放进 `Mosaic.tsx`。
 - **主题**：展示程序在 `nsh.json` 里引用 `theme.json`；外部项目调用 `applyTheme()`，它在运行时设置同一份主题和滚动条样式。
 
 ## 加一个组件

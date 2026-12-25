@@ -2,7 +2,7 @@
 import { computed, Scroll, signal, Text, View, windowSize } from "nsh";
 import { Tab, Tabs } from "nsh/base";
 import { Head } from "nsh/web";
-import { Button, Icon, InputGroup, InputGroupAddon, InputGroupInput, Sheet } from "nsh-ui";
+import { Button, Icon, InputGroup, InputGroupAddon, InputGroupInput, Sheet } from "tyray-nsh-ui";
 import { Appearance, Logo } from "./bar";
 import { Home } from "./Home";
 import { groups, pages } from "./pages";
@@ -133,7 +133,7 @@ function Components(props: { current: string; onSelect: (id: string) => void }) 
           const { name, chinese } = pageName(page());
           return (
             <Scroll class="flex-1" testID="page">
-              <Head title={`${name} ${chinese} · nsh-ui`} description={description} />
+              <Head title={`${name} ${chinese} · tyray-nsh-ui`} description={description} />
               <View class="mx-auto w-full max-w-4xl gap-10 px-4 pt-8 pb-20 sm:px-8 sm:pt-12">
                 <View class="gap-2">
                   <View class="flex-row flex-wrap items-baseline gap-3">

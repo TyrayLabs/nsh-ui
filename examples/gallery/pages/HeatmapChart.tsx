@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { HeatmapChart } from "nsh-ui";
+import { HeatmapChart } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const days = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];

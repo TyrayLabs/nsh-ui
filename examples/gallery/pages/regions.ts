@@ -1,4 +1,4 @@
-import type { CascaderItem } from "nsh-ui";
+import type { CascaderItem } from "tyray-nsh-ui";
 
 const leaf = (title: string, keyword?: string): CascaderItem => ({ value: title, title, keywords: keyword ? [keyword] : undefined });
 

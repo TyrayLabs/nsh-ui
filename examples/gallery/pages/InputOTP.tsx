@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, Field, FieldDescription, FieldError, FieldLabel, Icon, InputOTP } from "nsh-ui";
+import { Button, Field, FieldDescription, FieldError, FieldLabel, Icon, InputOTP } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 
 /** 登录时输入短信验证码。 */

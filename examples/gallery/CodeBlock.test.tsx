@@ -18,7 +18,7 @@ test("键盘也能复制，浮在右上角的按钮得到焦点时出现", async
   expect(app.viewStyle("id:copy-floating")?.effectiveOpacity).toBe(1);
   await app.keyboard.press("enter");
   await app.waitFor("id:plain >> label:已复制");
-  expect(app.clipboard()).toBe("nsh add nsh-ui");
+  expect(app.clipboard()).toBe("nsh add tyray-nsh-ui");
 });
 
 test("浮在右上角的按钮平时隐藏，指针移入时出现", async () => {

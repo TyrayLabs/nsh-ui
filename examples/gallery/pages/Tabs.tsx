@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, Field, FieldLabel, Icon, Input, Tabs, TabsContent, TabsList, TabsTrigger } from "nsh-ui";
+import { Button, Field, FieldLabel, Icon, Input, Tabs, TabsContent, TabsList, TabsTrigger } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 /** 账号设置，两个标签页各有一张表单。 */

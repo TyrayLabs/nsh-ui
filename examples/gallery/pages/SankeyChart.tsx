@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { type ChartLink, type ChartNode, SankeyChart } from "nsh-ui";
+import { type ChartLink, type ChartNode, SankeyChart } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const link = (source: string, target: string, value: number): ChartLink => ({ source, target, value });

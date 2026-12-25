@@ -11,7 +11,7 @@ import {
   ContextMenuSub,
   Icon,
   type IconName,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const files: [IconName, string][] = [

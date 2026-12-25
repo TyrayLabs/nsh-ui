@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Avatar, Button, Field, FieldDescription, FieldError, FieldLabel, Progress, Rate, Separator, Textarea } from "nsh-ui";
+import { Avatar, Button, Field, FieldDescription, FieldError, FieldLabel, Progress, Rate, Separator, Textarea } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 
 const spread = [

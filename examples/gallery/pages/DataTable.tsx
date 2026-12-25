@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, DataTable, type DataTableColumn, Icon, Input } from "nsh-ui";
+import { Button, DataTable, type DataTableColumn, Icon, Input } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 /** 收款记录：搜索、排序、翻页。 */

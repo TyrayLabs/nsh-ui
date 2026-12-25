@@ -14,7 +14,7 @@ import {
   Icon,
   Spinner,
   Textarea,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { landscape } from "./sample";
 import { type GalleryPage, Scene, Section } from "./section";
 

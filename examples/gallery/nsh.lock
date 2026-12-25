@@ -2,11 +2,11 @@
   "version": 2,
   "packages": [
     {
-      "name": "nsh-ui",
+      "name": "tyray-nsh-ui",
       "version": "0.1.0",
       "path": "../..",
       "exports": {
-        "nsh-ui": "src/index.ts"
+        "tyray-nsh-ui": "src/index.ts"
       }
     }
   ]

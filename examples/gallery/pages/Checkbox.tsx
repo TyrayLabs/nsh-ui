@@ -11,7 +11,7 @@ import {
   FieldSet,
   FieldTitle,
   Progress,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const steps = ["更新版本号", "跑完全部测试", "写好更新说明", "通知客服团队", "准备回退方案"];

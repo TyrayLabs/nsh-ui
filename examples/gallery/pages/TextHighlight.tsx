@@ -1,5 +1,5 @@
 import { signal, Text, token, View } from "nsh";
-import { Button, Icon, TextHighlight } from "nsh-ui";
+import { Button, Icon, TextHighlight } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 /** 读书应用里的一页，按一下划出重点。 */

@@ -1,6 +1,6 @@
 import { signal, Text, View } from "nsh";
 import type { SelectItem } from "nsh/base";
-import { Button, Select, Separator } from "nsh-ui";
+import { Button, Select, Separator } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 /** 语言和地区设置。 */

@@ -11,7 +11,7 @@ import {
   ItemMedia,
   ItemTitle,
   Switch,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 /** 阿拉伯语的设置页，整个界面从右往左排。 */

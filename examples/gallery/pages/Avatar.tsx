@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { Avatar, AvatarBadge, AvatarGroup, Button, Icon } from "nsh-ui";
+import { Avatar, AvatarBadge, AvatarGroup, Button, Icon } from "tyray-nsh-ui";
 import { portrait } from "./sample";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 

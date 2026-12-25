@@ -1,8 +1,8 @@
-// 首页。除了排版，全部用 nsh-ui 自己的组件拼成。每一段在 home/ 里。
+// 首页。除了排版，全部用 tyray-nsh-ui 自己的组件拼成。每一段在 home/ 里。
 import { Clipboard, type JSX, Scroll, signal, Text, View } from "nsh";
 import { Link } from "nsh/base";
 import { Head } from "nsh/web";
-import { Button, Icon } from "nsh-ui";
+import { Button, Icon } from "tyray-nsh-ui";
 import { Appearance, Logo } from "./bar";
 import { Code } from "./home/Code";
 import { Directory } from "./home/Directory";
@@ -63,9 +63,9 @@ function Intro() {
   return (
     <View class={`gap-6 py-10 sm:py-14 lg:flex-row lg:items-end lg:gap-16 ${page}`}>
       <Text role="header" class="text-4xl leading-tight font-semibold tracking-tight text-foreground sm:text-5xl sm:leading-tight lg:flex-1">
-        {"下面这个应用，\n全是用 nsh-ui 拼的"}
+        {"下面这个应用，\n全是用 tyray-nsh-ui 拼的"}
       </Text>
-      <View class="gap-5 lg:w-110">
+      <View class="gap-5 lg:w-120">
         <Text class="text-base/relaxed text-muted-foreground">
           {`${count} 个 TSX 组件，外观照 shadcn/ui。同一份代码，桌面窗口、网页和手机都能用。它是真的，随便点。`}
         </Text>
@@ -91,7 +91,7 @@ function Footer() {
   return (
     <View class="border-t border-border bg-muted/40">
       <View class={`flex-row flex-wrap items-center gap-x-6 gap-y-3 pt-8 pb-[calc(env(safe-area-inset-bottom)+32px)] ${page}`}>
-        <Text class="grow text-sm text-muted-foreground">nsh-ui，MIT 许可</Text>
+        <Text class="grow text-sm text-muted-foreground">tyray-nsh-ui，MIT 许可</Text>
         {footer.map(([name, href]) => (
           <Link href={href} class={textLink}>
             <Text>{name}</Text>
@@ -108,7 +108,10 @@ export function Home(): JSX.Element {
   const offset = signal(start);
   return (
     <View class="flex-1 bg-background">
-      <Head title="nsh-ui · nsh 的组件库" description={`${count} 个组件，外观照 shadcn/ui，用 TSX 和 Tailwind 写。`} />
+      <Head
+        title="tyray-nsh-ui · NSH (Native Shell) 组件库 · UI components"
+        description={`给 NSH 用的 ${count} 个组件，外观照 shadcn/ui，用 TSX 和 Tailwind 写。${count} shadcn/ui-style components for NSH (Native Shell), in pure TSX.`}
+      />
       <Header />
       <Scroll
         testID="home-page"

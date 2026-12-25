@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Badge, FileTree, type FileMark, type FileNode, Input } from "nsh-ui";
+import { Badge, FileTree, type FileMark, type FileNode, Input } from "tyray-nsh-ui";
 import { Disk, project, server } from "./files/disk";
 import { type GalleryPage, Scene, Section } from "./section";
 

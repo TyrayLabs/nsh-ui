@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, Slider, SquigglyText } from "nsh-ui";
+import { Button, Slider, SquigglyText } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const menu = [

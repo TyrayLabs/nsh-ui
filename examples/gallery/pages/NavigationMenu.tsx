@@ -8,7 +8,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const features: [string, string][] = [

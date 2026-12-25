@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, Calendar, type CalendarValue } from "nsh-ui";
+import { Button, Calendar, type CalendarValue } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const times = ["09:30", "10:00", "10:30", "14:00", "14:30", "15:30"];

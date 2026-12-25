@@ -10,7 +10,7 @@ import {
   DrawerTitle,
   Icon,
   Progress,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 /** 今天的运动量，目标在底部面板里调整。 */

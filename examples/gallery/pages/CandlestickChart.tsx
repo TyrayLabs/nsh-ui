@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { CandlestickChart, ToggleGroup, ToggleGroupItem } from "nsh-ui";
+import { CandlestickChart, ToggleGroup, ToggleGroupItem } from "tyray-nsh-ui";
 import { dice } from "./ScatterChart";
 import { type GalleryPage, Scene, Section } from "./section";
 

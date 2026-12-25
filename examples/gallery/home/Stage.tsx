@@ -1,7 +1,7 @@
 // 首屏：一个真的应用窗口。换应用、换颜色、换圆角、换成网页或手机的宽度，里面都跟着变。
 import { colorScheme, Image, reduceMotion, signal, Text, untracked, View, type ViewRef, windowSize } from "nsh";
 import { Radio, RadioGroup as BaseRadioGroup } from "nsh/base";
-import { Icon, type IconName, ToggleGroup, ToggleGroupItem } from "nsh-ui";
+import { Icon, type IconName, ToggleGroup, ToggleGroupItem } from "tyray-nsh-ui";
 import { corner, corners, palette, palettes, restyle } from "../palette";
 import { apps } from "./apps";
 import { page } from "./shared";

@@ -1,5 +1,5 @@
 import { Image, Text, View } from "nsh";
-import { AspectRatio, Button } from "nsh-ui";
+import { AspectRatio, Button } from "tyray-nsh-ui";
 import { landscape } from "./sample";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 

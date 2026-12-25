@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Badge, Button, Separator, Slider, Watermark } from "nsh-ui";
+import { Badge, Button, Separator, Slider, Watermark } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 /** 内部合同预览：带着查看人的名字。 */
@@ -58,7 +58,7 @@ function Watermarks() {
         </Watermark>
       </Section>
       <Section title="多行">
-        <Watermark content={["nsh-ui", "请勿外传"]} class={box} />
+        <Watermark content={["tyray-nsh-ui", "请勿外传"]} class={box} />
       </Section>
       <Section title="图片">
         <Watermark image={picture} width={120} height={32} opacity={0.25} gap={[60, 60]} class={box} />

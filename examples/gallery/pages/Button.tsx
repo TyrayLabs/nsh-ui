@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Badge, Button, type ButtonSize, type ButtonVariant, Icon, Spinner } from "nsh-ui";
+import { Badge, Button, type ButtonSize, type ButtonVariant, Icon, Spinner } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 
 /** 发布新版本。 */

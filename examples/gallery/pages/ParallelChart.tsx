@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { type ChartConfig, type ParallelAxis, ParallelChart } from "nsh-ui";
+import { type ChartConfig, type ParallelAxis, ParallelChart } from "tyray-nsh-ui";
 import { dice } from "./ScatterChart";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 

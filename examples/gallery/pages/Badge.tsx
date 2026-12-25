@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Badge, type BadgeVariant, Icon, Spinner } from "nsh-ui";
+import { Badge, type BadgeVariant, Icon, Spinner } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const releases: { version: string; date: string; state: string; look: BadgeVariant; tags: string[] }[] = [

@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Badge, Button, Checkbox, Icon, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle } from "nsh-ui";
+import { Badge, Button, Checkbox, Icon, Label, Popover, PopoverDescription, PopoverHeader, PopoverTitle } from "tyray-nsh-ui";
 import { DemoField } from "./demo-field";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 

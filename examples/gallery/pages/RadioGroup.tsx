@@ -12,7 +12,7 @@ import {
   Label,
   RadioGroup,
   RadioGroupItem,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const deliveries: Record<string, { name: string; detail: string; fee: number }> = {

@@ -1,5 +1,5 @@
 import { Image, signal, Text, View } from "nsh";
-import { Icon, Toggle, type ToggleSize } from "nsh-ui";
+import { Icon, Toggle, type ToggleSize } from "tyray-nsh-ui";
 import { landscape } from "./sample";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 

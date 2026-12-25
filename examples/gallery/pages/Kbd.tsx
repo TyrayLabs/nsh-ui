@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { Icon, Kbd, KbdGroup } from "nsh-ui";
+import { Icon, Kbd, KbdGroup } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const shortcuts: [string, [string, string[]][]][] = [

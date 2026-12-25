@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { Badge, type ChartConfig, ComboChart } from "nsh-ui";
+import { Badge, type ChartConfig, ComboChart } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const names = ["1 月", "2 月", "3 月", "4 月", "5 月", "6 月", "7 月", "8 月"];

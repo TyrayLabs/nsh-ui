@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { BoxPlotChart } from "nsh-ui";
+import { BoxPlotChart } from "tyray-nsh-ui";
 import { dice } from "./ScatterChart";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 

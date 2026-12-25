@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { RadialBarChart } from "nsh-ui";
+import { RadialBarChart } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 
 const goals = [

@@ -1,6 +1,6 @@
 import { signal, Text, View } from "nsh";
 import type { SelectItem } from "nsh/base";
-import { Button, Combobox, Icon } from "nsh-ui";
+import { Button, Combobox, Icon } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 /** 查火车票：出发和到达城市。 */

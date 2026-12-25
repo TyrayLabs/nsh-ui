@@ -1,6 +1,6 @@
 import { signal, Text, View } from "nsh";
 import type { SelectItem } from "nsh/base";
-import { Avatar, Badge, NativeSelect } from "nsh-ui";
+import { Avatar, Badge, NativeSelect } from "tyray-nsh-ui";
 import { portrait } from "./sample";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 

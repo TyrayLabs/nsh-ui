@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Avatar, Bubble, BubbleContent, BubbleGroup, BubbleReactions, type BubbleVariant } from "nsh-ui";
+import { Avatar, Bubble, BubbleContent, BubbleGroup, BubbleReactions, type BubbleVariant } from "tyray-nsh-ui";
 import { portrait } from "./sample";
 import { type GalleryPage, Scene, Section } from "./section";
 

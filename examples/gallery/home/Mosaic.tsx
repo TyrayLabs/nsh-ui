@@ -1,6 +1,6 @@
 // “不只是按钮和输入框”：挑几个别家少见的，大小不一地拼在一起。快滚到时才放上去，离开就停。
 import { cleanup, colorScheme, computed, effect, type JSX, signal, Text, token, View, windowSize } from "nsh";
-import { CandlestickChart, CanvasText, ChordChart, FlipBoard, GaugeChart, GraphChart, Icon, Slider } from "nsh-ui";
+import { CandlestickChart, CanvasText, ChordChart, FlipBoard, GaugeChart, GraphChart, Icon, Slider } from "tyray-nsh-ui";
 import { pages } from "../pages";
 import { quotes } from "../pages/CandlestickChart";
 import { CreatureCard, creatures } from "../pages/cards/creatures";

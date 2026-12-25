@@ -10,7 +10,7 @@ import {
   AlertDialogTitle,
   Button,
   Icon,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 /** 项目设置里的危险操作，删除前要确认。 */

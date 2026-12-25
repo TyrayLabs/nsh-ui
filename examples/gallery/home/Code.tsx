@@ -1,9 +1,9 @@
 import { signal, Text, View } from "nsh";
-import { Button, CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, Rate } from "nsh-ui";
+import { Button, CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, Rate } from "tyray-nsh-ui";
 import { page, Title } from "./shared";
 
 const source = `import { signal, Text, View } from "nsh";
-import { Button, Rate } from "nsh-ui";
+import { Button, Rate } from "tyray-nsh-ui";
 
 export function Review() {
   const stars = signal(4);

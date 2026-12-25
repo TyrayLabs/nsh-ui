@@ -16,6 +16,6 @@ test("默认停留 600 毫秒才出现", async () => {
   const app = await gallery("hover-card");
   await app.hover("id:hover");
   await app.wait(200);
-  expect(app.shows("text:nsh-ui >> text:/^2026/")).toBe(false);
+  expect(app.shows("text:tyray-nsh-ui >> text:/^2026/")).toBe(false);
   await app.waitFor("text:2026 年 12 月加入");
 });

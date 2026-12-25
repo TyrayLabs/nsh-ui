@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { SunburstChart, type TreeNode } from "nsh-ui";
+import { SunburstChart, type TreeNode } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const flavours: TreeNode[] = [

@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Bubble, BubbleContent, Button, Icon, Input, Message, MessageContent, MessageScroller } from "nsh-ui";
+import { Bubble, BubbleContent, Button, Icon, Input, Message, MessageContent, MessageScroller } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const support = [

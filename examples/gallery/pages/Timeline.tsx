@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Badge, Icon, Timeline, type TimelineItem } from "nsh-ui";
+import { Badge, Icon, Timeline, type TimelineItem } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 /** 查快递：最新的在最上面。 */

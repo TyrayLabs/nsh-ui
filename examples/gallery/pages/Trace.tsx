@@ -9,7 +9,7 @@ import {
   TraceDescription,
   TraceLine,
   TraceTitle,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 /** 助手的回答，上面能展开看它做了什么。 */

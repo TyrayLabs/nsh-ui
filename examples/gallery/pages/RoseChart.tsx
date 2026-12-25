@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { type ChartConfig, RoseChart } from "nsh-ui";
+import { type ChartConfig, RoseChart } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const wind = [

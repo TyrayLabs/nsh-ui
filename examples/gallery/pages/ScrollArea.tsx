@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { Avatar, ScrollArea, Separator } from "nsh-ui";
+import { Avatar, ScrollArea, Separator } from "tyray-nsh-ui";
 import { portrait } from "./sample";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 

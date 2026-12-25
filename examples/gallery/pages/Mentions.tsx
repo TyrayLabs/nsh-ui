@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Avatar, Button, Field, FieldDescription, FieldError, FieldLabel, type MentionItem, Mentions } from "nsh-ui";
+import { Avatar, Button, Field, FieldDescription, FieldError, FieldLabel, type MentionItem, Mentions } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 interface Mate extends MentionItem {

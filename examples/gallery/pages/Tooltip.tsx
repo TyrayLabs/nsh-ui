@@ -1,5 +1,5 @@
 import { Image, signal, Text, View } from "nsh";
-import { Button, Icon, type IconName, Kbd, Separator, Tooltip } from "nsh-ui";
+import { Button, Icon, type IconName, Kbd, Separator, Tooltip } from "tyray-nsh-ui";
 import { landscape } from "./sample";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 

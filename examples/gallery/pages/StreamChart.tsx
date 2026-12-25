@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { type ChartConfig, StreamChart } from "nsh-ui";
+import { type ChartConfig, StreamChart } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const topics: ChartConfig = {

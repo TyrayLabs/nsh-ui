@@ -18,7 +18,7 @@ import {
   Slider,
   Switch,
   Textarea,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 /** 付款表单。 */

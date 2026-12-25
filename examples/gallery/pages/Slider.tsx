@@ -1,5 +1,5 @@
 import { Image, signal, Text, View } from "nsh";
-import { Button, Field, FieldDescription, FieldTitle, Icon, Slider } from "nsh-ui";
+import { Button, Field, FieldDescription, FieldTitle, Icon, Slider } from "tyray-nsh-ui";
 import { landscape } from "./sample";
 import { type GalleryPage, Scene, Section } from "./section";
 

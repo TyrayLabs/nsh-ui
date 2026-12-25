@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Avatar, Button, Field, FieldError, FieldLabel, Transfer, type TransferItem } from "nsh-ui";
+import { Avatar, Button, Field, FieldError, FieldLabel, Transfer, type TransferItem } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 interface Person extends TransferItem {

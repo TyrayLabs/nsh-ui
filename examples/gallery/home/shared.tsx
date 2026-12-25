@@ -2,8 +2,8 @@
 import { Text, View } from "nsh";
 import { pages } from "../pages";
 
-export const github = "https://github.com/TyrayLabs/nsh-ui";
-export const command = "nsh add github:TyrayLabs/nsh-ui";
+export const github = "https://github.com/TyrayLabs/tyray-nsh-ui";
+export const command = "nsh add github:TyrayLabs/tyray-nsh-ui";
 /** 第一页是主题，不算组件。 */
 export const count = pages.length - 1;
 export const first = pages[1].id;

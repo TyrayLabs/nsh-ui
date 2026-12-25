@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, QRCode, type QRCodeStatus, Separator } from "nsh-ui";
+import { Button, QRCode, type QRCodeStatus, Separator } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 
 /** 应用自己的图标，画成 SVG。 */
@@ -51,7 +51,7 @@ function QRCodes() {
       </Section>
       <Section title="带图标">
         <Row>
-          <QRCode testID="with-icon" value="https://github.com/TyrayLabs/nsh-ui" icon={logo} />
+          <QRCode testID="with-icon" value="https://github.com/TyrayLabs/tyray-nsh-ui" icon={logo} />
         </Row>
         <Text class="text-sm text-muted-foreground">放了图标会自动用最高的纠错等级，中间被挡住也能扫。</Text>
       </Section>

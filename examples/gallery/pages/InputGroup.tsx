@@ -15,7 +15,7 @@ import {
   InputGroupTextarea,
   Kbd,
   Spinner,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { portrait } from "./sample";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 

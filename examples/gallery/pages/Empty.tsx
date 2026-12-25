@@ -11,7 +11,7 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const documents = ["产品路线图", "十二月预算", "客户访谈记录"];

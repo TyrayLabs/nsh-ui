@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Icon, type IconName, Separator, ToggleGroup, ToggleGroupItem, type ToggleSize } from "nsh-ui";
+import { Icon, type IconName, Separator, ToggleGroup, ToggleGroupItem, type ToggleSize } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 
 /** 文字编辑器的工具栏，按下后下面的文字跟着变。 */

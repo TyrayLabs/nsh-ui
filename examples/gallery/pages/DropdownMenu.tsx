@@ -13,7 +13,7 @@ import {
   DropdownMenuSub,
   Icon,
   type IconName,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const documents: [IconName, string, string][] = [

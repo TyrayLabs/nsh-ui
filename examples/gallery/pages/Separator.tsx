@@ -1,5 +1,5 @@
 import { Text, View } from "nsh";
-import { Avatar, Button, Separator } from "nsh-ui";
+import { Avatar, Button, Separator } from "tyray-nsh-ui";
 import { portrait } from "./sample";
 import { type GalleryPage, Scene, Section } from "./section";
 

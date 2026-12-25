@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, Icon, toast, Toaster, type ToasterPlacement } from "nsh-ui";
+import { Button, Icon, toast, Toaster, type ToasterPlacement } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const letters: [string, string][] = [

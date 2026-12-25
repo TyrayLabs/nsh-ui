@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, Icon, ScrambleText, Separator } from "nsh-ui";
+import { Button, Icon, ScrambleText, Separator } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const secrets = [

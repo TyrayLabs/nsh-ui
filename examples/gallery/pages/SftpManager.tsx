@@ -1,5 +1,5 @@
 import { signal, View } from "nsh";
-import { SftpManager, type SftpManagerProps, type SftpTransfer } from "nsh-ui";
+import { SftpManager, type SftpManagerProps, type SftpTransfer } from "tyray-nsh-ui";
 import { Disk, laptop, server } from "./files/disk";
 import { type GalleryPage, Section } from "./section";
 

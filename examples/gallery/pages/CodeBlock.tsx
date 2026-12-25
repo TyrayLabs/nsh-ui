@@ -9,10 +9,10 @@ import {
   CodeBlockHeader,
   CodeBlockTitle,
   Icon,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
-const hello = `import { Button } from "nsh-ui";
+const hello = `import { Button } from "tyray-nsh-ui";
 
 <Button onPress={() => save()}>
   保存
@@ -21,7 +21,7 @@ const hello = `import { Button } from "nsh-ui";
 /** 文档里的上手步骤。 */
 function GuideScene() {
   const steps: [string, string, string, "bash" | "tsx"][] = [
-    ["安装", "在项目目录里运行：", "nsh add github:TyrayLabs/nsh-ui", "bash"],
+    ["安装", "在项目目录里运行：", "nsh add github:TyrayLabs/tyray-nsh-ui", "bash"],
     ["使用", "引入组件，直接写进界面：", hello, "tsx"],
   ];
   return (
@@ -59,8 +59,8 @@ export async function loadConfig(path: string) {
   return { port: 3000, host: "localhost", ...config };
 }
 `;
-const install = `$ nsh add nsh-ui
-已添加 nsh-ui 0.1.0
+const install = `$ nsh add tyray-nsh-ui
+已添加 tyray-nsh-ui 0.1.0
 用时 1.8 秒`;
 const diff = `{
   "name": "网店后台",
@@ -96,7 +96,7 @@ function CodeBlocks() {
       <Section title="只有内容，按钮浮在右上角">
         <CodeBlock testID="plain">
           <CodeBlockActions>
-            <CodeBlockCopyButton testID="copy-floating" value="nsh add nsh-ui" />
+            <CodeBlockCopyButton testID="copy-floating" value="nsh add tyray-nsh-ui" />
           </CodeBlockActions>
           <CodeBlockContent code={install} />
         </CodeBlock>

@@ -1,7 +1,7 @@
 // HoloCard 展示页和首页用的卡牌：六只原创神兽，图是为这个项目画的。
 import type { ImageAsset, JSX } from "nsh";
 import { Image, Text, View } from "nsh";
-import { HoloCard, type HoloCardProps, HoloCardLayer, type HoloFoil, type HoloFrame } from "nsh-ui";
+import { HoloCard, type HoloCardProps, HoloCardLayer, type HoloFoil, type HoloFrame } from "tyray-nsh-ui";
 import dragonBack from "./dragon-bg.webp";
 import dragonSmall from "./dragon-small.webp";
 import dragon from "./dragon.webp";

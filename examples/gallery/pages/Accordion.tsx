@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button } from "nsh-ui";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Button } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, SceneTitle, Section } from "./section";
 
 const help: [string, string, string][] = [

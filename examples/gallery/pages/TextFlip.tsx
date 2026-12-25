@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, Icon, type IconName, TextFlip } from "nsh-ui";
+import { Button, Icon, type IconName, TextFlip } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const trips: { place: string; icon: IconName; days: string; price: string; detail: string }[] = [

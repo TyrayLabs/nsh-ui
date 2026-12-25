@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, Checkbox, Field, Icon, Input, Label, Separator, Switch } from "nsh-ui";
+import { Button, Checkbox, Field, Icon, Input, Label, Separator, Switch } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 /** 打印选项。 */

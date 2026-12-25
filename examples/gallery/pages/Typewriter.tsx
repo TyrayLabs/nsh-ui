@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Button, Icon, Kbd, Typewriter } from "nsh-ui";
+import { Button, Icon, Kbd, Typewriter } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const questions = ["上季度哪个城市卖得最好？", "把退货超过三次的客户列出来", "写一封延期发货的道歉邮件"];

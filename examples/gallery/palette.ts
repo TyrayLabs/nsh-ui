@@ -1,6 +1,6 @@
 // 首页“换个颜色试试”用的几组主色。
 import { setTheme, signal } from "nsh";
-import { theme } from "nsh-ui";
+import { theme } from "tyray-nsh-ui";
 
 interface Tone {
   primary: string;

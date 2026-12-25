@@ -10,7 +10,7 @@ import {
   MenubarSeparator,
   MenubarShortcut,
   MenubarSub,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 /** 写作软件的窗口，菜单栏在最上面。 */

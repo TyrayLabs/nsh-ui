@@ -1,6 +1,6 @@
 import { signal, Text, View } from "nsh";
 import { Popover } from "nsh/base";
-import { Avatar, ButtonGroup, ButtonGroupButton, ButtonGroupSeparator, ButtonGroupText, Icon } from "nsh-ui";
+import { Avatar, ButtonGroup, ButtonGroupButton, ButtonGroupSeparator, ButtonGroupText, Icon } from "tyray-nsh-ui";
 import { portrait } from "./sample";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 

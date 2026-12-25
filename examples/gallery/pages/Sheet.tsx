@@ -10,7 +10,7 @@ import {
   SheetHeader,
   type SheetSide,
   SheetTitle,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { DemoField } from "./demo-field";
 import { landscape } from "./sample";
 import { type GalleryPage, Row, Scene, Section } from "./section";

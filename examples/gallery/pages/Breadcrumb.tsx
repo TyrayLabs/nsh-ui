@@ -11,7 +11,7 @@ import {
   DropdownMenu,
   DropdownMenuItem,
   Icon,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 const tree: Record<string, string[]> = {

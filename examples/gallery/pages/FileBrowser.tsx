@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { FileBrowser } from "nsh-ui";
+import { FileBrowser } from "tyray-nsh-ui";
 import { Disk, laptop, server } from "./files/disk";
 import { type GalleryPage, Scene, Section } from "./section";
 

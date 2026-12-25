@@ -13,7 +13,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "nsh-ui";
+} from "tyray-nsh-ui";
 import { portrait } from "./sample";
 import { type GalleryPage, Scene, Section } from "./section";
 

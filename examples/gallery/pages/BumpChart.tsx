@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { BumpChart, type ChartConfig } from "nsh-ui";
+import { BumpChart, type ChartConfig } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const teams: ChartConfig = {

@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { BarChart, Button, type ChartConfig, Icon } from "nsh-ui";
+import { BarChart, Button, type ChartConfig, Icon } from "tyray-nsh-ui";
 import { dice } from "./ScatterChart";
 import { type GalleryPage, Scene, Section } from "./section";
 

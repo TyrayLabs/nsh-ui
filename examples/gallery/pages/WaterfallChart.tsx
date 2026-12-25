@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { WaterfallChart } from "nsh-ui";
+import { WaterfallChart } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const profit = [

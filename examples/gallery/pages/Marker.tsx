@@ -1,5 +1,5 @@
 import { signal, Text, View } from "nsh";
-import { Bubble, BubbleContent, Icon, Marker, Spinner } from "nsh-ui";
+import { Bubble, BubbleContent, Icon, Marker, Spinner } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 /** 对话里穿插的日期和系统消息。 */

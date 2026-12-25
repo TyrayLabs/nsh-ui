@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { TreemapChart, type TreemapNode } from "nsh-ui";
+import { TreemapChart, type TreemapNode } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const market: TreemapNode[] = [

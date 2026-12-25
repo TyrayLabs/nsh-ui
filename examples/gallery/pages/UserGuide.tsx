@@ -1,6 +1,6 @@
 import type { ViewRef } from "nsh";
 import { signal, Text, View } from "nsh";
-import { Badge, Button, Icon, Input, Switch, UserGuide, type UserGuideStep } from "nsh-ui";
+import { Badge, Button, Icon, Input, Switch, UserGuide, type UserGuideStep } from "tyray-nsh-ui";
 import { type GalleryPage, Row, Scene, Section } from "./section";
 
 /** 第一次打开笔记应用。 */

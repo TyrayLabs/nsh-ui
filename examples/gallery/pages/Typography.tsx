@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { Blockquote, InlineCode, Typography, TypographyList, type TypographyVariant } from "nsh-ui";
+import { Blockquote, InlineCode, Typography, TypographyList, type TypographyVariant } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, Section } from "./section";
 
 /** 一篇文章的排版。 */

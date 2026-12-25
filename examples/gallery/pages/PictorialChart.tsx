@@ -1,5 +1,5 @@
 import { View } from "nsh";
-import { PictorialChart } from "nsh-ui";
+import { PictorialChart } from "tyray-nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
 const scores = [
