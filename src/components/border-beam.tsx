@@ -1,5 +1,6 @@
 import type { JSX } from "nsh";
 import { Canvas, cleanup, createAnimatedValue, effect, reduceMotion, token, View } from "nsh";
+import { themeSize } from "../lib/theme-size";
 
 export interface BorderBeamProps {
   /** 要加流光的内容，一般是 `Card`。 */
@@ -47,7 +48,7 @@ export function BorderBeam(props: BorderBeamProps) {
           const [w, h] = [width - line, height - line];
           if (w <= 0 || h <= 0) return;
           const rounded = props.rounded ?? "xl";
-          const r = Math.min(rounded === "none" ? 0 : Math.max(0, token(`radius-${rounded}`) - half), w / 2, h / 2);
+          const r = Math.min(rounded === "none" ? 0 : Math.max(0, themeSize(`radius-${rounded}`) - half), w / 2, h / 2);
           const colors = props.colors?.length ? props.colors : [token("primary")];
           cx.lineWidth = line;
           cx.lineCap = "butt";

@@ -1,4 +1,5 @@
 import type { ImageAsset, JSX } from "nsh";
+import { themeSize } from "../lib/theme-size";
 import { Canvas, token, View } from "nsh";
 
 export interface WatermarkProps {
@@ -39,8 +40,7 @@ export function Watermark(props: WatermarkProps) {
           const lines = [props.content ?? []].flat();
           const image = props.image;
           if (!image && lines.length === 0) return;
-          const size = props.size ?? "base";
-          const fontSize = token(`text-${size}`);
+          const fontSize = themeSize(`text-${props.size ?? "base"}`);
           const lineHeight = fontSize * 1.5;
           cx.font = `${fontSize}px sans-serif`;
           cx.fillStyle = token("foreground");

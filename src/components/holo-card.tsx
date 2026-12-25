@@ -1,7 +1,8 @@
 import type { AnimatedNode, AnimatedValue, JSX, ViewRef } from "nsh";
-import { Animated, cleanup, context, createAnimatedValue, effect, reduceMotion, Shader, ShaderEffect, signal, token, untracked, View } from "nsh";
+import { Animated, cleanup, context, createAnimatedValue, effect, reduceMotion, Shader, ShaderEffect, signal, untracked, View } from "nsh";
 import { foilShader, foils, frameShader, frames, glareShader, type HoloFoil, type HoloFrame } from "../lib/foil";
 import { focusRing } from "../lib/look";
+import { themeSize } from "../lib/theme-size";
 
 export type { HoloFoil, HoloFrame } from "../lib/foil";
 
@@ -145,7 +146,7 @@ export function HoloCard(props: HoloCardProps) {
   const tilt = () => props.tilt ?? 14;
   const frame = () => props.frame ?? "silver";
   const border = () => (frame() === "none" ? 0 : (props.frameWidth ?? 8));
-  const radius = () => token("radius-2xl");
+  const radius = () => themeSize("radius-2xl");
   const light: LightUniforms = { px: stepped(x, 0.03), py: stepped(y, 0.03), on: stepped(on, 0.05) };
   /** 一面的姿态。两面各转各的，转过一半时换另一面出现。 */
   const pose = (turned: 0 | 180) => ({

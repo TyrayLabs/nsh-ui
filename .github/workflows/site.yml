@@ -31,6 +31,15 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: nsh check
       - run: nsh test
+      # 别人的项目里没有我们的 theme.json，装上后也要能通过检查。
+      - name: Check in a new project
+        working-directory: ${{ runner.temp }}
+        run: |
+          nsh init fresh --template ts
+          cd fresh
+          nsh add --path "$GITHUB_WORKSPACE"
+          printf 'import { mount } from "nsh";\nimport { Button } from "tyray-nsh-ui";\nmount(() => <Button>OK</Button>);\n' > App.tsx
+          nsh check
       - run: nsh package App.tsx --target web --name tyray-nsh-ui --out "$RUNNER_TEMP/site"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

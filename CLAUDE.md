@@ -17,7 +17,7 @@ tyray-nsh-ui 把 shadcn/ui 的全部组件搬到 nsh（Native Shell），做成 
 
 ## 组件只用 nsh 默认主题里有的 token 名
 
-nshm 不会带上自己的主题。组件用了自定义 token，没配主题的项目就会报 `unknown class`。所以组件里只用 shadcn 的标准颜色 token，和 Tailwind 自带的 `rounded-*`、`text-*` 档位；具体数值由 `theme.json` 决定。
+nshm 不会带上自己的主题。组件用了自定义 token，没配主题的项目就会报 `unknown class`。所以组件里只用 shadcn 的标准颜色 token，和 Tailwind 自带的 `rounded-*`、`text-*` 档位；具体数值由 `theme.json` 决定。画布和着色器要用圆角、字号的数值时，用 `src/lib/theme-size.ts` 的 `themeSize`，不要直接 `token("radius-xl")`：没写这个名字的项目会报类型错误，运行时读到的是 `undefined`。
 
 ## 容易写错的地方
 
