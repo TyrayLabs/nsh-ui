@@ -65,16 +65,17 @@ nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<
 - **文字子元素**：nsh 不显示直接写在视图里的字符串，用 `text.tsx` 的 `withText` 包；只负责排版的部件用 `part.tsx` 的 `viewPart`、`textPart` 生成。
 - **弹层**：触发控件写在 `trigger` 属性里，不做 `XxxTrigger`、`XxxContent`。`DropdownMenu`、`ContextMenu`、`Menubar` 的菜单项都来自 `menu.tsx`，只改那一份。
 - **拼成一条**：`ButtonGroup` 通过 `joined.ts` 告诉里面的控件自己是不是首尾，所以里面放 `ButtonGroupButton`，不是 `Button`。
+- **文件**：路径、大小、权限、图标和排序都在 `files.ts`；就地改名用 `rename.tsx` 的 `RenameField`。`FileBrowser` 的列表是一棵不展开的 `Tree`，多选由组件自己记，修饰键从 `onMouseUp` 读（`Tree` 的按下事件不带）。示例用的假磁盘在 `pages/files/disk.ts`。
 - **图表**：`chart.tsx`（在 `src/lib`）是共用的颜色、提示、图例、刻度和 `Plot` 外框 `ChartPlot`；柱状、折线、面积图再共用 `cartesian.tsx`。`Plot` 里没有的图形用 `figure.tsx` 的 `Figure` 画在 Canvas 上，它管提示、鼠标、触摸，键盘和读屏交给里面一个看不见的 `Plot`；图表只写怎么画（`draw`）和指着谁（`hit`）。画布上的颜色用 `ink`，不能写 class。布局的计算放进 `computed`，每次移动鼠标都会读它；大量计算用平铺的数组，脚本引擎比浏览器慢得多，超过 2 秒会被中断。
 - **文字动效**：`moving-text.tsx` 的 `Sentence` 是外壳，读屏只读整句；拆字用 `letters`、`pieces`，不要用 `Intl.Segmenter`，Windows 上没有。
-- **展示程序**：也是官网，推送 main 后发布到 https://tyraylabs.github.io/nsh-ui/ 。`Site.tsx` 是外壳，`Home.tsx` 是首页，`route.tsx` 管网址（`?page=rate`）。首页的组件墙直接用各页的 `Showcase`，列在 `Home.tsx` 的 `wall` 里。
+- **展示程序**：也是官网，推送 main 后发布到 https://tyraylabs.github.io/nsh-ui/ 。`Site.tsx` 是外壳，`Home.tsx` 是首页，`route.tsx` 管网址（`?page=rate`）。首页的每一段在 `home/` 里：首屏窗口里的应用在 `apps.tsx`，新组件值得给人看时放进 `Mosaic.tsx`。
 - **主题**：展示程序在 `nsh.json` 里引用 `theme.json`；外部项目调用 `applyTheme()`，它在运行时设置同一份主题和滚动条样式。
 
 ## 加一个组件
 
 1. `src/components/<组件>.tsx`，在 `src/groups/<组>.ts` 里导出。
 2. `examples/gallery/pages/<组件>.tsx`，在 `pages/groups/<组>.ts` 里登记。页面 `id` 用 shadcn 的短横线名字。`Showcase` 是最上面的大展示区，把组件放进一个真实的界面里；场景里的文字和读屏名字不要和下面的示例重复，否则测试会找到两个。
-3. `examples/gallery/<组件>.test.tsx`。显示类、对话类、文字动效和图表的测试合在 `display.test.tsx`、`chat.test.tsx`、`moving-text.test.tsx`、`charts.test.tsx`；子元素变化后要更新的，加到 `live.test.tsx`。
+3. `examples/gallery/<组件>.test.tsx`。显示类、对话类、文字动效、图表和文件的测试合在 `display.test.tsx`、`chat.test.tsx`、`moving-text.test.tsx`、`charts.test.tsx`、`files.test.tsx`；子元素变化后要更新的，加到 `live.test.tsx`。
 4. DESIGN.md 的组件清单；和 shadcn 不一样的地方也写进去。缺图标时加到 `src/icons.ts`。
 
 ## 写测试

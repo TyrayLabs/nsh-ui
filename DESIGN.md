@@ -179,9 +179,21 @@ HoloCard 的几点注意：
 - `BarRaceChart` 不带播放按钮，什么时候换数据由外面决定，间隔和 `duration` 一样长就是连续的。
 - `GraphChart` 的节点控制在 100 个以内：排布在主线程算，100 个约 50 毫秒。
 
+## 文件
+
+三个组件一层包一层，都能单独用：`FileTree` 是树，`FileBrowser` 看一个位置，`SftpManager` 把两个 `FileBrowser` 放在一起，加上传输队列。
+
+- **不含真正的 SFTP 连接**。nsh 的 TSX 不能直接读磁盘或开网络连接，这些由应用用 Rust 或后端实现，写成 `FileSource`（`list`、`rename`、`remove`……）和 `transfer` 传进来。没写的功能，界面上就没有。
+- **标识是完整路径**，`/` 和 `C:\` 两种写法都认。
+- **做完就重新取**。改名、删除、传完后重新列一遍文件夹，不在界面上猜结果。
+- **不能恢复的先问**：删除、覆盖同名文件。`FileTree` 自己不问，由应用决定。
+- **传输**：默认同时传两个，其余排队。取消后不会再写，失败的可以重传；文件夹是一个任务，里面怎么传由应用实现。
+- **窄的时候**：`FileBrowser` 按自己的宽度依次收起权限、修改时间、文件夹树；`SftpManager` 窄于 640 时用标签切换两边。
+- 图标不分颜色，靠形状区分种类；状态标记（Git 的 M、A）用文字，只有冲突、删除用危险色。
+
 ## 组件清单
 
-shadcn 目录里的 66 项全部完成，另外补充了 Icon、上面的 10 项、8 个文字动效和 24 种图表。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
+shadcn 目录里的 66 项全部完成，另外补充了 Icon、上面的 10 项、8 个文字动效、24 种图表和 3 个文件组件。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
 
 | 分组 | 组件 | 行为 |
 |---|---|---|
@@ -208,6 +220,8 @@ shadcn 目录里的 66 项全部完成，另外补充了 Icon、上面的 10 项
 | 数据 | Table、DataTable、Carousel | 同名组件 |
 | | CodeBlock | `TextView` |
 | | Resizable、ScrollArea | `ResizablePanelGroup`、`Scrollbar` |
+| 文件 | FileTree、FileBrowser | `Tree`、`ContextMenu`、`Dialog` |
+| | SftpManager | `ResizablePanelGroup`、上面两个 |
 | 图表 | Chart（BarChart、LineChart、AreaChart、PieChart）、ComboChart、ScatterChart、StreamChart、BumpChart、RadarChart、WaterfallChart、CandlestickChart、BoxPlotChart、GanttChart、HeatmapChart、CalendarChart、TreemapChart、SankeyChart | `nsh/base/plot` |
 | | GaugeChart | `nsh/base/plot`、`Canvas` |
 | | RadialBarChart、RoseChart、SunburstChart、FunnelChart、ChordChart、GraphChart、TreeChart、ParallelChart | `Canvas`，键盘用 `nsh/base/plot` |

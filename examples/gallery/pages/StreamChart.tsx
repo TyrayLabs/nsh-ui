@@ -2,7 +2,7 @@ import { View } from "nsh";
 import { type ChartConfig, StreamChart } from "nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
-export const topics: ChartConfig = {
+const topics: ChartConfig = {
   camping: { label: "露营" },
   city: { label: "城市漫步" },
   ski: { label: "滑雪", color: "chart-3" },
@@ -13,7 +13,7 @@ const hill = (month: number, peak: number, width: number, height: number) => {
   const far = Math.min(Math.abs(month - peak), 12 - Math.abs(month - peak));
   return height * Math.exp(-((far / width) ** 2));
 };
-export const heat = Array.from({ length: 36 }, (_, i) => {
+const heat = Array.from({ length: 36 }, (_, i) => {
   const month = i / 3;
   return {
     when: `${Math.floor(month) + 1} 月`,

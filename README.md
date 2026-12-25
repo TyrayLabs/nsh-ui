@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://tyraylabs.github.io/nsh-ui/"><img src="docs/readme/hero.svg" width="100%" alt="nsh-ui：110 个组件，纯 TSX，装上就能用。点这里在线看。"></a>
+<a href="https://tyraylabs.github.io/nsh-ui/"><img src="docs/readme/hero.svg" width="100%" alt="nsh-ui：113 个组件，纯 TSX，装上就能用。点这里在线看。"></a>
 
 <br>
 
 <a href="https://tyraylabs.github.io/nsh-ui/"><img src="https://img.shields.io/badge/在线玩一玩-ec4899?style=for-the-badge" alt="在线玩一玩"></a>
 <a href="#-三步用起来"><img src="https://img.shields.io/badge/三步用起来-f97316?style=for-the-badge&logo=rocket&logoColor=white" alt="三步用起来"></a>
-<a href="#-全部组件"><img src="https://img.shields.io/badge/全部组件-110-8b5cf6?style=for-the-badge" alt="全部组件：110 个"></a>
+<a href="#-全部组件"><img src="https://img.shields.io/badge/全部组件-113-8b5cf6?style=for-the-badge" alt="全部组件：113 个"></a>
 
 <a href="https://github.com/TyrayLabs/nsh-ui/actions/workflows/site.yml"><img src="https://github.com/TyrayLabs/nsh-ui/actions/workflows/site.yml/badge.svg" alt="检查、测试和发布的状态"></a>
 <a href="https://nsh.dev"><img src="https://img.shields.io/badge/nsh-0.11+-0ea5e9" alt="需要 nsh 0.11 或更新"></a>
@@ -22,7 +22,7 @@
 
 <table>
 <tr>
-<td width="600" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>110 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加二十多种图表、闪卡、二维码、文字动效等 44 个</sub></td>
+<td width="600" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>113 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加二十多种图表、SFTP 文件管理器、闪卡、文字动效等 47 个</sub></td>
 <td width="600" align="center" valign="top"><img src="docs/readme/theme.svg" width="72" alt=""><br><b>跟着主题变</b><br><sub>颜色、圆角、字号都来自主题，自动适应浅色和深色</sub></td>
 </tr>
 <tr>
@@ -163,6 +163,17 @@ setTheme({
 <tr>
 <td colspan="2" width="1200" valign="top">
 
+#### 📁 文件
+
+<sub>文件树、文件浏览、SFTP 双栏管理</sub>
+
+<a href="https://tyraylabs.github.io/nsh-ui/?page=file-tree"><code>FileTree</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=file-browser"><code>FileBrowser</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=sftp-manager"><code>SftpManager</code></a>
+
+</td>
+</tr>
+<tr>
+<td colspan="2" width="1200" valign="top">
+
 #### 🪄 文字动效
 
 <sub>会动的标题和句子，适合首页和 AI 回答</sub>
@@ -223,7 +234,7 @@ setTheme({
 </td>
 <td width="600" valign="top">
 
-#### 🗂️ 数据
+#### 📋 数据
 
 <sub>表格、轮播、代码</sub>
 

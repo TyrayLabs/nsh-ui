@@ -2,7 +2,7 @@ import { Text, View } from "nsh";
 import { SunburstChart, type TreeNode } from "nsh-ui";
 import { type GalleryPage, Scene, SceneTitle, Section } from "./section";
 
-export const flavours: TreeNode[] = [
+const flavours: TreeNode[] = [
   {
     name: "果香",
     children: [
