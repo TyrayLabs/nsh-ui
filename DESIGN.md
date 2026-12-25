@@ -192,6 +192,18 @@ HoloCard 的几点注意：
 - **窄的时候**：`FileBrowser` 按自己的宽度依次收起权限、修改时间、文件夹树；`SftpManager` 窄于 640 时用标签切换两边。
 - 图标不分颜色，靠形状区分种类；状态标记（Git 的 M、A）用文字，只有冲突、删除用危险色。
 
+## 终端
+
+`Terminal` 是一个终端，`TerminalTabs` 是几个 `Terminal` 放在一起。显示、输入法和往回滚都来自 `nsh/base` 的 `Terminal`，这里加的是它没有的：连接状态、右键菜单、查找、配色、背景图、多标签。
+
+- **不含真正的连接**。本机命令行、SSH 由应用实现，写成一个 `connect` 函数；`src/lib/terminal.ts` 里有接 WebSocket 的例子。连接、断开、出错、重新连接都由组件管，断开后按回车也能重连。
+- **快捷键加 Shift**（苹果上用 ⌘）：`Ctrl+C` 要留给程序。粘贴前去掉内容里的结束记号，免得藏着的命令被执行。
+- **配色是数据**，放在 `src/lib/terminal-schemes.ts`，不进主题；默认那套跟着主题的底色，浅色和深色各有一组 16 色。
+- **背景图片**上面盖一层底色，默认 72%，字才看得清。
+- **查找列出行，不在屏幕上标**：nsh 的终端不能滚到指定的行。
+- **网页上跨行选不准**：nsh 的列表循环使用行，浏览器按 DOM 的顺序选。所以跨行复制时换成一份纯文本来选（`Reader`），“粘贴选中的文字”也一样，不会把错乱的内容当命令贴进去。Windows 上没有这个问题。
+- **看不见的标签还在**：藏起来的是 `ResizablePanel`，终端不会重建，内容和连接都留着。
+
 ## 组件清单
 
 shadcn 目录里的 66 项全部完成，另外补充了 Icon、上面的 10 项、8 个文字动效、24 种图表和 3 个文件组件。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
@@ -223,6 +235,8 @@ shadcn 目录里的 66 项全部完成，另外补充了 Icon、上面的 10 项
 | | Resizable、ScrollArea | `ResizablePanelGroup`、`Scrollbar` |
 | 文件 | FileTree、FileBrowser | `Tree`、`ContextMenu`、`Dialog` |
 | | SftpManager | `ResizablePanelGroup`、上面两个 |
+| 终端 | Terminal | `Terminal`、`ContextMenu` |
+| | TerminalTabs | `Tabs`、`ResizablePanelGroup`、上面一个 |
 | 图表 | Chart（BarChart、LineChart、AreaChart、PieChart）、ComboChart、ScatterChart、StreamChart、BumpChart、RadarChart、WaterfallChart、CandlestickChart、BoxPlotChart、GanttChart、HeatmapChart、CalendarChart、TreemapChart、SankeyChart | `nsh/base/plot` |
 | | GaugeChart | `nsh/base/plot`、`Canvas` |
 | | RadialBarChart、RoseChart、SunburstChart、FunnelChart、ChordChart、GraphChart、TreeChart、ParallelChart | `Canvas`，键盘用 `nsh/base/plot` |

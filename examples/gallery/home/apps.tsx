@@ -1,4 +1,4 @@
-// 首屏窗口里的四个应用。每个都是能操作的，只用 tyray-nsh-ui 的组件和排版。
+// 首屏窗口里的五个应用。每个都是能操作的，只用 tyray-nsh-ui 的组件和排版。
 import { cleanup, type JSX, Scroll, signal, Text, View } from "nsh";
 import {
   AreaChart,
@@ -31,10 +31,12 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  TerminalTabs,
   ToggleGroup,
   ToggleGroupItem,
 } from "tyray-nsh-ui";
 import { Disk, laptop, server } from "../pages/files/disk";
+import { shell } from "../pages/files/shell";
 import { portrait } from "../pages/sample";
 import { between } from "../pages/SftpManager";
 
@@ -57,6 +59,14 @@ function Files() {
       class="flex-1 rounded-none border-0"
     />
   );
+}
+
+function Shell() {
+  const hosts = [
+    { id: "web-01", name: "web-01", icon: "server" as const, connect: shell({ host: "web-01", run: ["help"] }) },
+    { id: "web-02", name: "web-02", icon: "server" as const, connect: shell({ host: "web-02", folder: "/var/log/nginx", run: ["logs"] }) },
+  ];
+  return <TerminalTabs testID="app-shell" hosts={hosts} defaultOpen={["web-01", "web-02"]} class="flex-1 rounded-none border-0" />;
 }
 
 /** 每天的营业额，周末高，编出来的。 */
@@ -365,6 +375,7 @@ export interface HomeApp {
 export const apps: HomeApp[] = [
   { id: "shop", name: "店铺后台", icon: "chart-column", App: Shop },
   { id: "files", name: "文件管理", icon: "folder", App: Files },
+  { id: "shell", name: "终端", icon: "terminal", App: Shell },
   { id: "chat", name: "聊天", icon: "message-square", App: Chat },
   { id: "settings", name: "设置", icon: "settings", App: Settings },
 ];

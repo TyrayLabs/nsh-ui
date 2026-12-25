@@ -26,7 +26,7 @@ test("点一下复制安装命令", async () => {
   expect(app.accessibility("id:copy")?.name).toBe("已复制");
 });
 
-test("窗口里的应用都是真的：看板换天数，聊天有回复，设置能保存，文件能上传", async () => {
+test("窗口里的应用都是真的：看板换天数，聊天有回复，设置能保存，文件能上传，终端能敲命令", async () => {
   const app = await home();
   const sold = () => app.texts("id:app-shop >> text:/^¥[\\d,]+$/")[0];
   const month = sold();
@@ -44,6 +44,12 @@ test("窗口里的应用都是真的：看板换天数，聊天有回复，设�
   await app.press("id:app-files-local:/Users/me/site/notes.md");
   await app.press("id:app-files-upload");
   await app.waitFor("id:app-files-remote:/var/www/shop/notes.md");
+  await app.press("id:show-shell");
+  const screen = "id:app-shell-web-01-screen";
+  await app.waitUntil(() => app.texts(screen).join("").includes("按 Tab 补全"));
+  await app.type(screen, "pwd");
+  await app.keyboard.press("enter");
+  await app.waitUntil(() => app.texts(screen).join("").includes("$ pwd/var/www/shop"));
 });
 
 test("换成手机宽度，里面的布局跟着变", async () => {
@@ -53,6 +59,9 @@ test("换成手机宽度，里面的布局跟着变", async () => {
   await app.press("id:frame-phone");
   await app.waitUntil(() => app.layout("id:stage")!.width < 400);
   await app.waitFor("id:stage >> label:看哪一边");
+  await app.press("id:show-shell");
+  await app.waitFor("id:app-shell-tab-web-01");
+  await app.waitUntil(() => app.count("id:app-shell-split") === 0);
 });
 
 test("换主色和圆角，整个网站一起变，默认能换回来", async () => {
