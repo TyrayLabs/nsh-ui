@@ -91,7 +91,7 @@
 | Sidebar | 图标、箭头和数字是 `SidebarMenuButton` 的 `iconStart`、`iconEnd`、`badge` 属性；子菜单写 `<SidebarMenuSub trigger={…}>` | 收起时能自动隐藏文字和数字 |
 | Table | 各列默认等宽，用 class 调整 | nsh 不按内容定列宽 |
 | DataTable | 一个组件：`filter`、`selectable`、`pageSize` | 不用 TanStack |
-| Chart | 四个现成图表，默认显示纵轴 | 不用 Recharts；手机没有悬停，要能直接看出数值 |
+| Chart | 柱状、折线、面积、饼图做成现成的四个，默认显示纵轴；更多种类见[图表](#图表) | 不用 Recharts；手机没有悬停，要能直接看出数值 |
 | Resizable | 把手写在组上，大小单位是点 | 分隔条由 nsh 放置 |
 | CodeBlock | 用 `code`、`language`；有行号时不能 `wrap`；语法颜色是 nsh 自带的 | 用 `TextView` 整段高亮 |
 | MessageScroller | 传 `messages` 数据 | 用虚拟列表，长对话不卡 |
@@ -143,9 +143,45 @@ HoloCard 的几点注意：
 - 网页上着色器取到的画面不认字距，所以 `CanvasText`、`SquigglyText` 在网页上不理会 `tracking-*`。
 - 一屏放一两处就好，其余的字不要动。
 
+## 图表
+
+种类照 [Apache ECharts](https://echarts.apache.org/examples/zh/index.html) 的分类，没有用它的代码。它的 377 个示例大多是同一种图换数据、换配置，归并后是这 24 个，加上 shadcn 的 Chart（柱状、折线、面积、饼图）。没有做的：
+
+- **地图**：要带审图号的地图数据，不适合放进组件库。
+- **双纵轴**：两把尺子放在一起，线和柱子的高低没有可比性，容易看错。`ComboChart` 只有一条纵轴，单位不同就画两张。
+- **三维、自定义系列**：直接用 `Canvas` 或 `Shader` 画。
+
+| 想看什么 | 用哪个 |
+|---|---|
+| 比较多少 | `BarChart`（名字长时 `horizontal`，名次一直在变时 `BarRaceChart`）、`RadialBarChart`、`PictorialChart` |
+| 随时间变化 | `LineChart`、`AreaChart`、`ComboChart`、`StreamChart`、`CandlestickChart`、`CalendarChart`、`GanttChart`；只看名次用 `BumpChart` |
+| 各占多少 | `PieChart`、`RoseChart`、`TreemapChart`、`SunburstChart`、`BarChart` 的 `percent` |
+| 两个数量的关系、分布 | `ScatterChart`、`BoxPlotChart`、`HeatmapChart`、`ParallelChart` |
+| 一步步的变化 | `FunnelChart`、`WaterfallChart` |
+| 从哪到哪、谁和谁 | `SankeyChart`、`ChordChart`、`GraphChart`、`TreeChart` |
+| 一个数到哪了 | `GaugeChart` |
+| 几个方面的强弱 | `RadarChart` |
+
+共同的约定：
+
+- 颜色只有主题里的 `chart-1` 到 `chart-5`，和给“其他”用的灰色 `muted`。超过五类时合并成“其他”，不要让颜色重复。浅色主题的 `chart-4` 和 `chart-5` 很接近，尽量不要挨着用。
+- 文字用文字颜色，不用系列的颜色；名字旁边放色块。
+- `accessibilityLabel` 必填，写图的结论，不要只写“图表”。
+- 默认宽高比 16:9，圆形的是 1:1。要固定高度写 `aspect-auto h-64`。圆形的图用 `w-72` 这样的宽度，不要用 `max-w-*`，否则高度会按没限制的宽度算。
+- K 线图默认红涨绿跌，`rise="green"` 反过来。
+- `BarChart` 的几种叠法：`stacked` 全部叠，`percent` 换算成占比，`config` 里写一样的 `stack` 只叠这几个。有正有负时从 0 往两边叠。
+- `BarChart` 只想突出几根时，系列用 `muted`，再用 `barColor` 给那几根上色。
+- `LineChart` 某一行没有数值就不画那一段。“预测”写成另一个系列，从实际的最后一行开始，加 `dashed`。
+- 间隔不一样的日期用 `timeAxis`，不然隔一天和隔十天看起来一样远。
+- 折线可以用 `fit` 让纵轴不从 0 开始，柱状图和面积图不行：它们靠高度比大小，截掉底部会骗人。
+- 线不超过四条时，`endLabels` 比图例好认。
+- 数据多到一根柱子不足 3 宽时打开 `zoom`；柱状、折线、面积图都有。
+- `BarRaceChart` 不带播放按钮，什么时候换数据由外面决定，间隔和 `duration` 一样长就是连续的。
+- `GraphChart` 的节点控制在 100 个以内：排布在主线程算，100 个约 50 毫秒。
+
 ## 组件清单
 
-shadcn 目录里的 66 项全部完成，另外补充了 Icon、上面的 10 项和 8 个文字动效。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
+shadcn 目录里的 66 项全部完成，另外补充了 Icon、上面的 10 项、8 个文字动效和 24 种图表。`行为`一列是使用的 `nsh/base` 组件；`—` 表示只负责显示。
 
 | 分组 | 组件 | 行为 |
 |---|---|---|
@@ -170,8 +206,13 @@ shadcn 目录里的 66 项全部完成，另外补充了 Icon、上面的 10 项
 | | Toast | `Toast`、`ToastStack` |
 | | UserGuide | `Overlay` |
 | 数据 | Table、DataTable、Carousel | 同名组件 |
-| | Chart、CodeBlock | `nsh/base/plot`、`TextView` |
+| | CodeBlock | `TextView` |
 | | Resizable、ScrollArea | `ResizablePanelGroup`、`Scrollbar` |
+| 图表 | Chart（BarChart、LineChart、AreaChart、PieChart）、ComboChart、ScatterChart、StreamChart、BumpChart、RadarChart、WaterfallChart、CandlestickChart、BoxPlotChart、GanttChart、HeatmapChart、CalendarChart、TreemapChart、SankeyChart | `nsh/base/plot` |
+| | GaugeChart | `nsh/base/plot`、`Canvas` |
+| | RadialBarChart、RoseChart、SunburstChart、FunnelChart、ChordChart、GraphChart、TreeChart、ParallelChart | `Canvas`，键盘用 `nsh/base/plot` |
+| | BarRaceChart | `Canvas` |
+| | PictorialChart | — |
 | 显示 | Avatar、Progress | 同名组件 |
 | | Alert、Badge、Card、Empty、Item、Skeleton、AspectRatio、Typography、Direction | — |
 | | QRCode、Watermark、BorderBeam | `Canvas` |

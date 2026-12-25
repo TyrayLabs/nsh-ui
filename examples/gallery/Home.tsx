@@ -6,9 +6,13 @@ import {
   Badge,
   BorderBeam,
   Button,
+  CandlestickChart,
   CanvasText,
   Checkbox,
+  ChordChart,
   FlipBoard,
+  GaugeChart,
+  GraphChart,
   Icon,
   type IconName,
   Input,
@@ -18,6 +22,8 @@ import {
   Separator,
   Slider,
   SquigglyText,
+  StreamChart,
+  SunburstChart,
   Switch,
   TextFlip,
   TextHighlight,
@@ -27,8 +33,13 @@ import {
 } from "nsh-ui";
 import { Appearance, Logo } from "./bar";
 import { groups, pages } from "./pages";
+import { quotes } from "./pages/CandlestickChart";
 import { CreatureCard, creatures } from "./pages/cards/creatures";
+import { brands, moves } from "./pages/ChordChart";
+import { houses, people, ties } from "./pages/GraphChart";
 import { pageName, Scene } from "./pages/section";
+import { heat, topics } from "./pages/StreamChart";
+import { flavours } from "./pages/SunburstChart";
 import { corner, corners, palette, palettes, restyle } from "./palette";
 import { PageLink, Route } from "./route";
 
@@ -93,9 +104,9 @@ function Hero() {
   const route = Route();
   return (
     <View class={`items-center gap-8 py-16 sm:py-24 ${page}`}>
-      <PageLink page="flip-board" class="rounded-4xl">
+      <PageLink page="graph-chart" class="rounded-4xl">
         <Badge variant="secondary" iconStart={<Icon name="sparkles" />} iconEnd={<Icon name="arrow-right" />}>
-          新增 8 个会动的文字组件
+          新增二十多种图表
         </Badge>
       </PageLink>
       <View class="items-center gap-5">
@@ -163,6 +174,68 @@ function Foils(props: { visible: boolean }) {
             <Icon name="arrow-right" class="size-4 tint-white" />
           </PageLink>
         </View>
+      </View>
+    </View>
+  );
+}
+
+/** 六种图表，都能指着看。快滚到时才放上去，进场的动画才看得到。 */
+function Charts(props: { offset: number }) {
+  const top = signal(Infinity);
+  const seen = signal(false);
+  effect(() => {
+    if (props.offset + windowSize().height > top() + 200) seen.set(true);
+  });
+  const speed = signal(86);
+  const tiles: [id: string, wide: boolean, chart: () => JSX.Element][] = [
+    ["graph-chart", true, () => <GraphChart accessibilityLabel="三国人物关系" nodes={people} links={ties} config={houses} legend={false} class="aspect-auto h-80" />],
+    ["sunburst-chart", false, () => <SunburstChart accessibilityLabel="咖啡风味的占比" data={flavours} class="aspect-auto h-80" />],
+    ["chord-chart", false, () => <ChordChart accessibilityLabel="四个品牌之间的换机人数" nodes={brands} links={moves} class="aspect-auto h-72" />],
+    ["stream-chart", true, () => <StreamChart accessibilityLabel="四个旅行话题一年的热度" data={heat} xKey="when" config={topics} class="aspect-auto h-72" />],
+    ["candlestick-chart", true, () => <CandlestickChart accessibilityLabel="示例股份的走势" data={quotes} xKey="date" averages={[5, 10]} class="aspect-auto h-72" />],
+    [
+      "gauge-chart",
+      false,
+      () => (
+        <View class="h-72 items-center justify-between">
+          <GaugeChart
+            variant="dial"
+            accessibilityLabel="首页的时速表"
+            value={speed()}
+            max={200}
+            label="km/h"
+            segments={[
+              { to: 160, color: "muted" },
+              { to: 200, color: "destructive" },
+            ]}
+            class="w-60"
+          />
+          <Slider class="w-full max-w-60" accessibilityLabel="首页的时速滑块" value={speed()} max={200} onChange={({ value }) => speed.set(value as number)} />
+        </View>
+      ),
+    ],
+  ];
+  return (
+    <View testID="charts" class={`gap-10 py-16 sm:py-20 ${page}`} onLayout={({ bounds }) => top.set(bounds.origin.y)}>
+      <Title title="二十多种图表" detail="柱状、折线、K 线、桑基、关系、旭日……颜色跟着主题，鼠标、手指和键盘都能逐个查看。" />
+      <View class="-m-2 flex-row flex-wrap">
+        {tiles.map(([id, wide, chart], i) => {
+          const { name, chinese } = pageName(pages.find((each) => each.id === id)!);
+          return (
+            <View class={`w-full p-2 ${wide ? "lg:w-2/3" : "lg:w-1/3"}`}>
+              <View class="gap-4 rounded-xl border border-border bg-card p-4">
+                <PageLink page={id} testID={`chart-${id}`} class="flex-row items-center gap-1.5 self-start rounded-md">
+                  <Text class="text-sm font-medium text-foreground">{chinese}</Text>
+                  <Text class="text-sm text-muted-foreground">{name}</Text>
+                  <Icon name="arrow-right" class="size-3.5 tint-muted-foreground" />
+                </PageLink>
+                <If when={seen()} else={<View class={i < 2 ? "h-80" : "h-72"} />}>
+                  {chart()}
+                </If>
+              </View>
+            </View>
+          );
+        })}
       </View>
     </View>
   );
@@ -305,7 +378,7 @@ function Title(props: { title: string; detail: string }) {
 }
 
 const features: [IconName, string, string][] = [
-  ["layout-grid", `${count} 个组件`, "shadcn/ui 目录里的 66 个全都有，再加闪卡、二维码、文字动效等 18 个。"],
+  ["layout-grid", `${count} 个组件`, "shadcn/ui 目录里的 66 个全都有，再加二十多种图表、闪卡、二维码、文字动效等 44 个。"],
   ["palette", "跟着主题变", "颜色、圆角、字号都来自主题，自动适应浅色和深色。"],
   ["keyboard", "键盘也能用", "方向键、焦点和弹出位置交给 nsh/base，读屏软件也照顾到。"],
   ["code", "纯 TSX", "不用写 Rust。样式就是 Tailwind，打开就能看懂，拿去就能改。"],
@@ -463,6 +536,7 @@ export function Home(): JSX.Element {
       >
         <Hero />
         <Foils visible={offset() < 1000} />
+        <Charts offset={offset()} />
         <Words offset={offset()} />
         <Wall />
         <Features />

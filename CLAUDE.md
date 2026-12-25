@@ -21,6 +21,7 @@ nshm 不会带上自己的主题。组件用了自定义 token，没配主题的
 
 ## 容易写错的地方
 
+- `Plot` 的 `Bar`：叠加（`stack`）时 `value` 是高度，不是终点；不同的 `stack` 会并排站。一行一种颜色用 `color` 加 `colorScale`，类别名不能是空字符串。柱子不描边。`Line`、`Area` 自带 `data` 时，`x` 只在 `linear` 横轴上有效，`point` 横轴上按第几行算。焦点在 `Plot` 上时按回车，外层的 `onKeyDown` 收不到，要用 `keymap.bind`。
 - nsh 的 `<XX.Provider value>` 只读一次 `value`。传会变的普通值（种类、大小、状态）时，用 `src/lib/live-context.tsx` 的 `liveContext`；传 signal 或函数时用 `context`。
 - `<XX.Provider>` 里只有一个会变的子元素时，写成 `{() => props.children}`，否则变化时不会更新。
 - 横排容器里的文字写成一个字符串：`` {`还剩 ${n()} 次`} ``。拆成几段会各成一块，中间出现间隙。
@@ -64,6 +65,7 @@ nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<
 - **文字子元素**：nsh 不显示直接写在视图里的字符串，用 `text.tsx` 的 `withText` 包；只负责排版的部件用 `part.tsx` 的 `viewPart`、`textPart` 生成。
 - **弹层**：触发控件写在 `trigger` 属性里，不做 `XxxTrigger`、`XxxContent`。`DropdownMenu`、`ContextMenu`、`Menubar` 的菜单项都来自 `menu.tsx`，只改那一份。
 - **拼成一条**：`ButtonGroup` 通过 `joined.ts` 告诉里面的控件自己是不是首尾，所以里面放 `ButtonGroupButton`，不是 `Button`。
+- **图表**：`chart.tsx`（在 `src/lib`）是共用的颜色、提示、图例、刻度和 `Plot` 外框 `ChartPlot`；柱状、折线、面积图再共用 `cartesian.tsx`。`Plot` 里没有的图形用 `figure.tsx` 的 `Figure` 画在 Canvas 上，它管提示、鼠标、触摸，键盘和读屏交给里面一个看不见的 `Plot`；图表只写怎么画（`draw`）和指着谁（`hit`）。画布上的颜色用 `ink`，不能写 class。布局的计算放进 `computed`，每次移动鼠标都会读它；大量计算用平铺的数组，脚本引擎比浏览器慢得多，超过 2 秒会被中断。
 - **文字动效**：`moving-text.tsx` 的 `Sentence` 是外壳，读屏只读整句；拆字用 `letters`、`pieces`，不要用 `Intl.Segmenter`，Windows 上没有。
 - **展示程序**：也是官网，推送 main 后发布到 https://tyraylabs.github.io/nsh-ui/ 。`Site.tsx` 是外壳，`Home.tsx` 是首页，`route.tsx` 管网址（`?page=rate`）。首页的组件墙直接用各页的 `Showcase`，列在 `Home.tsx` 的 `wall` 里。
 - **主题**：展示程序在 `nsh.json` 里引用 `theme.json`；外部项目调用 `applyTheme()`，它在运行时设置同一份主题和滚动条样式。
@@ -72,7 +74,7 @@ nshm 的导出是 `src/index.ts` → `src/groups/<组>.ts` → `src/components/<
 
 1. `src/components/<组件>.tsx`，在 `src/groups/<组>.ts` 里导出。
 2. `examples/gallery/pages/<组件>.tsx`，在 `pages/groups/<组>.ts` 里登记。页面 `id` 用 shadcn 的短横线名字。`Showcase` 是最上面的大展示区，把组件放进一个真实的界面里；场景里的文字和读屏名字不要和下面的示例重复，否则测试会找到两个。
-3. `examples/gallery/<组件>.test.tsx`。显示类、对话类和文字动效的测试合在 `display.test.tsx`、`chat.test.tsx`、`moving-text.test.tsx`；子元素变化后要更新的，加到 `live.test.tsx`。
+3. `examples/gallery/<组件>.test.tsx`。显示类、对话类、文字动效和图表的测试合在 `display.test.tsx`、`chat.test.tsx`、`moving-text.test.tsx`、`charts.test.tsx`；子元素变化后要更新的，加到 `live.test.tsx`。
 4. DESIGN.md 的组件清单；和 shadcn 不一样的地方也写进去。缺图标时加到 `src/icons.ts`。
 
 ## 写测试

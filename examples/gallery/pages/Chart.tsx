@@ -81,7 +81,7 @@ const browserNames: ChartConfig = {
   safari: { label: "Safari" },
   edge: { label: "Edge" },
   firefox: { label: "Firefox" },
-  other: { label: "其他" },
+  other: { label: "其他", color: "muted" },
 };
 
 function Charts() {
@@ -109,6 +109,30 @@ function Charts() {
           class="aspect-auto h-64"
         />
       </Section>
+      <Section title="横过来">
+        <BarChart
+          testID="bar-horizontal"
+          accessibilityLabel="各种浏览器的访客，Chrome 最多"
+          data={browsers}
+          xKey="browser"
+          formatX={(row) => browserNames[row.browser].label}
+          config={{ visitors: { label: "访客" } }}
+          horizontal
+          showValues
+          class="aspect-auto h-56"
+        />
+      </Section>
+      <Section title="换算成百分比">
+        <BarChart
+          testID="bar-percent"
+          accessibilityLabel="上半年各月电脑和手机的占比，4 月手机超过电脑"
+          data={visits}
+          xKey="month"
+          config={devices}
+          percent
+          class="aspect-auto h-56"
+        />
+      </Section>
       <Section title="有负数">
         <BarChart
           testID="bar-negative"
@@ -131,6 +155,19 @@ function Charts() {
           ticks={6}
           indicator="line"
           class="aspect-auto h-64"
+        />
+      </Section>
+      <Section title="标记线">
+        <LineChart
+          testID="line-reference"
+          accessibilityLabel="六月最高气温，有 7 天超过 28 度"
+          data={temperature}
+          xKey="day"
+          config={{ high: { label: "最高气温" } }}
+          formatValue={(value) => `${value}°`}
+          references={[{ value: 28, label: "高温 28°" }]}
+          ticks={6}
+          class="aspect-auto h-56"
         />
       </Section>
       <Section title="圆点和直线，不显示纵轴">
@@ -206,7 +243,7 @@ function Charts() {
 export const chartPage: GalleryPage = {
   id: "chart",
   title: "图表 Chart",
-  description: "柱状图、折线图、面积图、饼图和环形图。",
+  description: "柱状图、条形图、折线图、面积图、饼图和环形图。",
   Showcase: DashboardScene,
   Content: Charts,
 };

@@ -63,3 +63,20 @@ test("饼图：图例写出每一块，数值写在外面，环形中间放内�
   expect(app.shows("id:donut >> text:275")).toBe(false);
   expect(app.shows("id:donut >> text:925")).toBe(true);
 });
+
+test("横过来时类别在左边，换算成百分比时提示里两样都有", async () => {
+  const app = await gallery("chart");
+  const [label, bar] = [app.layout("id:bar-horizontal >> text:Chrome")!, app.layout("id:bar-horizontal >> role:image")!];
+  expect(label.x + label.width).toBeLessThanOrEqual(bar.x + 1);
+  expect(app.shows("id:bar-horizontal >> text:275")).toBe(true);
+  expect(app.texts("id:bar-percent >> text:/%$/").sort()).toEqual(["0%", "100%", "25%", "50%", "75%"]);
+  const chart = "id:bar-percent >> role:image";
+  await tabTo(app, chart);
+  await app.keyboard.press("home");
+  expect(app.accessibility(chart)?.value).toBe("1 月，电脑 1,860（69.9%），手机 800（30.1%）");
+});
+
+test("标记线写出名字", async () => {
+  const app = await gallery("chart");
+  expect(app.shows("id:line-reference >> text:高温 28°")).toBe(true);
+});

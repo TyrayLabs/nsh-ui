@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://tyraylabs.github.io/nsh-ui/"><img src="docs/readme/hero.svg" width="100%" alt="nsh-ui：84 个组件，纯 TSX，装上就能用。点这里在线看。"></a>
+<a href="https://tyraylabs.github.io/nsh-ui/"><img src="docs/readme/hero.svg" width="100%" alt="nsh-ui：110 个组件，纯 TSX，装上就能用。点这里在线看。"></a>
 
 <br>
 
 <a href="https://tyraylabs.github.io/nsh-ui/"><img src="https://img.shields.io/badge/在线玩一玩-ec4899?style=for-the-badge" alt="在线玩一玩"></a>
 <a href="#-三步用起来"><img src="https://img.shields.io/badge/三步用起来-f97316?style=for-the-badge&logo=rocket&logoColor=white" alt="三步用起来"></a>
-<a href="#-全部组件"><img src="https://img.shields.io/badge/全部组件-84-8b5cf6?style=for-the-badge" alt="全部组件：84 个"></a>
+<a href="#-全部组件"><img src="https://img.shields.io/badge/全部组件-110-8b5cf6?style=for-the-badge" alt="全部组件：110 个"></a>
 
 <a href="https://github.com/TyrayLabs/nsh-ui/actions/workflows/site.yml"><img src="https://github.com/TyrayLabs/nsh-ui/actions/workflows/site.yml/badge.svg" alt="检查、测试和发布的状态"></a>
 <a href="https://nsh.dev"><img src="https://img.shields.io/badge/nsh-0.11+-0ea5e9" alt="需要 nsh 0.11 或更新"></a>
@@ -22,7 +22,7 @@
 
 <table>
 <tr>
-<td width="600" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>84 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加闪卡、二维码、文字动效等 18 个</sub></td>
+<td width="600" align="center" valign="top"><img src="docs/readme/blocks.svg" width="72" alt=""><br><b>110 个组件</b><br><sub>shadcn/ui 的 66 个全都有，再加二十多种图表、闪卡、二维码、文字动效等 44 个</sub></td>
 <td width="600" align="center" valign="top"><img src="docs/readme/theme.svg" width="72" alt=""><br><b>跟着主题变</b><br><sub>颜色、圆角、字号都来自主题，自动适应浅色和深色</sub></td>
 </tr>
 <tr>
@@ -152,6 +152,17 @@ setTheme({
 <tr>
 <td colspan="2" width="1200" valign="top">
 
+#### 📊 图表
+
+<sub>从柱状图到桑基图，二十多种，鼠标、手指和键盘都能逐个看</sub>
+
+<a href="https://tyraylabs.github.io/nsh-ui/?page=chart"><code>Chart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=bar-chart"><code>BarChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=line-chart"><code>LineChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=bar-race-chart"><code>BarRaceChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=bump-chart"><code>BumpChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=combo-chart"><code>ComboChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=scatter-chart"><code>ScatterChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=stream-chart"><code>StreamChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=radar-chart"><code>RadarChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=radial-bar-chart"><code>RadialBarChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=gauge-chart"><code>GaugeChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=rose-chart"><code>RoseChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=heatmap-chart"><code>HeatmapChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=calendar-chart"><code>CalendarChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=funnel-chart"><code>FunnelChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=waterfall-chart"><code>WaterfallChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=candlestick-chart"><code>CandlestickChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=box-plot-chart"><code>BoxPlotChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=gantt-chart"><code>GanttChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=pictorial-chart"><code>PictorialChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=treemap-chart"><code>TreemapChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=sunburst-chart"><code>SunburstChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=tree-chart"><code>TreeChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=sankey-chart"><code>SankeyChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=chord-chart"><code>ChordChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=graph-chart"><code>GraphChart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=parallel-chart"><code>ParallelChart</code></a>
+
+</td>
+</tr>
+<tr>
+<td colspan="2" width="1200" valign="top">
+
 #### 🪄 文字动效
 
 <sub>会动的标题和句子，适合首页和 AI 回答</sub>
@@ -212,11 +223,11 @@ setTheme({
 </td>
 <td width="600" valign="top">
 
-#### 📊 数据
+#### 🗂️ 数据
 
-<sub>表格、图表、代码</sub>
+<sub>表格、轮播、代码</sub>
 
-<a href="https://tyraylabs.github.io/nsh-ui/?page=table"><code>Table</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=data-table"><code>DataTable</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=chart"><code>Chart</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=carousel"><code>Carousel</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=resizable"><code>Resizable</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=scroll-area"><code>ScrollArea</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=code-block"><code>CodeBlock</code></a>
+<a href="https://tyraylabs.github.io/nsh-ui/?page=table"><code>Table</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=data-table"><code>DataTable</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=carousel"><code>Carousel</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=resizable"><code>Resizable</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=scroll-area"><code>ScrollArea</code></a> <a href="https://tyraylabs.github.io/nsh-ui/?page=code-block"><code>CodeBlock</code></a>
 
 </td>
 </tr>
@@ -272,7 +283,7 @@ nsh run --target web   # 或者在浏览器里看
 **站在这些项目的肩膀上**
 
 [shadcn/ui](https://github.com/shadcn-ui/ui) 的命名、尺寸和样式　·　[Lucide](https://lucide.dev) 的图标　·　[Project Nayuki](https://www.nayuki.io/page/qr-code-generator-library) 的二维码编码方法<br>
-补充的组件参考了 [Ant Design](https://ant.design) 和 [Semi Design](https://semi.design) 的功能，HoloCard 的点子来自 [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css)，文字动效参考了 [Aceternity UI](https://ui.aceternity.com) 的效果，代码都是重新写的
+补充的组件参考了 [Ant Design](https://ant.design) 和 [Semi Design](https://semi.design) 的功能，HoloCard 的点子来自 [pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css)，文字动效参考了 [Aceternity UI](https://ui.aceternity.com) 的效果，图表的种类参考了 [Apache ECharts](https://echarts.apache.org)，代码都是重新写的
 
 <sub>[MIT 许可](LICENSE)　·　[第三方许可](THIRD_PARTY_LICENSES.md)</sub>
 

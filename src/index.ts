@@ -1,6 +1,7 @@
 export * from "./groups/basics";
 export * from "./groups/chat";
 export * from "./groups/data";
+export * from "./groups/charts";
 export * from "./groups/display";
 export * from "./groups/form";
 export * from "./groups/navigation";

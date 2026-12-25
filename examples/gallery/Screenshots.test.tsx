@@ -15,8 +15,8 @@ for (const group of groups)
       if (!drawn) return; // 没有真实绘制，不截图
       for (const page of group.pages) {
         await app.press(`id:page-${page.id}`);
-        await app.wait(200);
+        await app.wait(group.title === "图表" ? 900 : 200); // 图表要等进场动画
         const shot = await app.screenshot(`shots/${scheme}-${page.id}.png`);
         expect(shot.length).toBeGreaterThan(0);
       }
-    }, 60000);
+    }, 120000);
