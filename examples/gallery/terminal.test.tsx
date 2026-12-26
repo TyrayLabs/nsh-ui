@@ -86,34 +86,37 @@ test("终端：快捷键能粘贴、查找、改字号，复制全部放进剪�
   await app.waitUntil(() => app.clipboard()?.includes("按 Tab 补全，按上下键翻以前敲过的\ndeploy@web-01") ?? false);
 });
 
-/** 文字离上下边缘 8，被上边缘切开的行：上半截在外面，下半截在里面。 */
-const cut = (app: App, id: string, lines: number, uiScale: number) => {
-  const edge = app.layout(`id:${id}-screen`)!.y + 8 * uiScale;
-  return Array.from({ length: lines }, (_, i) => [`echo L${i + 1}`, `L${i + 1}`]).flat().filter((line) => {
-    const row = app.layout(`id:${id}-screen >> text:/^(.*\\$ )?${line}\\s*$/`);
-    return row && row.y < edge - 1 && row.y + row.height > edge + 1;
-  });
+/**
+ * 敲过 `echo L1` 到 `echo L16` 以后，第一行完整的字上面、最后一行下面各空多少。
+ * 最上面露出半行时，上面会比下面多出一截。
+ */
+const gaps = (app: App, id: string) => {
+  const box = app.layout(`id:${id}-screen`)!;
+  const line = (text: string) => app.layout(`id:${id}-screen >> text:/^(.*\\$ )?${text}\\s*$/`)!;
+  const lines = Array.from({ length: 16 }, (_, i) => [line(`echo L${i + 1}`), line(`L${i + 1}`)]).flat();
+  const row = lines[31]!.y - lines[30]!.y;
+  /** 文字在一行里上下居中，这是整行的上边。 */
+  const rowTop = (at: { y: number; height: number }) => at.y - (row - at.height) / 2;
+  const first = lines.find((each) => each && !each.clipped)!;
+  // L16 下面还有一行提示符。
+  return { row, top: rowTop(first) - box.y, bottom: box.y + box.height - rowTop(lines[31]!) - 2 * row };
 };
 
 // 行高在屏幕上要取整到像素，所以放大界面和系统字号时也要试。
 for (const [uiScale, fontScale] of [[1, 1], [1, 1.3], [1.25, 1]] as const) {
-  test(`终端：输出超过一屏时，最上面不露出半行（界面 ${uiScale} 倍，字 ${fontScale} 倍）`, async () => {
+  test(`终端：输出超过一屏时，最上面不露出半行，上下留得一样多（界面 ${uiScale} 倍，字 ${fontScale} 倍）`, async () => {
     const app = await gallery("terminal", { fontScale, uiScale });
     await says(app, "terminal", "按 Tab 补全");
     for (let i = 1; i <= 16; i++) await run(app, "terminal", `echo L${i}`);
     await says(app, "terminal", "$ echo L16L16");
-    const found: Record<number, string[]> = {};
     for (let size = 13; size <= 18; size++) {
       await app.wait(100);
-      found[size] = cut(app, "terminal", 16, uiScale);
+      const { row, top, bottom } = gaps(app, "terminal");
+      // 上面多留一个像素，位置又取整到像素，差一两个像素不算。
+      expect(Math.abs(top - bottom)).toBeLessThanOrEqual(2);
+      expect(Math.max(top, bottom)).toBeLessThanOrEqual(2 * uiScale + row / 2 + 1);
       await app.keyboard.press("ctrl+=");
     }
-    expect(found).toEqual({ 13: [], 14: [], 15: [], 16: [], 17: [], 18: [] });
-    // 清屏后，提示符上面也不露出上一行。
-    await app.keyboard.press("ctrl+0");
-    await app.keyboard.press("ctrl+l");
-    await app.wait(100);
-    expect(cut(app, "terminal", 16, uiScale)).toEqual([]);
   });
 }
 

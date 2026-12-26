@@ -94,8 +94,8 @@ const apple = platform.os === "macos" || platform.os === "ios";
 const keyOf = (letter: string) => (apple ? `cmd+${letter}` : `ctrl+shift+${letter}`);
 const keyText = (letter: string) => (apple ? `⌘${letter.toUpperCase()}` : `Ctrl+Shift+${letter.toUpperCase()}`);
 const [smallest, normal, largest] = [9, 13, 28];
-/** 文字离上下边缘多远，和 `py-2` 一样。 */
-const inset = 8;
+/** 文字离上下边缘最少多远。行高里本来就有空隙，不用留多。 */
+const inset = 2;
 
 /** 终端：显示程序的输出，把用户的输入交给程序。连接由应用实现，状态、重连、右键菜单、查找、配色和背景图由组件管。 */
 export function Terminal(props: TerminalProps) {
@@ -224,12 +224,15 @@ export function Terminal(props: TerminalProps) {
   /** 放终端的地方有多高。 */
   const height = signal(0);
   /**
-   * 放不满一整行、多出来的一截，留在最下面。nsh 的终端贴着底部显示，不留的话最上面会露出半行。
-   * 少留 0.5，免得小数误差让它少算一行。
+   * 上下各留多少。nsh 的终端贴着底部显示，放不满一整行的一截不留出来，最上面就会露出半行；
+   * 上下平分，往上滚时文字才不会在离底边很远的地方被切断。
+   * 都是整像素，不然行距会忽大忽小。少留一个像素，免得小数误差让它少算一行。
    */
-  const spare = () => {
-    const room = height() - 2 * inset;
-    return Math.max(0, room - Math.floor(room / row() + 0.001) * row() - 0.5);
+  const edges = () => {
+    const rows = Math.max(0, Math.floor((height() - 2 * inset) / row() + 0.001));
+    const pixels = Math.max(0, Math.round((height() - rows * row()) * pixelRatio()) - 1);
+    const top = Math.floor(pixels / 2);
+    return { paddingTop: top / pixelRatio(), paddingBottom: (pixels - top) / pixelRatio() };
   };
   const [background, keepBackground] = ownValue(() => props.background, props.defaultBackground ?? "");
   /** 自己给选中的文件做的地址，换掉时要还回去。 */
@@ -502,8 +505,8 @@ export function Terminal(props: TerminalProps) {
               onResize={resize}
               onTitleChange={props.onTitleChange}
               onBell={props.onBell}
-              class="flex-1 px-3 pt-2"
-              style={{ paddingBottom: inset + spare() }}
+              class="flex-1 px-3"
+              style={edges()}
             />
           </View>
         }
