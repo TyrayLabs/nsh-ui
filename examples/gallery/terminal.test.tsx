@@ -86,6 +86,37 @@ test("终端：快捷键能粘贴、查找、改字号，复制全部放进剪�
   await app.waitUntil(() => app.clipboard()?.includes("按 Tab 补全，按上下键翻以前敲过的\ndeploy@web-01") ?? false);
 });
 
+/** 文字离上下边缘 8，被上边缘切开的行：上半截在外面，下半截在里面。 */
+const cut = (app: App, id: string, lines: number, uiScale: number) => {
+  const edge = app.layout(`id:${id}-screen`)!.y + 8 * uiScale;
+  return Array.from({ length: lines }, (_, i) => [`echo L${i + 1}`, `L${i + 1}`]).flat().filter((line) => {
+    const row = app.layout(`id:${id}-screen >> text:/^(.*\\$ )?${line}\\s*$/`);
+    return row && row.y < edge - 1 && row.y + row.height > edge + 1;
+  });
+};
+
+// 行高在屏幕上要取整到像素，所以放大界面和系统字号时也要试。
+for (const [uiScale, fontScale] of [[1, 1], [1, 1.3], [1.25, 1]] as const) {
+  test(`终端：输出超过一屏时，最上面不露出半行（界面 ${uiScale} 倍，字 ${fontScale} 倍）`, async () => {
+    const app = await gallery("terminal", { fontScale, uiScale });
+    await says(app, "terminal", "按 Tab 补全");
+    for (let i = 1; i <= 16; i++) await run(app, "terminal", `echo L${i}`);
+    await says(app, "terminal", "$ echo L16L16");
+    const found: Record<number, string[]> = {};
+    for (let size = 13; size <= 18; size++) {
+      await app.wait(100);
+      found[size] = cut(app, "terminal", 16, uiScale);
+      await app.keyboard.press("ctrl+=");
+    }
+    expect(found).toEqual({ 13: [], 14: [], 15: [], 16: [], 17: [], 18: [] });
+    // 清屏后，提示符上面也不露出上一行。
+    await app.keyboard.press("ctrl+0");
+    await app.keyboard.press("ctrl+l");
+    await app.wait(100);
+    expect(cut(app, "terminal", 16, uiScale)).toEqual([]);
+  });
+}
+
 test("终端：查找列出有这几个字的行，上下换，Esc 关掉", async () => {
   const app = await gallery("terminal");
   await says(app, "terminal", "按 Tab 补全");

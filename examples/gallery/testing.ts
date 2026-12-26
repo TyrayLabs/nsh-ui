@@ -3,7 +3,7 @@ import { type App, open } from "nsh/test";
 import { pages } from "./pages";
 
 /** 打开展示程序的某一页。 */
-export async function gallery(id: string, options: { colorScheme?: "light" | "dark"; reducedMotion?: boolean; clipboard?: string } = {}) {
+export async function gallery(id: string, options: { colorScheme?: "light" | "dark"; reducedMotion?: boolean; clipboard?: string; fontScale?: number; uiScale?: number } = {}) {
   const page = pages.find((p) => p.id === id);
   if (!page) throw new Error(`没有这一页：${id}`);
   const app = await open("fixtures/Gallery.tsx", { width: 1120, height: 900, platform: "windows", colorScheme: "light", ...options });

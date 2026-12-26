@@ -1,4 +1,4 @@
-import { cleanup, Clipboard, colorScheme, computed, effect, Image, type JSX, keymap, openUrl, Picker, platform, Scroll, type ScrollRef, signal, Text, untracked, View, type ViewRef } from "nsh";
+import { cleanup, Clipboard, colorScheme, computed, effect, fontScale, Image, type JSX, keymap, openUrl, Picker, pixelRatio, platform, Scroll, type ScrollRef, signal, Text, untracked, View, type ViewRef } from "nsh";
 import { Terminal as BaseTerminal, type TerminalRef as BaseTerminalRef } from "nsh/base";
 import type { IconName } from "../icons";
 import { problemOf } from "../lib/files";
@@ -94,6 +94,8 @@ const apple = platform.os === "macos" || platform.os === "ios";
 const keyOf = (letter: string) => (apple ? `cmd+${letter}` : `ctrl+shift+${letter}`);
 const keyText = (letter: string) => (apple ? `⌘${letter.toUpperCase()}` : `Ctrl+Shift+${letter.toUpperCase()}`);
 const [smallest, normal, largest] = [9, 13, 28];
+/** 文字离上下边缘多远，和 `py-2` 一样。 */
+const inset = 8;
 
 /** 终端：显示程序的输出，把用户的输入交给程序。连接由应用实现，状态、重连、右键菜单、查找、配色和背景图由组件管。 */
 export function Terminal(props: TerminalProps) {
@@ -216,6 +218,18 @@ export function Terminal(props: TerminalProps) {
     if (fit === fontSize()) return;
     keepFontSize(fit);
     props.onFontSizeChange?.({ fontSize: fit });
+  };
+  /** 一行在屏幕上有多高。nsh 画的时候取整到像素，算放得下几行时却不取整，所以先取整好，两边才一样。 */
+  const row = () => Math.round(fontSize() * 1.4 * fontScale() * pixelRatio()) / pixelRatio();
+  /** 放终端的地方有多高。 */
+  const height = signal(0);
+  /**
+   * 放不满一整行、多出来的一截，留在最下面。nsh 的终端贴着底部显示，不留的话最上面会露出半行。
+   * 少留 0.5，免得小数误差让它少算一行。
+   */
+  const spare = () => {
+    const room = height() - 2 * inset;
+    return Math.max(0, room - Math.floor(room / row() + 0.001) * row() - 0.5);
   };
   const [background, keepBackground] = ownValue(() => props.background, props.defaultBackground ?? "");
   /** 自己给选中的文件做的地址，换掉时要还回去。 */
@@ -459,6 +473,7 @@ export function Terminal(props: TerminalProps) {
             // 外面这一层能选中，右键菜单才知道选了哪些字。
             selectable
             onSelectionChange={(event) => picked.set(event.text)}
+            onLayout={({ bounds }) => height.set(bounds.size.height)}
             onFocusIn={() => focused.set(true)}
             onFocusOut={() => focused.set(false)}
             class="relative min-h-0 flex-1 overflow-hidden bg-background selection:bg-ring/40"
@@ -481,13 +496,14 @@ export function Terminal(props: TerminalProps) {
               readOnly={props.readOnly}
               scrollback={props.scrollback ?? 5000}
               fontSize={fontSize()}
-              lineHeight={Math.round(fontSize() * 1.4)}
+              lineHeight={row() / fontScale()}
               palette={palette()}
               onData={({ data }) => send(data)}
               onResize={resize}
               onTitleChange={props.onTitleChange}
               onBell={props.onBell}
-              class="flex-1 px-3 py-2"
+              class="flex-1 px-3 pt-2"
+              style={{ paddingBottom: inset + spare() }}
             />
           </View>
         }
