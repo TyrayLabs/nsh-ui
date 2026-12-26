@@ -1,5 +1,5 @@
 // 终端和多标签终端的测试。命令都在 pages/files/shell.ts 的假命令行里跑。
-import { type App, expect, test } from "nsh/test";
+import { type App, expect, open, test } from "nsh/test";
 import { findLines, inOneLine, linksIn, pasteData, watchModes } from "../../src/lib/terminal";
 import { gallery, reveal } from "./testing";
 
@@ -87,31 +87,32 @@ test("终端：快捷键能粘贴、查找、改字号，复制全部放进剪�
 });
 
 /**
- * 敲过 `echo L1` 到 `echo L16` 以后，第一行完整的字上面、最后一行下面各空多少。
+ * 输出 `L1` 到 `L40` 以后，第一行完整的字上面、最后一行下面各空多少。
  * 最上面露出半行时，上面会比下面多出一截。
  */
-const gaps = (app: App, id: string) => {
-  const box = app.layout(`id:${id}-screen`)!;
-  const line = (text: string) => app.layout(`id:${id}-screen >> text:/^(.*\\$ )?${text}\\s*$/`)!;
-  const lines = Array.from({ length: 16 }, (_, i) => [line(`echo L${i + 1}`), line(`L${i + 1}`)]).flat();
-  const row = lines[31]!.y - lines[30]!.y;
+const gaps = (app: App) => {
+  const box = app.layout("id:terminal-screen")!;
+  const lines = Array.from({ length: 40 }, (_, i) => app.layout(`id:terminal-screen >> text:/^L${i + 1}\\s*$/`)!);
+  const row = lines[39]!.y - lines[38]!.y;
   /** 文字在一行里上下居中，这是整行的上边。 */
   const rowTop = (at: { y: number; height: number }) => at.y - (row - at.height) / 2;
   const first = lines.find((each) => each && !each.clipped)!;
-  // L16 下面还有一行提示符。
-  return { row, top: rowTop(first) - box.y, bottom: box.y + box.height - rowTop(lines[31]!) - 2 * row };
+  return { row, top: rowTop(first) - box.y, bottom: box.y + box.height - rowTop(lines[39]!) - row };
 };
 
 // 行高在屏幕上要取整到像素，所以放大界面和系统字号时也要试。
+// 直接输出，不打字：nsh 0.11.1 不开窗口测试时，满一屏后再打字会滚过头，底下多空两行；真的窗口和浏览器里不会。
 for (const [uiScale, fontScale] of [[1, 1], [1, 1.3], [1.25, 1]] as const) {
   test(`终端：输出超过一屏时，最上面不露出半行，上下留得一样多（界面 ${uiScale} 倍，字 ${fontScale} 倍）`, async () => {
-    const app = await gallery("terminal", { fontScale, uiScale });
-    await says(app, "terminal", "按 Tab 补全");
-    for (let i = 1; i <= 16; i++) await run(app, "terminal", `echo L${i}`);
-    await says(app, "terminal", "$ echo L16L16");
+    const app = await open("fixtures/Terminal.tsx", { width: 700, height: 700, platform: "windows", colorScheme: "light", fontScale, uiScale });
+    // 尺寸定下来以后再输出。
+    await app.wait(200);
+    await app.press("id:print");
+    await app.waitFor("id:terminal-screen >> text:/^L40/");
+    await app.press("id:terminal-input");
     for (let size = 13; size <= 18; size++) {
       await app.wait(100);
-      const { row, top, bottom } = gaps(app, "terminal");
+      const { row, top, bottom } = gaps(app);
       // 上面多留一个像素，位置又取整到像素，差一两个像素不算。
       expect(Math.abs(top - bottom)).toBeLessThanOrEqual(2);
       expect(Math.max(top, bottom)).toBeLessThanOrEqual(2 * uiScale + row / 2 + 1);
