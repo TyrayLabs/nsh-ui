@@ -182,6 +182,22 @@ export function FileBrowser(props: FileBrowserProps) {
     return fetch(untracked(folder), then);
   };
 
+  // 左边的树展开着哪些。一开始展开到当前文件夹，包括它自己；之后走到哪里，就把上级展开。
+  // 换位置时不展开文件夹自己：在树里点一个展开着的，是要收起它。
+  const unfolded = signal(crumbs(untracked(folder)).map((crumb) => crumb.path));
+  let top = untracked(unfolded)[0];
+  effect(() => {
+    const path = folder();
+    untracked(() => {
+      const all = crumbs(path).map((crumb) => crumb.path);
+      // 换到另一个盘时，树是新的，和一开始一样。
+      const need = (all[0] === top ? all.slice(0, -1) : all).filter((each) => !unfolded().includes(each));
+      top = all[0];
+      if (need.length) unfolded.update((open) => [...open, ...need]);
+      side?.reveal(path);
+    });
+  });
+
   // 前进和后退。
   const past = signal<string[]>([]);
   const future = signal<string[]>([]);
@@ -437,15 +453,20 @@ export function FileBrowser(props: FileBrowserProps) {
         <If when={props.tree}>
           <View class="w-48 border-r border-border bg-muted/30 @max-xl/files:hidden">
             <FileTree
+              testID={props.testID && `${props.testID}-tree`}
               class="flex-1"
               accessibilityLabel={`${props.name}的文件夹`}
               foldersOnly
               items={[{ path: crumbs(folder())[0].path, name: crumbs(folder())[0].name, kind: "folder" }]}
               load={(node) => props.source.list(node.path)}
-              defaultExpanded={crumbs(untracked(folder)).slice(0, -1).map((crumb) => crumb.path)}
+              expanded={unfolded()}
+              onExpandedChange={(event) => unfolded.set(event.expanded)}
               selected={folder()}
               onSelectedChange={(event) => event.selected !== folder() && go(event.selected)}
-              ref={(tree) => (side = tree)}
+              ref={(tree) => {
+                side = tree;
+                tree.reveal(untracked(folder));
+              }}
             />
           </View>
         </If>

@@ -7,7 +7,7 @@ function Showcase() {
   const disk = new Disk(server());
   return (
     <Scene class="max-w-4xl">
-      <FileBrowser name="网站文件" icon="server" source={disk} defaultFolder="/var/www/shop" tree class="h-112" />
+      <FileBrowser testID="site" name="网站文件" icon="server" source={disk} defaultFolder="/var/www/shop" tree class="h-112" />
     </Scene>
   );
 }
@@ -15,6 +15,7 @@ function Showcase() {
 function Content() {
   const disk = new Disk(laptop(), 200, "me");
   const locked = new Disk(server());
+  const whole = new Disk(server(), 100);
   locked.locked.add("/root");
   const opened = signal("还没有打开文件");
   const only = { list: disk.list };
@@ -31,6 +32,9 @@ function Content() {
           class="h-88 rounded-lg border border-border"
         />
         <Text class="text-sm text-muted-foreground">{opened()}</Text>
+      </Section>
+      <Section title="左边带文件夹的树">
+        <FileBrowser testID="root" name="整台服务器" icon="server" source={whole} defaultFolder="/" tree class="h-80 rounded-lg border border-border" />
       </Section>
       <Section title="只能看">
         <FileBrowser testID="readonly" name="只读" source={only} defaultFolder="/Users/me/Desktop" defaultShowHidden class="h-64 rounded-lg border border-border" />

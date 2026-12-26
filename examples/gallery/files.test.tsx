@@ -222,6 +222,33 @@ test("文件浏览：只能看的位置，右键空白处只有刷新", async ()
   expect(app.shows(row("readonly", "/Users/me"))).toBe(true);
 });
 
+test("文件浏览：左边的树一打开就展开到当前文件夹", async () => {
+  const app = await gallery("file-browser");
+  // 从 /var/www/shop 打开：每一级都展开，包括它自己。
+  await app.waitFor(row("site-tree", "/var/www/shop/assets"));
+  expect(app.shows(row("site-tree", "/var/www/blog"))).toBe(true);
+  // 从 / 打开：直接看到第一层。
+  await reveal(app, "id:root");
+  await app.waitFor(row("root-tree", "/etc"));
+  expect(app.shows(row("root-tree", "/var"))).toBe(true);
+  expect(app.shows(row("root-tree", "/var/www"))).toBe(false);
+});
+
+test("文件浏览：在右边进到更深的地方，左边的树跟着展开；在树里点还能收起", async () => {
+  const app = await gallery("file-browser");
+  await reveal(app, "id:root");
+  await app.waitFor(row("root", "/var"));
+  await doublePress(app, row("root", "/var"));
+  await app.waitFor(row("root", "/var/www"));
+  await doublePress(app, row("root", "/var/www"));
+  await app.waitFor(row("root", "/var/www/shop"));
+  await app.waitFor(row("root-tree", "/var/www"));
+  // 点树里展开着的 /var，是要收起它，不会又被展开。
+  await app.press(row("root-tree", "/var"));
+  await app.waitFor(row("root", "/var/log"));
+  await gone(app, row("root-tree", "/var/www"));
+});
+
 test("文件浏览：改权限，勾格子和写数字是同一个值", async () => {
   const app = await gallery("file-browser");
   await reveal(app, "id:browser");

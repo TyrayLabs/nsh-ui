@@ -25,7 +25,7 @@ export interface FileMark {
 export interface FileTreeRef {
   /** 重新取一个文件夹的内容，不写路径时把取过的都重新取一遍。只对用 `load` 取的有用。 */
   reload: (path?: string) => void;
-  /** 展开到这个文件，滚到看得见。 */
+  /** 展开到这个文件，滚到看得见。还没取到的，取到以后再滚。 */
   reveal: (path: string) => void;
   /** 让它进入改名状态。 */
   rename: (path: string) => void;
@@ -156,6 +156,15 @@ export function FileTree(props: FileTreeProps) {
     });
   });
 
+  // 要看的那一项可能还没取到，等它出现再滚过去。
+  const wanted = signal<string | undefined>(undefined);
+  effect(() => {
+    const path = wanted();
+    if (path === undefined || !nodeOf(path)) return;
+    tree?.revealItem(path);
+    wanted.set(undefined);
+  });
+
   const folderOf = (path: string) => parentOf(path) ?? path;
   /** 做完一件事，重新取受影响的文件夹。自己写在 `items` 里的不用取，由应用更新。 */
   const reload = (path?: string) => {
@@ -187,7 +196,7 @@ export function FileTree(props: FileTreeProps) {
 
   props.ref?.({
     reload,
-    reveal: (path) => tree?.revealItem(path),
+    reveal: (path) => wanted.set(path),
     rename: (path) => props.onRename && editing.set(path),
   });
 
